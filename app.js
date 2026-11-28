@@ -247,6 +247,11 @@ const NOTA_PARTE = {
   </div>`
 };
 
+/* Jornadas que se hacen en el establecimiento, no aquí. Aparecen en el
+   calendario para que el mes se vea completo, pero no piden respuestas. */
+const PRESENCIALES = new Set(['slep-dia-1', 'slep-dia-2']);
+const esPresencial = (j) => PRESENCIALES.has((j || {}).id);
+
 /* ---------------------------------------------------------- mini curso
    Las tres piezas que convierten cada jornada en un mini curso, y que son
    iguales en las once: qué vas a poder hacer al terminar (objetivo), qué se
@@ -293,7 +298,7 @@ const CURSO = {
     releer: 'RICE, Capítulo 8 y los anexos de procedimiento.'
   },
   'rice-dia-2': {
-    objetivo: 'Vas a poder recorrer un procedimiento de convivencia completo —de la primera falta leve a la condicionalidad— sabiendo quién actúa, en qué plazo y con qué registro.',
+    objetivo: 'Vas a poder resolver un conflicto de convivencia siguiendo el procedimiento completo —de la primera falta leve a la condicionalidad— sabiendo quién actúa, en qué plazo y con qué registro.',
     criterio: 'Una buena respuesta nombra el anexo y el plazo. Si dice "se notifica al apoderado" sin decir cómo ni cuándo, falta la mitad.',
     lleva: ['Quién cita en la segunda falta y quién en la tercera',
             'Que todo lo de Aula Segura es el Anexo 16.2, con sus propios plazos',
@@ -307,6 +312,46 @@ const CURSO = {
             'Una regla de inicio que el CEIA podría adoptar',
             'Qué condiciones de sala y de turno hay que asegurar'],
     releer: 'El consolidado del acompañamiento 2026, dimensión Gestión del Tiempo.'
+  },
+  'horaria-dia-1': {
+    objetivo: 'Vas a conocer la distribución horaria 2027 de tu función y vas a saber con qué orientaciones hay que elaborar los diagnósticos.',
+    criterio: 'Una buena respuesta dice qué te cambia respecto de este año y qué necesitas resolver antes de marzo.',
+    lleva: ['Tu distribución horaria para 2027',
+            'Con qué orientaciones se elabora el diagnóstico',
+            'Qué tienes que dejar pedido o resuelto'],
+    releer: 'Las orientaciones técnico pedagógicas del diagnóstico.'
+  },
+  'diagnostico-dia-1': {
+    objetivo: 'Vas a dejar armado el diagnóstico de tu asignatura o de tu área, siguiendo las orientaciones técnico pedagógicas.',
+    criterio: 'Una buena respuesta dice qué vas a medir, con qué instrumento y en qué momento. Un diagnóstico sin instrumento no se puede aplicar.',
+    lleva: ['Qué mide tu diagnóstico y por qué eso',
+            'Con qué instrumento lo vas a aplicar',
+            'Cuándo lo aplicas en marzo'],
+    releer: 'Las orientaciones técnico pedagógicas entregadas el 14.'
+  },
+  'experiencia-dia-1': {
+    objetivo: 'Vas a elaborar una experiencia de aprendizaje apoyada en el MBE y en lo que mostraron los resultados del acompañamiento.',
+    criterio: 'Una buena respuesta conecta la experiencia con un estándar del MBE y con algo concreto del acompañamiento, no con una idea general.',
+    lleva: ['Una experiencia de aprendizaje escrita y lista para marzo',
+            'A qué estándar del MBE responde',
+            'Qué del acompañamiento 2026 la motivó'],
+    releer: 'El MBE 2021 y los resultados del acompañamiento del 16.'
+  },
+  'slep-dia-1': {
+    objetivo: 'Jornada presencial: evaluación en la mañana y SLEP en la tarde, en el establecimiento.',
+    lleva: [], releer: ''
+  },
+  'slep-dia-2': {
+    objetivo: 'Jornada presencial: evaluación en la mañana y SLEP en la tarde, en el establecimiento.',
+    lleva: [], releer: ''
+  },
+  'autocuidado-dia-1': {
+    objetivo: 'Jornada de autocuidado del equipo. Está por confirmar.',
+    criterio: 'Aquí no se evalúa nada: lo que escribas es para el equipo, no para el informe.',
+    lleva: ['Cómo llegaste al cierre del año',
+            'Qué del trabajo de este año conviene cuidar',
+            'Qué necesitas del equipo para 2027'],
+    releer: ''
   },
   'planificacion-dia-1': {
     objetivo: 'Vas a dejar escrito lo que tu función necesita tener listo antes de marzo de 2027.',
@@ -324,20 +369,6 @@ const CURSO = {
             'Qué falta documentar antes de cerrar el año'],
     releer: 'El convenio de desempeño y sus metas.'
   },
-  'slep-dia-1': {
-    objetivo: 'Vas a saber qué se trató en la jornada del SLEP y qué parte de eso aterriza en el CEIA.',
-    criterio: 'Una buena respuesta separa lo que informó el SLEP de lo que el CEIA tiene que hacer con eso.',
-    lleva: ['Lo que informó el SLEP', 'Lo que el CEIA debe implementar',
-            'Los plazos comprometidos'],
-    releer: 'El material de la jornada del SLEP.'
-  },
-  'slep-dia-2': {
-    objetivo: 'Vas a saber qué se trató en la jornada del SLEP y qué parte de eso aterriza en el CEIA.',
-    criterio: 'Una buena respuesta separa lo que informó el SLEP de lo que el CEIA tiene que hacer con eso.',
-    lleva: ['Lo que informó el SLEP', 'Lo que el CEIA debe implementar',
-            'Los plazos comprometidos'],
-    releer: 'El material de la jornada del SLEP.'
-  }
 };
 
 /** El objetivo, arriba del todo: un mini curso parte diciendo a qué se va. */
@@ -461,8 +492,10 @@ function verCalendario() {
         ${num}<span class="eti">${esc(FERIADOS[k])}</span></span>`;
     }
     const med = MEDIA_JORNADA[k];
-    // Los viernes se trabaja, pero no llevan actividad ni candado.
-    if (esViernes(k)) {
+    // Los viernes se trabaja, pero no llevan actividad ni candado. Si aun así
+    // hay una jornada cargada en viernes, se dibuja igual: antes desaparecía
+    // en silencio y una fecha mal puesta no se notaba.
+    if (esViernes(k) && !j) {
       return `<span class="dia${med?' media':''}${hoyCl}" title="Viernes · día de trabajo, sin actividad">
         ${num}${med?'<span class="eti">½ mañana</span>':''}</span>`;
     }
@@ -489,7 +522,7 @@ function verCalendario() {
     if (!resto || resto.toLowerCase().startsWith(sigla.toLowerCase().slice(0, 4)))
       resto = j.titulo.split('·').slice(1).join('·').trim() || j.subtitulo || '';
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
+    return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
       ${num}<span class="sigla">${esc(sigla)}</span><span class="eti">${esc(recorta(resto, 18))}</span></a>`;
@@ -706,8 +739,14 @@ function verJornada(j) {
       ${bloqueObjetivo(j)}`;
     // Aunque el material no esté, el objetivo y el cierre ya se ven: la
     // jornada tiene la misma forma que las demás desde el primer día.
-    $('#jDosier').innerHTML = `<div class="aviso"><b>Todavía no hay nada que responder.</b>
-      Las preguntas de esta jornada se publican antes del día.</div>`
+    $('#jDosier').innerHTML = (esPresencial(j)
+      ? `<div class="presenAviso">
+          <p class="eyebrow">Jornada presencial</p>
+          <p>Esta jornada se hace en el establecimiento, no en la aplicación.
+          Aparece en el calendario para que el mes se vea completo, pero acá no
+          hay nada que responder: tu participación se registra allá.</p></div>`
+      : `<div class="aviso"><b>Todavía no hay nada que responder.</b>
+          Las preguntas de esta jornada se publican antes del día.</div>`)
       + bloqueCierre(j);
     ['#jCaso','#jMatrices'].forEach(sel => { const e = $(sel); if (e) e.hidden = true; });
     return;
