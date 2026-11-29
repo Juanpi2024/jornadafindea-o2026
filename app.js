@@ -249,7 +249,8 @@ const NOTA_PARTE = {
 
 /* Jornadas que se hacen en el establecimiento, no aquí. Aparecen en el
    calendario para que el mes se vea completo, pero no piden respuestas. */
-const PRESENCIALES = new Set(['slep-dia-1', 'slep-dia-2']);
+const PRESENCIALES = new Set(['slep-dia-1', 'slep-dia-2',
+  'licenciatura-dia-1', 'licenciatura-dia-2']);
 const esPresencial = (j) => PRESENCIALES.has((j || {}).id);
 
 /* ---------------------------------------------------------- mini curso
@@ -312,6 +313,14 @@ const CURSO = {
             'Una regla de inicio que el CEIA podría adoptar',
             'Qué condiciones de sala y de turno hay que asegurar'],
     releer: 'El consolidado del acompañamiento 2026, dimensión Gestión del Tiempo.'
+  },
+  'licenciatura-dia-1': {
+    objetivo: 'Preparación de la ceremonia de licenciatura, en el establecimiento.',
+    lleva: [], releer: ''
+  },
+  'licenciatura-dia-2': {
+    objetivo: 'Preparación de la ceremonia de licenciatura, en el establecimiento.',
+    lleva: [], releer: ''
   },
   'horaria-dia-1': {
     objetivo: 'Vas a conocer la distribución horaria 2027 de tu función y vas a saber con qué orientaciones hay que elaborar los diagnósticos.',

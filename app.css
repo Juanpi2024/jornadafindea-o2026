@@ -562,6 +562,7 @@ tr.grp td{background:#F3F7FC;font-size:11px;font-weight:800;letter-spacing:.06em
 .dia.tema-diagnostico .sigla{background:#1F6B8F}
 .dia.tema-experiencia .sigla{background:#6B4F9E}
 .dia.tema-autocuidado .sigla{background:#2E7D5B}
+.dia.tema-licenciatura .sigla{background:#8C6D1F}
 /* Las presenciales no se responden aquí: se marcan con borde cortado. */
 .dia.jor.presen{border-style:dashed;background:#FAFBFC}
 .dia.jor.presen .cand{display:none}
