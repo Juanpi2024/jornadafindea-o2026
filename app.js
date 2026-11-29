@@ -679,6 +679,20 @@ function verDia(j) {
           <small>44 láminas con audio · avanza a tu ritmo, puedes pausar y volver atrás</small>
         </span>
       </a>
+      <a class="mini" href="proyecto/index.html" target="_blank" rel="noopener">
+        <span class="lienzo">
+          <span class="lam">
+            <span class="lamTag">Documento oficial · 92 páginas</span>
+            <span class="lamTit">El PEI completo,<br>navegable</span>
+            <span class="lamSub">Búscalo por palabra o ábrelo en PDF</span>
+          </span>
+          <span class="play" aria-hidden="true">\u2315</span>
+        </span>
+        <span class="miniPie">
+          <b>Proyecto Educativo Institucional 2027\u20132030</b>
+          <small>El texto completo, con buscador, \u00edndice y descarga en PDF</small>
+        </span>
+      </a>
       <div class="mini">
         <button class="lienzo tapa" type="button" data-yt="${VIDEO_PEI}"
                 aria-label="Reproducir el resumen en video del PEI">
