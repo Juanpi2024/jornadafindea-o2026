@@ -435,7 +435,31 @@ const esFinDeSemana = (f) => [0,6].includes(new Date(f + 'T12:00:00').getDay());
 /* Mientras esto esté en true los candados se ven, pero no trancan nada: el
    equipo directivo puede revisar las dos jornadas completas antes del lunes.
    Se cambia a false cuando Juan Pablo diga que ya revisaron. */
-const MODO_REVISION = true;
+const MODO_REVISION = false;
+
+/* Acceso permanente al material de su área, cualquier día.
+   No es un permiso de seguridad: el servidor sigue aceptando respuestas solo
+   dentro de la fecha de cada jornada. Es para poder LEER antes y revisar.
+   - Dirección y quien administra: todo, para ir dando los vistos buenos.
+   - Jefe de UTP: lo curricular.
+   - Encargada de convivencia: el reglamento interno, para proponer cambios. */
+const CURRICULAR = ['evaluacion-dia-1', 'aula-dia-1', 'diagnostico-dia-1',
+                    'horaria-dia-1', 'experiencia-dia-1', 'planificacion-dia-1'];
+const ACCESO = [
+  {nombre: 'Araya Chandía Juan José',         jornadas: '*'},
+  {nombre: 'Ramírez Yáñez Juan Pablo',        jornadas: '*'},
+  {nombre: 'Palma Contreras Pablo Rodrigo',   jornadas: CURRICULAR},
+  {nombre: 'Sepúlveda Fuentes Ingrid Johanna', jornadas: ['rice-dia-1', 'rice-dia-2']}
+];
+
+/** ¿Esta persona tiene abierta esta jornada aunque no sea su día? */
+function accesoLibre(j) {
+  const yo = nrm(app.yo && app.yo.nombre);
+  if (!yo || !j) return false;
+  const e = ACCESO.find(x => nrm(x.nombre) === yo);
+  if (!e) return false;
+  return e.jornadas === '*' || e.jornadas.includes(j.id);
+}
 
 /* Hasta dónde llega el calendario de trabajo. Los días hábiles de este tramo
    que todavía no tienen actividad igual muestran su candado, para que se vea
@@ -461,6 +485,7 @@ function estadoJornada(j) {
 /** Si de verdad se puede entrar. En modo revisión, siempre. */
 function puedeEntrar(j) {
   if (MODO_REVISION) return true;
+  if (accesoLibre(j)) return true;
   const st = estadoJornada(j);
   return st === 'abierta' || st === 'lista';
 }
@@ -521,9 +546,14 @@ function verCalendario() {
     }
 
     const st = estadoJornada(j);
-    const tono = st === 'lista' ? 'lista' : st === 'abierta' ? 'abierta' : 'trancada';
-    const candado = st === 'lista' ? '✓' : st === 'abierta' ? '🔓' : '🔒';
+    // Quien tiene acceso permanente ve la llave, no el candado: si no, la
+    // casilla le diría "cerrada" sobre algo que sí puede abrir.
+    const libre = accesoLibre(j) && st !== 'abierta' && st !== 'lista';
+    const tono = st === 'lista' ? 'lista' : st === 'abierta' ? 'abierta'
+               : libre ? 'abierta' : 'trancada';
+    const candado = st === 'lista' ? '✓' : st === 'abierta' ? '🔓' : libre ? '🔑' : '🔒';
     const tit = st === 'abierta' ? 'Abierta hoy' : st === 'lista' ? 'Ya respondida'
+              : libre ? 'Abierta para ti · la actividad es el ' + fdateLarga(j.fecha)
               : st === 'porvenir' ? 'Se abre el ' + fdateLarga(j.fecha) : 'Cerrada: la actividad era el ' + fdateLarga(j.fecha);
     // La sigla identifica el tema de la jornada en la casilla: PEI, RICE…
     const sigla = j.sigla || j.titulo.split(' ')[0];
@@ -569,6 +599,7 @@ function verCalendario() {
     <div class="claves">
       <span><i class="mt abierta"></i>🔓 abierta ese día</span>
       <span><i class="mt trancada"></i>🔒 cerrada</span>
+      <span><i class="mt abierta"></i>🔑 abierta para ti</span>
       <span><i class="mt porprog"></i>🔒 por programar</span>
       <span><i class="mt lista"></i>✓ respondida</span>
       <span><i class="mt feriado"></i>feriado</span>
@@ -648,6 +679,17 @@ function verDia(j) {
           <small>44 láminas con audio · avanza a tu ritmo, puedes pausar y volver atrás</small>
         </span>
       </a>
+      <div class="mini">
+        <button class="lienzo tapa" type="button" data-yt="${VIDEO_PEI}"
+                aria-label="Reproducir el resumen en video del PEI">
+          <img src="https://i.ytimg.com/vi/${VIDEO_PEI}/hqdefault.jpg" alt="" loading="lazy">
+          <span class="play" aria-hidden="true">\u25b6</span><span class="dur">YouTube</span>
+        </button>
+        <span class="miniPie">
+          <b>Resumen del PEI en video</b>
+          <small>Versión corta y conversada, si prefieres escuchar antes de leer</small>
+        </span>
+      </div>
     </div>
 
     ${j.descripcion ? `<div class="info" style="margin-top:12px">${esc(j.descripcion)}</div>` : ''}
@@ -2095,7 +2137,6 @@ function bloqueRonda() {
    del día 2 sirven para ambos. No son los protagonistas de la jornada, así que
    van en viñetas chicas; para sumar material basta agregarlo a esta lista. */
 const MATERIAL_PEI = [
-  {tipo:'yt',   id:VIDEO_PEI,      titulo:'Resumen del PEI en video',                     etq:'YouTube'},
   {tipo:'prop', id:'ensenar-jovenes-adultos',  titulo:'Cómo enseñar a jóvenes y adultos',     etq:'1:09'},
   {tipo:'prop', id:'escuela-futuros-rotos',    titulo:'La escuela que reescribe futuros rotos', etq:'0:57'},
   {tipo:'short',id:'k1ILVDKI8Vo',   titulo:'El engranaje oculto de un colegio',            etq:'Short'},
