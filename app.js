@@ -423,6 +423,58 @@ function bloqueCierre(j) {
     ${c.releer ? `<p class="mcRel"><b>Si quieres repasar:</b> ${esc(c.releer)}</p>` : ''}</div>`;
 }
 
+/** Cómo anduvieron en conocimientos: aciertos del quiz por jornada y las
+ *  preguntas que más se fallaron. Se corrige aquí con lo que ya viaja en
+ *  "preguntas", sin guardar nada nuevo. */
+function pintarConocimiento(d) {
+  const viejo = document.getElementById('panelCon'); if (viejo) viejo.remove();
+  const rs = (d.respuestas || []).filter(r => r.jornadaId);
+  const ps = (d.preguntas || []).filter(p => p.tipo === 'vf');
+  if (!ps.length || !rs.length) return;
+
+  const correcta = (p) => ((p.opciones || [])[0] === 'V' ? 'Verdadero' : 'Falso');
+  const porJ = {}, porP = {};
+  rs.forEach(r => {
+    (r.items || []).forEach(it => {
+      const p = ps.find(x => x.codigo === it.id && x.jornada_id === r.jornadaId);
+      if (!p || !it.respuesta) return;
+      const bien = it.respuesta === correcta(p);
+      const j = porJ[r.jornadaId] = porJ[r.jornadaId] || {ok:0, n:0};
+      j.n++; if (bien) j.ok++;
+      const k = r.jornadaId + '|' + p.codigo;
+      const q = porP[k] = porP[k] || {enunciado:p.enunciado, ok:0, n:0};
+      q.n++; if (bien) q.ok++;
+    });
+  });
+  const jor = Object.entries(porJ);
+  if (!jor.length) return;
+  const titJ = (id) => ((d.jornadas || []).find(x => x.id === id) || {}).titulo || id;
+  const flojas = Object.values(porP).filter(q => q.n >= 3)
+    .sort((a, b) => (a.ok / a.n) - (b.ok / b.n)).slice(0, 6);
+  const tono = (pc) => pc >= 80 ? 'var(--verde)' : pc >= 60 ? 'var(--ambar)' : 'var(--rojo)';
+
+  const caja = document.createElement('section');
+  caja.id = 'panelCon'; caja.className = 'card'; caja.style.marginTop = '18px';
+  caja.innerHTML = '<h2 style="margin:0 0 4px">Conocimiento · aciertos del quiz</h2>'
+    + '<p class="muted" style="margin:0 0 12px">Corregido contra la respuesta que trae cada pregunta.</p>'
+    + '<div class="conLista">' + jor.map(([id, v]) => {
+        const pc = Math.round(v.ok / v.n * 100);
+        return '<div class="conFila"><span>' + esc(titJ(id)) + '</span>'
+          + '<b style="color:' + tono(pc) + '">' + pc + '%</b>'
+          + '<span class="muted">' + v.ok + ' de ' + v.n + ' respuestas</span></div>';
+      }).join('') + '</div>'
+    + (flojas.length
+        ? '<h3 style="margin:18px 0 6px;font-size:15px">Lo que más se falló</h3><div class="conLista">'
+          + flojas.map(q => {
+              const pc = Math.round(q.ok / q.n * 100);
+              return '<div class="conFila"><span>' + esc(q.enunciado.slice(0, 96))
+                + (q.enunciado.length > 96 ? '…' : '') + '</span>'
+                + '<b style="color:' + tono(pc) + '">' + pc + '%</b></div>';
+            }).join('') + '</div>'
+        : '');
+  $('#panelBody').insertAdjacentElement('afterend', caja);
+}
+
 /** Las sugerencias recibidas, al pie del panel. Se piden aparte para que un
  *  fallo de la casilla no deje al equipo directivo sin su avance. */
 async function cargarSugerencias() {
@@ -1153,10 +1205,17 @@ async function enviar(j) {
   const rec = resumenSim();
   if (rec) items.push({id:'sim', enunciado:'Recorrido del caso: en qué punto habría actuado', informe:'', respuesta:rec});
   // Datos internos para el panel. Empiezan con "_" y no se muestran como respuestas.
-  if (abrioDosier) items.push({id:'_tiempo', enunciado:'Minutos en la plataforma', informe:'',
+  if (abrioDosier) items.push({id:'_tiempo', enunciado:'Segundos en la plataforma', informe:'',
     respuesta: String(Math.max(1, Math.round((Date.now() - abrioDosier)/1000)))});
   const mesSim = mesEnQueActuaria();
   if (mesSim !== null) items.push({id:'_mes', enunciado:'Mes en que habría actuado', informe:'', respuesta: mesSim});
+  // Aciertos del quiz y del caso: así el panel los lee directo, sin recalcular.
+  const pq = puntajeQuiz(j, resp);
+  if (pq) items.push({id:'_quiz', enunciado:'Aciertos del quiz', informe:'',
+    respuesta: `${pq.ok} de ${pq.de}`});
+  const pc = (sim && sim.caso) ? puntaje(sim.caso, sim.decidido) : null;
+  if (pc) items.push({id:'_caso', enunciado:'Aciertos del caso según el documento', informe:'',
+    respuesta: `${pc.ok} de ${pc.de}`});
   const btn = $('#formJ').querySelector('button[type=submit]');
   btn.disabled = true; btn.textContent = 'Enviando…';
   try {
@@ -1683,6 +1742,7 @@ function pintarPanel() {
 
   const sinResponder = fs.filter(f => !Object.keys(hecho[key(f.nombre)] || {}).length);
 
+  pintarConocimiento(d);
   cargarSugerencias();
   $('#panelBody').innerHTML = `
     <div class="card">
@@ -2389,8 +2449,24 @@ function mesEnQueActuaria() {
   if (!sim || !sim.caso) return null;
   const hitos = sim.caso.hitos || [];
   if (!sim.decidido.filter(Boolean).length) return null;
+  // Solo los casos mes a mes tienen un "mes en que habría actuado". En los de
+  // reglamento y en los de diseño la pregunta no existe.
+  if (esDiseno(sim.caso) || hitos.some(esNorma)) return null;
   const i = sim.decidido.findIndex(d => d === 'registro' || d === 'contacto');
   return i >= 0 ? (hitos[i] || {}).cuando || '' : 'No habría intervenido';
+}
+
+/** Aciertos del quiz verdadero/falso. La respuesta correcta viaja en
+ *  opciones[0] ('V' o 'F'), así que se puede corregir sin consultar nada. */
+function puntajeQuiz(j, resp) {
+  const vf = (j.preguntas || []).filter(p => p.tipo === 'vf');
+  if (!vf.length) return null;
+  let ok = 0, contestadas = 0;
+  vf.forEach(p => {
+    const correcta = (p.opciones || [])[0] === 'V' ? 'Verdadero' : 'Falso';
+    if (resp[p.id]) { contestadas++; if (resp[p.id] === correcta) ok++; }
+  });
+  return {ok, de: vf.length, contestadas};
 }
 
 /** Resumen de lo decidido, para que viaje junto a las respuestas. */
@@ -2398,10 +2474,17 @@ function resumenSim() {
   if (!sim || !sim.caso) return null;
   const hitos = sim.caso.hitos || [];
   if (!sim.decidido.filter(Boolean).length) return null;
-  const partes = hitos.map((h, i) => {
-    const d = sim.decidido[i];
-    return `${h.cuando}: ${d ? (OPCIONES.find(o=>o.id===d)||{}).txt : 'sin responder'}`;
-  });
+  // Los hitos anclados al reglamento guardan el TEXTO de la alternativa, no un
+  // id: antes esto devolvía "undefined" en cada paso y la evidencia que le
+  // llegaba al equipo directivo quedaba inservible.
+  const etiqueta = (h, d) => {
+    if (!d) return 'sin responder';
+    if (esNorma(h)) return d;
+    return (opcionesDe(sim.caso).find(o => o.id === d) || {txt: d}).txt;
+  };
+  const partes = hitos.map((h, i) => `${h.cuando}: ${etiqueta(h, sim.decidido[i])}`);
+  const pts = puntaje(sim.caso, sim.decidido);
+  if (pts) return `Respondió ${pts.ok} de ${pts.de} según el documento. ` + partes.join(' | ');
   const mi = sim.decidido.findIndex(d => d === 'registro' || d === 'contacto');
   return (mi >= 0 ? `Su punto de acción fue ${hitos[mi].cuando}. ` : 'No habría intervenido en ningún mes. ')
     + partes.join(' | ');
