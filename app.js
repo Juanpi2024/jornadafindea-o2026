@@ -6,6 +6,8 @@
    ===================================================================== */
 
 const API = 'https://igmmdzrumksuuueqtnex.supabase.co/functions/v1/talleres';
+// La casilla de sugerencias vive en su propia función: si falla, la jornada sigue.
+const API_SUG = 'https://igmmdzrumksuuueqtnex.supabase.co/functions/v1/sugerencias';
 const MAX_PALABRAS = 2000;
 const VIDEO_PEI = 'LKYhcTNcrFo';   // resumen del PEI en video
 
@@ -67,6 +69,17 @@ async function api(payload) {
   if (d.error) throw new Error(d.error);
   return d;
 }
+async function apiSug(payload) {
+  const r = await fetch(API_SUG, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload)
+  });
+  const d = await r.json().catch(() => ({error: 'El servidor respondió algo ilegible.'}));
+  if (d.error) throw new Error(d.error);
+  return d;
+}
+
 const esRed = (m) => /Failed to fetch|NetworkError|ilegible|Load failed/i.test(m);
 const yoApi = () => ({nombre: app.yo.nombre, codigo: app.yo.codigo || ''});
 
@@ -86,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#tutorGlobo').addEventListener('click', () => abrirTutor($('#tutorGlobo').dataset.p || ''));
   $('#tutorCerrar').addEventListener('click', cerrarTutor);
   activarVideos('#tutorialApp');
+  $('#formBuzon').addEventListener('submit', enviarSugerencia);
   window.addEventListener('hashchange', ruta);
   window.addEventListener('online', reintentar);
   arrancar();
@@ -407,6 +421,73 @@ function bloqueCierre(j) {
     <p class="eyebrow">Antes de enviar · qué te llevas de hoy</p>
     <ul>${c.lleva.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     ${c.releer ? `<p class="mcRel"><b>Si quieres repasar:</b> ${esc(c.releer)}</p>` : ''}</div>`;
+}
+
+/** Las sugerencias recibidas, al pie del panel. Se piden aparte para que un
+ *  fallo de la casilla no deje al equipo directivo sin su avance. */
+async function cargarSugerencias() {
+  const cont = document.getElementById('panelSug');
+  if (cont) cont.remove();
+  const caja = document.createElement('section');
+  caja.id = 'panelSug';
+  caja.className = 'card';
+  caja.style.marginTop = '18px';
+  caja.innerHTML = '<h2 style="margin:0 0 4px">Sugerencias sobre la aplicación</h2>' +
+                   '<p class="muted" style="margin:0">Cargando…</p>';
+  $('#panelBody').insertAdjacentElement('afterend', caja);
+  try {
+    const d = await apiSug({action:'listar', clave: panelDatos.clave});
+    const ss = d.sugerencias || [];
+    const nuevas = ss.filter(x => !x.leida).length;
+    caja.innerHTML = `<h2 style="margin:0 0 4px">Sugerencias sobre la aplicación</h2>
+      <p class="muted" style="margin:0 0 10px">${ss.length} en total${nuevas ? ` · <b>${nuevas} sin leer</b>` : ''}</p>` +
+      (ss.length ? ss.map(x => `<article class="sug${x.leida ? ' leida' : ''}" data-id="${esc(x.id)}">
+          <p>${esc(x.texto)}</p>
+          <div class="meta">
+            <span>${x.nombre ? '<b>' + esc(x.nombre) + '</b>' : 'Anónima'}</span>
+            <span>${esc(fdateLarga(String(x.creado_en).slice(0,10)))}</span>
+            ${x.jornada_id ? `<span>desde ${esc(x.jornada_id)}</span>` : ''}
+            <button type="button" class="btn marcarSug" data-id="${esc(x.id)}"
+              data-leida="${x.leida ? '1' : '0'}" style="padding:4px 10px;font-size:12.5px">
+              ${x.leida ? 'Marcar sin leer' : 'Marcar leída'}</button>
+          </div>
+        </article>`).join('')
+        : '<p class="muted">Todavía no llega ninguna.</p>');
+    caja.querySelectorAll('.marcarSug').forEach(b => b.addEventListener('click', async () => {
+      b.disabled = true;
+      try {
+        await apiSug({action:'marcar', clave: panelDatos.clave, id: b.dataset.id,
+                      leida: b.dataset.leida !== '1'});
+        cargarSugerencias();
+      } catch (ex) { toast(ex.message); b.disabled = false; }
+    }));
+  } catch (ex) {
+    caja.innerHTML = '<h2 style="margin:0 0 4px">Sugerencias sobre la aplicación</h2>' +
+      '<p class="err">No se pudieron cargar: ' + esc(ex.message) + '</p>';
+  }
+}
+
+/** La casilla de sugerencias: anónima, con nombre opcional. */
+async function enviarSugerencia(e) {
+  e.preventDefault();
+  const texto = $('#sugTexto').value.trim();
+  const err = $('#errBuzon'); err.hidden = true;
+  if (texto.length < 3) {
+    err.textContent = 'Escribe tu sugerencia antes de enviarla.'; err.hidden = false; return;
+  }
+  const btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  try {
+    await apiSug({action:'enviar', texto, nombre: $('#sugNombre').value.trim(),
+                  jornadaId: (app.jornada || {}).id || null});
+    $('#formBuzon').innerHTML =
+      '<p class="gracias"><span aria-hidden="true">\u2713</span> Gracias. Tu sugerencia quedó registrada.</p>';
+  } catch (ex) {
+    err.textContent = esRed(ex.message)
+      ? 'No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.' : ex.message;
+    err.hidden = false;
+    btn.disabled = false; btn.textContent = 'Enviar sugerencia';
+  }
 }
 
 /* ---------------------------------------------------------- calendario */
@@ -1602,6 +1683,7 @@ function pintarPanel() {
 
   const sinResponder = fs.filter(f => !Object.keys(hecho[key(f.nombre)] || {}).length);
 
+  cargarSugerencias();
   $('#panelBody').innerHTML = `
     <div class="card">
       <div class="tabCab">

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=272336video-pei-20261129">
+<link rel="stylesheet" href="app.css?v=272336buzon-20261129">
   <link rel="icon" href="img/icono-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="img/icono-180.png">
   <meta name="theme-color" content="#015EA9">
@@ -82,6 +82,36 @@
     <div id="avisoHorario"></div>
     <div class="card" id="calendario"></div>
     <div id="listaJornadas"></div>
+
+    <div class="card buzon" id="buzon">
+      <div class="buzonCab">
+        <span class="buzonIco" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 style="margin:0">¿Algo que mejorar en la aplicación?</h2>
+          <p class="muted" style="margin:4px 0 0">Es anónimo. Deja tu nombre solo si quieres que te respondan.</p>
+        </div>
+      </div>
+      <form id="formBuzon">
+        <label class="sr" for="sugTexto">Tu sugerencia sobre la aplicación</label>
+        <textarea class="in" id="sugTexto" rows="3" maxlength="2000"
+          placeholder="Qué te costó, qué le falta, qué cambiarías…"></textarea>
+        <div class="buzonPie">
+          <div>
+            <label class="sr" for="sugNombre">Tu nombre, si quieres</label>
+            <input class="in" id="sugNombre" type="text" maxlength="120" autocomplete="off"
+              placeholder="Tu nombre (opcional)">
+          </div>
+          <button class="btn pri" type="submit">Enviar sugerencia</button>
+        </div>
+        <p class="err" id="errBuzon" hidden></p>
+      </form>
+    </div>
   </section>
 
   <!-- 3 · Día: nómina -->
@@ -171,7 +201,7 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=272336video-pei-20261129"></script>
+<script src="app.js?v=272336buzon-20261129"></script>
 </body>
 </html>
 
