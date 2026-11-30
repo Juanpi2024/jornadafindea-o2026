@@ -742,7 +742,7 @@ function verDia(j) {
       <div class="materiales destacada">
         <a class="mini" href="aula/consolidado/Consolidado_Aula_2026_presentacion.pdf" target="_blank" rel="noopener">
           <span class="lienzo"><span class="lam">
-            <span class="lamTag">Presentación · 24 láminas</span>
+            <span class="lamTag">Presentación · 20 láminas</span>
             <span class="lamTit">Consolidado técnico<br>pedagógico 2026</span>
             <span class="lamSub">Dimensión 1 · Gestión del Tiempo</span>
           </span><span class="play" aria-hidden="true">\u2315</span></span>
