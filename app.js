@@ -736,9 +736,29 @@ function verDia(j) {
 
   if (hayMaterial(j) && j.sigla === 'AULA') {
     $('#diaMaterial').innerHTML = `<h2>Material de la jornada · Acompañamiento al aula</h2>
-      <p class="muted">El consolidado de las diez visitas al aula de 2026 se revisa dentro del
-        dosier, cuando entres con tu nombre. No se publica abierto porque contiene los registros
-        de observación del equipo.</p>
+      <p class="muted">Los dos documentos del ciclo 2026, tal como se presentaron al consejo.
+        Van sin el panorama individual por docente: ese cuadro queda en el documento interno del
+        equipo directivo.</p>
+      <div class="materiales destacada">
+        <a class="mini" href="aula/consolidado/Consolidado_Aula_2026_presentacion.pdf" target="_blank" rel="noopener">
+          <span class="lienzo"><span class="lam">
+            <span class="lamTag">Presentación · 24 láminas</span>
+            <span class="lamTit">Consolidado técnico<br>pedagógico 2026</span>
+            <span class="lamSub">Dimensión 1 · Gestión del Tiempo</span>
+          </span><span class="play" aria-hidden="true">\u2315</span></span>
+          <span class="miniPie"><b>La presentación del consejo</b>
+            <small>Resultados, análisis, tres estrategias y el taller completo</small></span>
+        </a>
+        <a class="mini" href="aula/consolidado/Consolidado_Aula_2026_informe.pdf" target="_blank" rel="noopener">
+          <span class="lienzo"><span class="lam">
+            <span class="lamTag">Informe · 6 páginas</span>
+            <span class="lamTit">El consolidado<br>técnico</span>
+            <span class="lamSub">Análisis escrito y ejemplos de aula</span>
+          </span><span class="play" aria-hidden="true">\u2315</span></span>
+          <span class="miniPie"><b>El informe escrito</b>
+            <small>Fortalezas, nudos críticos y las tres preguntas con ejemplos</small></span>
+        </a>
+      </div>
       <div class="info"><b>De qué se trata.</b> Dimensión 1: Gestión del Tiempo. Aula, PIE,
         convivencia y dirección diseñan los primeros minutos de clase; primera línea y soporte
         levantan en terreno las condiciones para que esa clase pueda partir a tiempo.</div>
