@@ -7,7 +7,7 @@
 
 const API = 'https://igmmdzrumksuuueqtnex.supabase.co/functions/v1/talleres';
 const MAX_PALABRAS = 2000;
-const VIDEO_PEI = '_9ueGDS01u0';   // resumen del PEI, generado con NotebookLM
+const VIDEO_PEI = 'LKYhcTNcrFo';   // resumen del PEI en video
 
 /* Videos de apoyo que viven en el propio sitio. Verticales, cortos: se ven
    bien en el teléfono, que es donde muchos van a entrar. */
@@ -698,12 +698,12 @@ function verDia(j) {
       <div class="mini">
         <button class="lienzo tapa" type="button" data-yt="${VIDEO_PEI}"
                 aria-label="Reproducir el resumen en video del PEI">
-          <img src="https://i.ytimg.com/vi/${VIDEO_PEI}/hqdefault.jpg" alt="" loading="lazy">
+          <img src="https://i.ytimg.com/vi/${VIDEO_PEI}/maxresdefault.jpg" alt="" loading="lazy">
           <span class="play" aria-hidden="true">\u25b6</span><span class="dur">YouTube</span>
         </button>
         <span class="miniPie">
           <b>Resumen del PEI en video</b>
-          <small>Versión corta y conversada, si prefieres escuchar antes de leer</small>
+          <small>Si prefieres escuchar antes de leer</small>
         </span>
       </div>
     </div>

@@ -281,7 +281,7 @@ td.si{color:var(--verde-tx)}td.tarde{color:var(--ambar-tx)}td.no{color:#4E5C7C}
    a todo el ancho. Se le pone techo. */
 /* Los dos documentos largos —la presentación narrada y el resumen en
    video— comparten la fila de arriba. El resto es consulta y va chico. */
-.materiales.destacada{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));max-width:900px}
+.materiales.destacada{grid-template-columns:repeat(auto-fit,minmax(295px,1fr))}
 .materiales.destacada .lienzo{position:relative;aspect-ratio:16/9;overflow:hidden}
 .materiales.destacada .tapa{background:#0F2C47}
 .materiales.destacada .mini img{width:100%;height:100%;object-fit:cover;display:block}
