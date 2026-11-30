@@ -1,0 +1,388 @@
+{
+ "institucional": {
+  "registros": 201,
+  "personas": 196,
+  "final": 137,
+  "promovidos": 87,
+  "reprobados": 50,
+  "retirados": 64,
+  "articulo7": 53,
+  "promedio": 4.8,
+  "asistencia": 61.5,
+  "desertores": 37
+ },
+ "cursos": [
+  {
+   "curso": "1ERO Y 2DO MEDIO HC",
+   "final": 17,
+   "promovidos": 6,
+   "reprobados": 11,
+   "retirados": 18,
+   "aprobacion": 35,
+   "promedio": 3.3,
+   "asistencia": 41
+  },
+  {
+   "curso": "1ERO Y 2DO MEDIO INDUSTRIAL",
+   "final": 30,
+   "promovidos": 13,
+   "reprobados": 17,
+   "retirados": 9,
+   "aprobacion": 43,
+   "promedio": 4.4,
+   "asistencia": 63
+  },
+  {
+   "curso": "1ERO Y 2DO MEDIO TECNICA",
+   "final": 7,
+   "promovidos": 4,
+   "reprobados": 3,
+   "retirados": 5,
+   "aprobacion": 57,
+   "promedio": 4.6,
+   "asistencia": 55
+  },
+  {
+   "curso": "3ERO MEDIO INDUSTRIAL",
+   "final": 6,
+   "promovidos": 6,
+   "reprobados": 0,
+   "retirados": 5,
+   "aprobacion": 100,
+   "promedio": 5.6,
+   "asistencia": 81
+  },
+  {
+   "curso": "3ERO MEDIO TECNICA",
+   "final": 20,
+   "promovidos": 17,
+   "reprobados": 3,
+   "retirados": 7,
+   "aprobacion": 85,
+   "promedio": 5.6,
+   "asistencia": 67
+  },
+  {
+   "curso": "3°Y4° HC",
+   "final": 27,
+   "promovidos": 18,
+   "reprobados": 9,
+   "retirados": 18,
+   "aprobacion": 67,
+   "promedio": 5.0,
+   "asistencia": 61
+  },
+  {
+   "curso": "4TO TECNICA",
+   "final": 8,
+   "promovidos": 8,
+   "reprobados": 0,
+   "retirados": 0,
+   "aprobacion": 100,
+   "promedio": 6.5,
+   "asistencia": 82
+  },
+  {
+   "curso": "4° INDUSTRIAL",
+   "final": 9,
+   "promovidos": 9,
+   "reprobados": 0,
+   "retirados": 0,
+   "aprobacion": 100,
+   "promedio": 5.8,
+   "asistencia": 79
+  },
+  {
+   "curso": "7MO Y 8VO BASICO",
+   "final": 13,
+   "promovidos": 6,
+   "reprobados": 7,
+   "retirados": 2,
+   "aprobacion": 46,
+   "promedio": 3.8,
+   "asistencia": 45
+  }
+ ],
+ "edad": [
+  {
+   "grupo": "Menores de edad",
+   "personas": 54,
+   "final": 43,
+   "promovidos": 26,
+   "reprobados": 17,
+   "retirados": 12,
+   "desertores": 9
+  },
+  {
+   "grupo": "Mayores de edad",
+   "personas": 142,
+   "final": 94,
+   "promovidos": 61,
+   "reprobados": 33,
+   "retirados": 52,
+   "desertores": 28
+  }
+ ],
+ "asignaturas": [
+  {
+   "subject": "ACTIVIDAD CON LA FAMILIA",
+   "n": 8,
+   "promedio": 6.6,
+   "aprobados": 8,
+   "reprobados": 0
+  },
+  {
+   "subject": "ACTIVIDADES DE EXPRESIÓN CON PÁRVULOS",
+   "n": 20,
+   "promedio": 5.6,
+   "aprobados": 18,
+   "reprobados": 2
+  },
+  {
+   "subject": "ACTIVIDADES EDUCATIVAS CON PÁRVULOS EN SITUACIÓN DE RIESGO SOCIAL",
+   "n": 20,
+   "promedio": 5.8,
+   "aprobados": 18,
+   "reprobados": 2
+  },
+  {
+   "subject": "ACTIVIDADES EDUCATIVAS PARA PÁRVULOS",
+   "n": 7,
+   "promedio": 4.6,
+   "aprobados": 4,
+   "reprobados": 3
+  },
+  {
+   "subject": "ACTIVIDADES MUSICALES CON GUITARRA",
+   "n": 20,
+   "promedio": 5.7,
+   "aprobados": 18,
+   "reprobados": 2
+  },
+  {
+   "subject": "ACTIVIDADES RECREATIVAS PARA PÁRVULOS",
+   "n": 8,
+   "promedio": 6.4,
+   "aprobados": 8,
+   "reprobados": 0
+  },
+  {
+   "subject": "ALIMENTACIÓN DE PÁRVULOS",
+   "n": 20,
+   "promedio": 6.0,
+   "aprobados": 17,
+   "reprobados": 3
+  },
+  {
+   "subject": "ARTES VISUALES",
+   "n": 17,
+   "promedio": 3.6,
+   "aprobados": 8,
+   "reprobados": 9
+  },
+  {
+   "subject": "AYUDANTE DE INSTALADOR ELÉCTRICO",
+   "n": 13,
+   "promedio": 3.6,
+   "aprobados": 6,
+   "reprobados": 7
+  },
+  {
+   "subject": "CIENCIAS NATURALES",
+   "n": 94,
+   "promedio": 4.5,
+   "aprobados": 59,
+   "reprobados": 35
+  },
+  {
+   "subject": "CONSUMO Y CALIDAD DE VIDA",
+   "n": 26,
+   "promedio": 5.8,
+   "aprobados": 24,
+   "reprobados": 2
+  },
+  {
+   "subject": "CONVIVENCIA SOCIAL",
+   "n": 44,
+   "promedio": 5.9,
+   "aprobados": 39,
+   "reprobados": 5
+  },
+  {
+   "subject": "DISEÑO, OPERACIÓN Y MANTENIMIENTO DE SISTEMAS DE CONTROL ELÉCTRICO",
+   "n": 6,
+   "promedio": 5.9,
+   "aprobados": 6,
+   "reprobados": 0
+  },
+  {
+   "subject": "EDUCACIÓN MATEMÁTICA",
+   "n": 83,
+   "promedio": 4.5,
+   "aprobados": 63,
+   "reprobados": 20
+  },
+  {
+   "subject": "ESTUDIOS SOCIALES",
+   "n": 57,
+   "promedio": 5.4,
+   "aprobados": 46,
+   "reprobados": 11
+  },
+  {
+   "subject": "HISTORIA, GEOGRAFÍA Y CIENCIAS SOCIALES",
+   "n": 54,
+   "promedio": 4.4,
+   "aprobados": 36,
+   "reprobados": 18
+  },
+  {
+   "subject": "IDIOMA EXTRANJERO (INGLÉS)",
+   "n": 53,
+   "promedio": 4.4,
+   "aprobados": 36,
+   "reprobados": 17
+  },
+  {
+   "subject": "INGLÉS",
+   "n": 54,
+   "promedio": 3.5,
+   "aprobados": 27,
+   "reprobados": 27
+  },
+  {
+   "subject": "INSERCIÓN LABORAL",
+   "n": 44,
+   "promedio": 5.7,
+   "aprobados": 38,
+   "reprobados": 6
+  },
+  {
+   "subject": "INSTALACIONES ELÉCTRICAS",
+   "n": 6,
+   "promedio": 5.1,
+   "aprobados": 6,
+   "reprobados": 0
+  },
+  {
+   "subject": "LENGUA CASTELLANA Y COMUNICACIÓN",
+   "n": 83,
+   "promedio": 5.4,
+   "aprobados": 70,
+   "reprobados": 13
+  },
+  {
+   "subject": "LENGUA Y LITERATURA",
+   "n": 54,
+   "promedio": 4.4,
+   "aprobados": 33,
+   "reprobados": 21
+  },
+  {
+   "subject": "MANEJO DE LA HIGIENE EN PÁRVULOS",
+   "n": 20,
+   "promedio": 6.0,
+   "aprobados": 18,
+   "reprobados": 2
+  },
+  {
+   "subject": "MANTENIMIENTO DE MÁQUINAS, EQUIPOS Y SISTEMAS ELÉCTRICOS",
+   "n": 30,
+   "promedio": 4.0,
+   "aprobados": 17,
+   "reprobados": 13
+  },
+  {
+   "subject": "MANTENIMIENTO Y OPERACIÓN DE MÁQUINAS Y EQUIPOS ELÉCTRICOS",
+   "n": 6,
+   "promedio": 5.9,
+   "aprobados": 6,
+   "reprobados": 0
+  },
+  {
+   "subject": "MATEMÁTICA",
+   "n": 54,
+   "promedio": 3.5,
+   "aprobados": 25,
+   "reprobados": 29
+  },
+  {
+   "subject": "MATERIAL DIDÁCTICO Y DE AMBIENTACIÓN",
+   "n": 7,
+   "promedio": 4.5,
+   "aprobados": 4,
+   "reprobados": 3
+  },
+  {
+   "subject": "MEDICIÓN Y ANÁLISIS DE COMPONENTES Y CIRCUITOS ELECTRÓNICOS",
+   "n": 9,
+   "promedio": 6.0,
+   "aprobados": 9,
+   "reprobados": 0
+  },
+  {
+   "subject": "MONTAJES Y CONSTRUCCIONES ELÉCTRICAS",
+   "n": 9,
+   "promedio": 5.7,
+   "aprobados": 9,
+   "reprobados": 0
+  },
+  {
+   "subject": "OPERACIÓN Y PROGRAMA DE SISTEMA DE CONTROL P.L.C.",
+   "n": 9,
+   "promedio": 5.7,
+   "aprobados": 9,
+   "reprobados": 0
+  },
+  {
+   "subject": "PENSAMIENTO COMPUTACIONAL",
+   "n": 17,
+   "promedio": 3.7,
+   "aprobados": 8,
+   "reprobados": 9
+  },
+  {
+   "subject": "PROYECTOS ELÉCTRICOS EN BAJA TENSIÓN",
+   "n": 6,
+   "promedio": 4.3,
+   "aprobados": 4,
+   "reprobados": 2
+  },
+  {
+   "subject": "RESPONSABILIDAD PERSONAL Y SOCIAL",
+   "n": 17,
+   "promedio": 3.6,
+   "aprobados": 8,
+   "reprobados": 9
+  },
+  {
+   "subject": "SALUD EN PÁRVULOS",
+   "n": 8,
+   "promedio": 6.8,
+   "aprobados": 8,
+   "reprobados": 0
+  },
+  {
+   "subject": "SISTEMAS ELECTRÓNICOS DIGITALES",
+   "n": 9,
+   "promedio": 5.2,
+   "aprobados": 9,
+   "reprobados": 0
+  },
+  {
+   "subject": "TECNOLOGÍAS DE LA INFORMACIÓN Y DE LAS TELECOMUNICACIONES",
+   "n": 26,
+   "promedio": 6.1,
+   "aprobados": 24,
+   "reprobados": 2
+  },
+  {
+   "subject": "TRABAJO EDUCATIVO CON PÁRVULOS EN MODALIDAD NO CONVENCIONAL",
+   "n": 8,
+   "promedio": 6.6,
+   "aprobados": 8,
+   "reprobados": 0
+  }
+ ],
+ "corte": "30/11/2026"
+}

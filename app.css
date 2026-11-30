@@ -755,3 +755,24 @@ a.dia.jor.trancada:hover{border-color:var(--azul);background:#C3DCF1}
   padding:9px 2px;border-bottom:1px solid #EEF3F9;font-size:14px}
 #panelCon .conFila b{font-size:16px;font-variant-numeric:tabular-nums}
 #panelCon .conFila .muted{font-size:12.5px;white-space:nowrap}
+
+/* Estadística 2026 · tarjeta destacada en portada y en cada dosier. */
+.estad{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit;
+  border:1px solid #BFD4E8;background:linear-gradient(120deg,#EAF3FB,#F6FBF8 70%);
+  box-shadow:0 2px 10px rgba(1,94,169,.1);transition:transform .12s,box-shadow .12s}
+.estad:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(1,94,169,.16)}
+.estad .estadIco{font-size:30px;flex:0 0 auto;width:54px;height:54px;display:grid;place-items:center;
+  background:#fff;border:1px solid var(--borde);border-radius:13px}
+.estad .estadTx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.estad .estadTx b{font-size:17px;color:var(--tinta)}
+.estad .estadSub{font-size:13px;color:var(--tinta3);line-height:1.4}
+.estad .estadKpis{font-size:13px;color:var(--tinta2);margin-top:3px}
+.estad .estadKpis b{color:var(--azul-osc);font-variant-numeric:tabular-nums}
+.estad .estadGo{margin-left:auto;flex:0 0 auto;font-weight:700;color:var(--azul);
+  background:#fff;border:1px solid var(--borde);border-radius:9px;padding:9px 14px;font-size:14px}
+/* Versión compacta dentro del dosier de cada jornada. */
+.estad.mini{margin:0 0 14px;padding:13px 15px;gap:12px}
+.estad.mini .estadIco{width:42px;height:42px;font-size:22px;border-radius:10px}
+.estad.mini .estadTx b{font-size:15px}
+.estad.mini .estadSub{display:none}
+@media(max-width:560px){.estad .estadGo{display:none}.estad .estadKpis{font-size:12px}}

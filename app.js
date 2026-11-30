@@ -394,6 +394,18 @@ const CURSO = {
   },
 };
 
+/** Tarjeta compacta de la estadística 2026, para el dosier de cada jornada. */
+function tarjetaEstadistica() {
+  return `<a class="estad mini" href="estadistica/index.html" target="_blank" rel="noopener">
+    <span class="estadIco" aria-hidden="true">\u{1F4CA}</span>
+    <span class="estadTx">
+      <b>Estadística 2026 CEIA</b>
+      <span class="estadKpis"><b>137</b> matriculados \u00B7 <b>63%</b> promoci\u00F3n \u00B7 <b>61,5%</b> asistencia \u00B7 <b>37</b> deserci\u00F3n</span>
+    </span>
+    <span class="estadGo" aria-hidden="true">Ver \u2192</span>
+  </a>`;
+}
+
 /** El objetivo, arriba del todo: un mini curso parte diciendo a qué se va. */
 function bloqueObjetivo(j) {
   const c = CURSO[j.id];
@@ -1053,6 +1065,9 @@ function verJornada(j) {
   if (j.id === 'evaluacion-dia-1') {
     $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaEvaluacion();
   }
+
+  // Estadística 2026: insumo de todas las jornadas, arriba del dosier.
+  $('#jDosier').insertAdjacentHTML('afterbegin', tarjetaEstadistica());
 
   // El caso, mes a mes
   $('#jCaso').hidden = !usaCaso;

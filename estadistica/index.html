@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estadística 2026 · CEIA Juanita Zúñiga Fuentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../img/icono-32.png" sizes="32x32">
+<style>
+*{box-sizing:border-box}
+:root{--azul:#015EA9;--azul-osc:#014A86;--amarillo:#FFF00F;--oro:#C79400;
+  --fondo:#DDE8F3;--panel:#FFFFFF;--borde:#C3D6E8;--tinta:#0F2C47;--tinta2:#3B5A76;--tinta3:#4E6275;
+  --verde:#0F8A5F;--verde-tx:#0B6B4F;--ambar:#C77A00;--ambar-tx:#8F5A00;--rojo:#C62828}
+html,body{margin:0;padding:0}
+body{background:var(--fondo);color:var(--tinta);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(1000px 640px at 10% -8%,rgba(1,94,169,.18),transparent 62%),
+  radial-gradient(820px 560px at 96% 4%,rgba(255,240,15,.38),transparent 60%)}
+a{color:var(--azul)}
+main{max-width:1060px;margin:auto;padding:22px 18px 70px}
+.top{border-bottom:1px solid var(--borde);background:rgba(255,255,255,.93);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--azul) 0 62%,var(--amarillo) 62% 100%)}
+.top .in{max-width:1060px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top .logo{height:40px}
+.top b{font-size:15px;font-weight:800}.top small{display:block;font-weight:400;font-size:11.5px;color:var(--tinta3)}
+.volver{margin-left:auto;font-weight:600;text-decoration:none;color:var(--azul);background:#EDF3FA;border:1px solid var(--borde);border-radius:8px;padding:8px 13px;font-size:14px}
+h1{font-size:clamp(23px,4.6vw,34px);letter-spacing:-.02em;margin:0 0 4px}
+.sub{color:var(--tinta2);margin:0 0 20px;max-width:70ch}
+.card{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 3px rgba(15,44,71,.05)}
+h2{font-size:19px;margin:0 0 3px}.lede{color:var(--tinta3);font-size:13.5px;margin:0 0 16px}
+/* Titulares */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{border:1px solid var(--borde);border-radius:12px;padding:15px 16px;background:linear-gradient(180deg,rgba(1,94,169,.04),transparent)}
+.tile .n{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .k{font-size:13px;color:var(--tinta3);margin-top:5px}
+.tile.v .n{color:var(--verde-tx)}.tile.r .n{color:var(--rojo)}.tile.a .n{color:var(--ambar-tx)}
+/* Barras */
+.fila{display:grid;grid-template-columns:minmax(120px,1.4fr) 2.4fr auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EEF3F9}
+.fila:last-child{border-bottom:0}
+.fila .et{font-size:13.5px;font-weight:600}
+.barra{height:16px;border-radius:8px;background:#EDF2F8;overflow:hidden;display:flex}
+.barra i{display:block;height:100%}
+.pv{background:var(--verde)}.pr{background:var(--rojo)}.pa{background:var(--ambar)}
+.fila .v{font-size:13px;color:var(--tinta3);white-space:nowrap;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #EEF3F9}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--tinta3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+td b{font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700}
+.chip.ok{background:#D9F0E6;color:var(--verde-tx)}.chip.mid{background:#FCECCF;color:var(--ambar-tx)}.chip.low{background:#F8D9D9;color:var(--rojo)}
+.nota{font-size:12.5px;color:var(--tinta3);border-left:3px solid var(--borde);padding:4px 0 4px 12px;margin:14px 0 0}
+.pie{text-align:center;color:var(--tinta3);font-size:12.5px;margin-top:28px}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tinta3);margin:0 0 12px}
+.leyenda span{display:flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:560px){.fila{grid-template-columns:1fr;gap:4px}.barra{order:3}.top small{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <img class="logo" src="../img/logo.png" alt="">
+  <div><b>Estadística 2026</b><small>CEIA Juanita Zúñiga Fuentes · Parral</small></div>
+  <a class="volver" href="../index.html">← Volver a la app</a>
+</div></header>
+<main>
+  <h1>Resultados de fin de año · 2026</h1>
+  <p class="sub">Cifras institucionales del cierre 2026, construidas desde las nueve actas y los cuatro informes de rendimiento SIGE. Son datos <b>agregados</b>: ninguna persona aparece identificada.</p>
+
+  <section class="card">
+    <h2>El colegio en una mirada</h2>
+    <p class="lede">Matrícula final según actas. Los 201 registros incluyen retiros y no son personas únicas.</p>
+    <div class="tiles" id="tiles"></div>
+    <p class="nota" id="notaInst"></p>
+  </section>
+
+  <section class="card">
+    <h2>Promoción por curso</h2>
+    <p class="lede">Sobre la matrícula final de cada curso. Verde promovidos, rojo reprobados.</p>
+    <div class="leyenda"><span><i class="sw" style="background:var(--verde)"></i>Promovidos</span><span><i class="sw" style="background:var(--rojo)"></i>Reprobados</span></div>
+    <div id="cursos"></div>
+  </section>
+
+  <section class="card">
+    <h2>Rendimiento y asistencia por curso</h2>
+    <p class="lede">Promedio general del curso y asistencia media.</p>
+    <div style="overflow-x:auto"><table id="tablaCursos"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Menores y mayores de edad</h2>
+    <p class="lede">Corte al 30/11/2026. Permite ver dónde se concentra la deserción.</p>
+    <div style="overflow-x:auto"><table id="tablaEdad"></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Aprobación por asignatura</h2>
+    <p class="lede">Agregado de todas las secciones de cada asignatura. Nota final ≥ 4,0 aprueba.</p>
+    <div style="overflow-x:auto"><table id="tablaAsig"></table></div>
+  </section>
+
+  <p class="pie">Fuente: 9 actas + 4 informes SIGE 2026 · Datos agregados, sin información individual · CEIA Juanita Zúñiga Fuentes</p>
+</main>
+<script>
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const tono=p=>p>=70?'ok':p>=50?'mid':'low';
+fetch('datos.json').then(r=>r.json()).then(d=>{
+  const i=d.institucional;
+  document.getElementById('tiles').innerHTML=[
+    ['v',i.final,'Matrícula final'],
+    ['v',i.promovidos+' · '+pct(i.promovidos,i.final)+'%','Promovidos'],
+    ['r',i.reprobados+' · '+pct(i.reprobados,i.final)+'%','Reprobados'],
+    ['',i.promedio.toString().replace('.',','),'Promedio general'],
+    ['a',i.asistencia.toString().replace('.',',')+'%','Asistencia media'],
+    ['r',i.retirados,'Retiros'],
+    ['a',i.desertores,'Deserción (<50% asist.)'],
+    ['',i.articulo7,'Promovidos por Art. 7'],
+  ].map(([c,n,k])=>`<div class="tile ${c}"><div class="n">${n}</div><div class="k">${k}</div></div>`).join('');
+  document.getElementById('notaInst').textContent=
+    `${i.registros} registros en total (incluyen ${i.retirados} retiros) · ${i.personas} personas distintas · ${i.final} matrícula final según actas.`;
+
+  document.getElementById('cursos').innerHTML=d.cursos.map(c=>{
+    const pv=pct(c.promovidos,c.final),pr=pct(c.reprobados,c.final);
+    return `<div class="fila"><span class="et">${c.curso}</span>
+      <span class="barra"><i class="pv" style="width:${pv}%"></i><i class="pr" style="width:${pr}%"></i></span>
+      <span class="v">${c.promovidos}/${c.final} · ${pv}%</span></div>`;
+  }).join('');
+
+  document.getElementById('tablaCursos').innerHTML=
+    '<tr><th>Curso</th><th>Final</th><th>Promedio</th><th>Asistencia</th><th>Aprobación</th></tr>'+
+    d.cursos.map(c=>`<tr><td>${c.curso}</td><td><b>${c.final}</b></td>
+      <td><b>${c.promedio.toString().replace('.',',')}</b></td>
+      <td><b>${c.asistencia}%</b></td>
+      <td><span class="chip ${tono(c.aprobacion)}">${c.aprobacion}%</span></td></tr>`).join('');
+
+  document.getElementById('tablaEdad').innerHTML=
+    '<tr><th>Grupo</th><th>Personas</th><th>Final</th><th>Promovidos</th><th>Reprobados</th><th>Retiros</th><th>Deserción</th></tr>'+
+    d.edad.map(g=>`<tr><td>${g.grupo}</td><td><b>${g.personas}</b></td><td>${g.final}</td>
+      <td>${g.promovidos}</td><td>${g.reprobados}</td><td>${g.retirados}</td>
+      <td><span class="chip low">${g.desertores}</span></td></tr>`).join('');
+
+  const asig=d.asignaturas.slice().sort((a,b)=>b.promedio-a.promedio);
+  document.getElementById('tablaAsig').innerHTML=
+    '<tr><th>Asignatura</th><th>Notas</th><th>Promedio</th><th>Aprobados</th><th>Reprobados</th><th>% aprob.</th></tr>'+
+    asig.map(a=>{const p=pct(a.aprobados,a.aprobados+a.reprobados);
+      return `<tr><td>${a.subject}</td><td>${a.n}</td>
+      <td><b>${a.promedio.toString().replace('.',',')}</b></td>
+      <td>${a.aprobados}</td><td>${a.reprobados}</td>
+      <td><span class="chip ${tono(p)}">${p}%</span></td></tr>`;}).join('');
+});
+</script>
+</body>
+</html>
