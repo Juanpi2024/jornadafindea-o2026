@@ -1206,34 +1206,34 @@ function leerForm(j) {
 }
 
 async function enviar(j) {
-  const resp = leerForm(j);
-  const larga = j.preguntas.find(p => p.tipo === 'texto' && palabras(resp[p.id]) > MAX_PALABRAS);
-  if (larga) {
-    toast(`La pregunta "${larga.enunciado.slice(0,40)}…" pasa las ${MAX_PALABRAS} palabras. Acórtala antes de enviar.`, 6000);
-    const t = $('#formJ').querySelector(`[name="${larga.id}"]`);
-    if (t) { t.focus(); t.scrollIntoView({behavior:'smooth', block:'center'}); }
-    return;
-  }
-  const items = j.preguntas.map(p => ({id:p.id, enunciado:p.enunciado, informe:p.informe||'', respuesta:resp[p.id]||''}));
-  // El recorrido mes a mes viaja junto a las respuestas: al equipo directivo le sirve
-  // saber en qué mes habría actuado cada función.
-  const rec = resumenSim();
-  if (rec) items.push({id:'sim', enunciado:'Recorrido del caso: en qué punto habría actuado', informe:'', respuesta:rec});
-  // Datos internos para el panel. Empiezan con "_" y no se muestran como respuestas.
-  if (abrioDosier) items.push({id:'_tiempo', enunciado:'Segundos en la plataforma', informe:'',
-    respuesta: String(Math.max(1, Math.round((Date.now() - abrioDosier)/1000)))});
-  const mesSim = mesEnQueActuaria();
-  if (mesSim !== null) items.push({id:'_mes', enunciado:'Mes en que habría actuado', informe:'', respuesta: mesSim});
-  // Aciertos del quiz y del caso: así el panel los lee directo, sin recalcular.
-  const pq = puntajeQuiz(j, resp);
-  if (pq) items.push({id:'_quiz', enunciado:'Aciertos del quiz', informe:'',
-    respuesta: `${pq.ok} de ${pq.de}`});
-  const pc = (sim && sim.caso) ? puntaje(sim.caso, sim.decidido) : null;
-  if (pc) items.push({id:'_caso', enunciado:'Aciertos del caso según el documento', informe:'',
-    respuesta: `${pc.ok} de ${pc.de}`});
   const btn = $('#formJ').querySelector('button[type=submit]');
-  btn.disabled = true; btn.textContent = 'Enviando…';
+  const yaRespondio = !!hechas(j.id);
+  const txtBtn = yaRespondio ? 'Actualizar mis respuestas' : 'Enviar mis respuestas';
+  let items = [];
   try {
+    const resp = leerForm(j);
+    const larga = j.preguntas.find(p => p.tipo === 'texto' && palabras(resp[p.id]) > MAX_PALABRAS);
+    if (larga) {
+      toast(`La pregunta "${larga.enunciado.slice(0,40)}…" pasa las ${MAX_PALABRAS} palabras. Acórtala antes de enviar.`, 6000);
+      const t = $('#formJ').querySelector(`[name="${larga.id}"]`);
+      if (t) { t.focus(); t.scrollIntoView({behavior:'smooth', block:'center'}); }
+      return;
+    }
+    items = j.preguntas.map(p => ({id:p.id, enunciado:p.enunciado, informe:p.informe||'', respuesta:resp[p.id]||''}));
+    // Datos del panel. Cada cálculo va protegido: si uno falla con un dato raro,
+    // NO debe impedir que se guarden las respuestas de la persona.
+    let rec = null; try { rec = resumenSim(); } catch (_) {}
+    if (rec) items.push({id:'sim', enunciado:'Recorrido del caso: en qué punto habría actuado', informe:'', respuesta:rec});
+    if (abrioDosier) items.push({id:'_tiempo', enunciado:'Segundos en la plataforma', informe:'',
+      respuesta: String(Math.max(1, Math.round((Date.now() - abrioDosier)/1000)))});
+    let mesSim = null; try { mesSim = mesEnQueActuaria(); } catch (_) {}
+    if (mesSim !== null) items.push({id:'_mes', enunciado:'Mes en que habría actuado', informe:'', respuesta: mesSim});
+    let pq = null; try { pq = puntajeQuiz(j, resp); } catch (_) {}
+    if (pq) items.push({id:'_quiz', enunciado:'Aciertos del quiz', informe:'', respuesta: `${pq.ok} de ${pq.de}`});
+    let pc = null; try { pc = (sim && sim.caso) ? puntaje(sim.caso, sim.decidido) : null; } catch (_) {}
+    if (pc) items.push({id:'_caso', enunciado:'Aciertos del caso según el documento', informe:'', respuesta: `${pc.ok} de ${pc.de}`});
+
+    btn.disabled = true; btn.textContent = 'Enviando…';
     const r = await api({action:'guardar', jornadaId:j.id, casoId:casoDeLaJornada(j.id), items, ...yoApi()});
     ls.del(LS_BORR + j.id);
     (app.datos.respondidas = app.datos.respondidas.filter(x => x.jornadaId !== j.id)).push({
@@ -1245,15 +1245,20 @@ async function enviar(j) {
                          : '✓ Enviado. ¡Gracias!');
     location.hash = '';
   } catch (ex) {
-    if (esRed(ex.message)) {
+    const msg = (ex && ex.message) ? ex.message : String(ex);
+    if (esRed(msg)) {
       const p = ls.get(LS_PEND, []);
       p.push({jornadaId:j.id, casoId:casoDeLaJornada(j.id), items, nombre:app.yo.nombre, codigo:app.yo.codigo});
       ls.set(LS_PEND, p);
       toast('Sin conexión: tus respuestas quedaron guardadas aquí y se enviarán solas cuando vuelva el internet.', 6000);
       location.hash = '';
-    } else { toast(ex.message, 6000); }
+    } else {
+      toast('No se pudo enviar: ' + msg + '. Intenta de nuevo; si sigue, recarga con Ctrl+F5.', 7000);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = txtBtn;
   }
-  btn.disabled = false;
 }
 
 async function reintentar() {
