@@ -1000,7 +1000,7 @@ function verJornada(j) {
   const prev = (reg && itemsAObjeto(reg.items)) || ls.get(LS_BORR + j.id, {});
   const cajaMatrices = $('#jMatrices'); if (cajaMatrices) cajaMatrices.hidden = false;
   const caso = casoDe(j.id);
-  const usaCaso = j.preguntas.some(p => p.id.startsWith('c'));
+  const usaCaso = !!caso;   // el caso se muestra si la persona lo tiene asignado, no por las preguntas de opinión
   if (j.id === 'evaluacion-dia-1') sim = null;
 
   $('#jCab').innerHTML = `
