@@ -659,6 +659,8 @@ function verDia(j) {
     </div><div class="barra"><i style="width:${nom.length?Math.round(list/nom.length*100):0}%"></i></div>`;
 
   // El material de estudio es público: se ve y se escucha sin identificarse.
+  // Cada sigla trae el suyo; antes el del PEI era el que salía por omisión y
+  // aparecía en jornadas que no tienen nada que ver con el Proyecto Educativo.
   $('#diaMaterial').innerHTML = `
     <h2>Material de la jornada</h2>
     <p class="muted">Puedes verlo y escucharlo ahora mismo, sin identificarte.
@@ -730,6 +732,25 @@ function verDia(j) {
 
   if (j.sigla === 'PEI') {
     $('#diaMaterial').insertAdjacentHTML('beforeend', videosPei());
+  }
+
+  if (hayMaterial(j) && j.sigla === 'AULA') {
+    $('#diaMaterial').innerHTML = `<h2>Material de la jornada · Acompañamiento al aula</h2>
+      <p class="muted">El consolidado de las diez visitas al aula de 2026 se revisa dentro del
+        dosier, cuando entres con tu nombre. No se publica abierto porque contiene los registros
+        de observación del equipo.</p>
+      <div class="info"><b>De qué se trata.</b> Dimensión 1: Gestión del Tiempo. Aula, PIE,
+        convivencia y dirección diseñan los primeros minutos de clase; primera línea y soporte
+        levantan en terreno las condiciones para que esa clase pueda partir a tiempo.</div>
+      <div class="materiales compacta" style="margin-top:14px">
+        <a class="mini" href="aula/ronda.html" target="_blank" rel="noopener">
+          <span class="lienzo"><span class="lam">
+            <span class="lamTag">Para imprimir</span>
+            <span class="lamTit">Ronda de condiciones</span>
+          </span></span>
+          <span class="miniPie"><b>Pauta de la ronda en terreno</b></span>
+        </a>
+      </div>`;
   }
 
   if (j.id === 'evaluacion-dia-1') {
