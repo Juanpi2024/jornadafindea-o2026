@@ -2168,15 +2168,15 @@ function pintarCaso() {
     <article class="tarjeta" style="--acento:${col}">
       <header>
         <span class="mes">${esc(h.cuando)}</span>
-        <span class="nivel" style="background:${norma ? 'var(--azul-osc)' : col}">${norma ? 'Según el reglamento' : (NIVEL[h.nivel] || 'Decisión')}</span>
+        <span class="nivel" style="background:${norma ? 'var(--azul-osc)' : col}">${norma ? 'Según el documento' : (NIVEL[h.nivel] || 'Decisión')}</span>
       </header>
       <p class="rel">${esc(h.que)}</p>
       ${datos ? `<div class="datos">${datos}</div>` : ''}
 
       <div class="pregunta">
-        <p class="pq">${norma ? esc(h.pregunta || 'Según el reglamento, ¿qué corresponde hacer aquí?') : g(caso,'pq')}</p>
+        <p class="pq">${norma ? esc(h.pregunta || 'Según el documento, ¿qué corresponde aquí?') : g(caso,'pq')}</p>
         <p class="pqn">${norma
-          ? 'Hay una sola respuesta correcta y está escrita en el documento. No se pregunta qué harías, sino qué manda el reglamento.'
+          ? 'Hay una sola respuesta correcta y está escrita en el documento. No se pregunta qué harías, sino qué dice el documento.'
           : g(caso,'pqn')}</p>
         <div class="opciones">${opciones}</div>
       </div>
@@ -2199,7 +2199,7 @@ function pintarCaso() {
         ${abierto
           ? `<button type="button" class="btn pri" id="simSig">${paso+1 < total ? g(caso,'sigBtn')(caso.eje || 'mes a mes') : g(caso,'finBtn')}</button>`
           : `<button type="button" class="btn pri" id="simVer" ${yaDecidio?'':'disabled'}>
-               ${yaDecidio ? (norma ? 'Ver qué dice el reglamento' : g(caso,'verBtn')) : 'Elige una opción para continuar'}</button>`}
+               ${yaDecidio ? (norma ? 'Ver qué dice el documento' : g(caso,'verBtn')) : 'Elige una opción para continuar'}</button>`}
       </footer>
     </article>`;
 
