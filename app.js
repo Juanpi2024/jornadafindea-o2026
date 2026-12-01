@@ -273,7 +273,13 @@ const NOTA_PARTE = {
   '3 · Del caso a la alerta temprana': `<div class="solicita">
     <p class="sqk">De los datos al acompañamiento</p>
     <p>Conecta el caso que acabas de recorrer con un acuerdo simple y viable desde marzo 2027:
-      qué señal miramos en SAAT, cada cuánto tiempo y cómo activamos el apoyo.</p>
+      qué señal miramos en SAAT, cada cuánto tiempo y cómo activamos el apoyo.</p>,
+  '1 · Propuesta 2027 para Auxiliares de Servicio': `<div class="solicita">
+    <p class="sqk">Módulo en co-diseño para 2027</p>
+    <p>Queremos escuchar tu opinión sobre crear en SAAT una <b>Bitácora Visual de Espacios y Resguardo</b>
+      (subir fotos con fecha y hora de cómo encuentras o entregas baños, salas, comedor o talleres) para
+      <b>blindar tu trabajo</b> y respaldar avisos de mantención.</p>
+  </div>`
   </div>`
 };
 
@@ -1029,13 +1035,15 @@ function verJornada(j) {
   abrioDosier = Date.now();
   const completa = ((app.datos && app.datos.jornadas) || []).find(x => x.id === j.id);
   if (!completa || !completa.preguntas) { volverNomina(); return; }
-  j = completa;
+  j = completa.id === 'saat-dia-1'
+    ? Object.assign({}, completa, { preguntas: filtrarPreguntasSaat(completa.preguntas) })
+    : completa;
   app.jornada = j;
   vista('vJornada');
   const reg = hechas(j.id);
   const prev = (reg && itemsAObjeto(reg.items)) || ls.get(LS_BORR + j.id, {});
   const cajaMatrices = $('#jMatrices'); if (cajaMatrices) cajaMatrices.hidden = false;
-  const caso = casoDe(j.id);
+  const caso = (j.id === 'saat-dia-1' ? casoSaatDe(app.datos && app.datos.nombre) : null) || casoDe(j.id);
   const usaCaso = !!caso;   // el caso se muestra si la persona lo tiene asignado, no por las preguntas de opinión
   if (j.id === 'evaluacion-dia-1') sim = null;
 
@@ -2282,7 +2290,7 @@ const casoDeLaJornada = (jornadaId) => (casoDe(jornadaId) || {}).id || '';
 /** Cuántos casos tiene el juego al que pertenece este: el PEI y el RICE
  *  tienen tres; Evaluación cuatro, y AULA cuatro porque la primera línea y
  *  soporte tienen el suyo, el de la cadena que sostiene la clase. */
-const CUANTOS_CASOS = {evaluacion: 4, aula: 4, saat: 3};
+const CUANTOS_CASOS = {evaluacion: 4, aula: 4, saat: 5};
 function totalCasos(caso) { return CUANTOS_CASOS[caso.tema] || 3; }
 
 function pintarApertura() {
@@ -2584,6 +2592,76 @@ function vistaPreviaRiceBase(){return `<div class="rice-material"><a class="mini
 
 const ACTIVIDADES_EVALUACION = {"vf": [{"id": "ev1", "statement": "Si un estudiante se frustra y entrega la prueba en blanco o sale de la sala, corresponde ponerle un 1,0 inmediato.", "page": 14, "article": "Art. 6.5", "feedback": "Falso. El docente registra formativamente en el leccionario, indaga las causas y remite de inmediato a Convivencia Educativa y/o PIE. Superada la dificultad, ofrece una nueva oportunidad con compromiso firmado, fecha y hora. El artículo contempla la posibilidad de nota mínima ante el incumplimiento de ese compromiso. No autoriza el 1,0 automático al ocurrir la desregulación.", "answer": false, "area": "En el aula"}, {"id": "ev2", "statement": "Las actividades formativas de proceso se promedian al final de la unidad para sacar una nota coeficiente 1.", "page": 11, "article": "Art. 4.2", "feedback": "Falso. La evaluación formativa monitorea y retroalimenta descriptivamente. La información de autoevaluación y coevaluación no se promedia mecánicamente como nota sumativa. Solo puede traducirse en calificación si constituye evidencia de desempeño terminal debidamente retroalimentada y consolidada.", "answer": false, "area": "En el aula"}, {"id": "ev5", "area": "En el aula", "answer": true, "statement": "Un estudiante con evaluación diferenciada puede obtener un 7,0.", "page": 14, "article": "Art. 5.2", "feedback": "Verdadero. A quien se evalúa en forma diferenciada no le está impedida la nota máxima. El reglamento recuerda que la calificación es una medida relativa: dice relación solo con los objetivos medidos en ese momento, no con el techo que puede alcanzar la persona."}, {"id": "ev6", "area": "En el aula", "answer": false, "statement": "Si sorprendo a alguien usando el celular en una prueba, basta con retirarle la prueba y dejarlo ahí.", "page": 15, "article": "Art. 6.8", "feedback": "Falso. Faltan dos pasos que el reglamento sí exige: dejar registro de la situación en la hoja de vida y dejar constancia del hecho en el libro de clases. Recién entonces corresponde la calificación mínima. Sin esos registros, la medida no se puede sostener después."}, {"id": "ev7", "area": "Registro y plazos", "answer": true, "statement": "Para corregir una nota ya registrada en el libro hay que pedir autorización a UTP o a Dirección.", "page": 15, "article": "Art. 6.12", "feedback": "Verdadero. Cualquier error, modificación o corrección en los registros de calificaciones se hace previa supervisión y autorización de UTP y/o Dirección, según corresponda. El mismo artículo fija el plazo para registrar: 10 días hábiles después de aplicada la evaluación."}, {"id": "ev8", "area": "Registro y plazos", "answer": false, "statement": "Se pueden tomar dos evaluaciones coeficiente uno el mismo día si el curso está de acuerdo.", "page": 16, "article": "Art. 6.18", "feedback": "Falso. No pueden efectuarse dos evaluaciones individuales coeficiente uno durante el mismo día, y el acuerdo del curso no cambia eso. Quedan excluidas de la regla las diagnósticas, las formativas, las guías y los trabajos grupales. El calendario de evaluaciones de UTP existe justamente para que esto no ocurra."}, {"id": "ev9", "area": "Registro y plazos", "answer": false, "statement": "El instrumento de evaluación se le puede entregar a UTP el mismo día en que se aplica.", "page": 15, "article": "Art. 6.9", "feedback": "Falso. Todo diseño de experiencia evaluativa e instrumento se analiza técnicamente con al menos 3 días hábiles de anticipación. En esa revisión se verifica la pertinencia curricular, la diversificación del instrumento y la adecuación para estudiantes con necesidades educativas especiales."}, {"id": "ev10", "area": "Cuando falta alguien", "answer": true, "statement": "Si el profesor falta el día fijado para una prueba, la puede aplicar el docente reemplazante o la educadora diferencial del PIE.", "page": 16, "article": "Art. 6.17", "feedback": "Verdadero, con una condición: el instrumento tiene que estar previamente elaborado, visado por UTP y disponible para su aplicación. Si no se cumple, la evaluación se reprograma en el calendario."}, {"id": "ev3", "statement": "Si más de la mitad del curso se saca rojo en una prueba, debo subir las notas al libro y luego avisar a UTP.", "page": 16, "article": "Art. 6.14", "feedback": "Falso. Con 50% o más de insuficientes entre quienes rindieron la sumativa, se informa a UTP ANTES del registro. UTP, docente y PIE cuando corresponda analizan el instrumento, las estrategias de enseñanza y las necesidades del curso. Definen remediales y dejan acuerdos escritos. El umbral incluye exactamente 50%.", "answer": false, "area": "Cuando el curso se cae"}, {"id": "ev4", "statement": "Un estudiante que falta a una prueba por turno laboral puede rendirla después, pero con un 60% o 70% de exigencia.", "page": 14, "article": "Arts. 6.4, 6.6 y 6.7", "feedback": "Falso. Ante una inasistencia justificada se mantiene escala 1,0–7,0 y exigencia institucional de 50%. El respaldo se presenta en hasta 5 días hábiles desde el primer día de inasistencia. La evaluación pendiente se rinde dentro de 10 días hábiles desde la reincorporación. La reiteración sin justificación exige derivación y gestiones documentadas con Convivencia y SAAT antes de cerrar con nota mínima.", "answer": false, "area": "Inasistencias y plazos"}, {"id": "ev14", "area": "Evaluación diferenciada", "answer": false, "statement": "La evaluación diferenciada se aplica en un horario distinto al del resto del curso.", "page": 11, "article": "Art. 4.4", "feedback": "Falso. Entre las formas de evaluación diferenciada que describe el reglamento, la última dice expresamente que se aplica en el mismo momento que al resto del curso. Lo que cambia es el instrumento o la forma de responder, no el horario ni el lugar."}, {"id": "ev11", "area": "Derechos del estudiante", "answer": false, "statement": "El estudiante puede pedir revisar su prueba corregida en cualquier momento del semestre.", "page": 16, "article": "Art. 6.16", "feedback": "Falso. El derecho a revisar la evaluación y hacer los alcances que estime necesarios se ejerce el día en que se entregan los resultados, antes de que la nota quede registrada en el leccionario. Por eso importa entregar y revisar en la misma clase."}, {"id": "ev12", "area": "Derechos del estudiante", "answer": true, "statement": "Un reclamo por una nota se presenta primero al profesor de la asignatura.", "page": 15, "article": "Art. 6.10", "feedback": "Verdadero. El primer paso es el profesor de la asignatura. Si no hay solución, queda un registro en UTP, que resuelve la situación junto con la Dirección y las partes. Saltarse el primer paso deja el reclamo sin la conversación que suele resolverlo."}, {"id": "ev13", "area": "Fin de año", "answer": true, "statement": "Un estudiante con menos del 80% de asistencia puede ser promovido igual.", "page": 16, "article": "Art. 7", "feedback": "Verdadero, pero no de forma automática: lo autoriza el Director o Directora cuando se acreditan razones de salud u otras circunstancias justificadas. El respaldo lo reúne y presenta el equipo psicosocial, en un informe formal a Dirección, con al menos dos días hábiles de anticipación al término del período escolar."}], "cases": [{"id": "1", "title": "Desregulación y contención", "article": "Art. 6.5", "page": 14, "text": "En 1° Nivel Medio HC de Parral, un estudiante joven con historial de frustración escolar recibe una prueba escrita de Matemática, la arruga y abandona la sala diciendo que no sirve para esto.", "challenge": "Definir el paso a paso, el registro en leccionario, la derivación a Convivencia/PIE y el compromiso de nueva fecha.", "guide": "Registrar el hecho formativamente e indagar causas pedagógicas o socioemocionales. Remitir de inmediato a Convivencia Educativa y/o PIE para contención y acompañamiento. Superada la dificultad, recoger evidencia en una nueva oportunidad con compromiso firmado, fecha y hora. Distinguir esta respuesta del 1,0 automático. Revisar también el alcance del inciso c ante incumplimiento del compromiso.", "image": "img/caso-1.svg", "alt": "Una prueba arrugada sobre el pupitre y la puerta de la sala abierta."}, {"id": "2", "title": "58% de reprobación en una sumativa", "article": "Art. 6.14", "page": 16, "text": "En un módulo de 3° Medio Electricidad del CEIA, el 58% de quienes rindieron una evaluación sumativa obtiene nota inferior a 4,0. La misma situación puede analizarse en un módulo de Atención de Párvulos.", "challenge": "Diseñar la ruta antes de registrar notas, las evidencias para UTP y PIE y las medidas remediales.", "guide": "Informar a UTP antes del registro. Llevar instrumento, pauta o rúbrica, objetivos trabajados y resultados por objetivo, junto con antecedentes de enseñanza y apoyos. Analizar pertinencia y claridad del instrumento y necesidades del curso con UTP y PIE cuando corresponda. Definir retroalimentación, reforzamiento, ajustes didácticos o una nueva oportunidad evaluativa. Registrar por escrito los acuerdos. El 58% supera el umbral de 50% del artículo.", "image": "img/caso-2.svg", "alt": "Gráfico de barras: más de la mitad del curso queda bajo la línea del 4,0."}, {"id": "3", "title": "Guías de proceso y autoevaluación", "article": "Art. 4.2", "page": 11, "text": "Un docente realiza tres guías de proceso y una autoevaluación durante el mes. Quiere promediarlas directamente como nota final de unidad.", "challenge": "Reformular la práctica para conservar la función descriptiva de la evaluación formativa e identificar la condición para calificar.", "guide": "Usar las guías y la autoevaluación para identificar avances, retroalimentar y ajustar la enseñanza. Evitar el promedio mecánico. Si la información va a traducirse en calificación, debe constituir evidencia de desempeño terminal debidamente retroalimentada y consolidada. Explicar qué producto o desempeño final permitirá demostrar los aprendizajes y con qué criterios se valorará.", "image": "img/caso-3.svg", "alt": "Tres guías de proceso con visto bueno y una flecha hacia una nota con signo de pregunta."}, {"id": "4", "title": "Trabajo de temporada y solicitud de cierre", "article": "Art. 4.5 y Anexo 1", "page": 28, "text": "Una estudiante de 2° Nivel Medio trabaja en temporada agrícola en los alrededores de Parral. Deja de asistir en octubre y solicita finalizar anticipadamente el año. Como variante, analizar una licencia médica prolongada.", "challenge": "Distinguir la evaluación especial con apoyo pedagógico de la finalización anticipada del año, y ordenar el camino: quién recibe la solicitud por escrito, quién la analiza técnicamente, quién resuelve y cómo se le comunica a la estudiante.", "guide": "Primero reunir antecedentes y precisar si la estudiante puede continuar con un plan de apoyo. Art. 4.5: Dupla y/o profesor jefe reciben solicitud escrita y firmada, remiten por correo a UTP, esta analiza y Dirección autoriza condiciones, plazos y evaluaciones. Si solicita cierre anticipado, aplicar Anexo 1: solicitud escrita a Dirección, revisión por UTP, informe integrado con asistencia de Inspectoría, antecedentes de Dupla y PIE si corresponde, resolución fundada y comunicación formal. El cierre no promueve automáticamente. No confundir estos procedimientos con la evaluación de fin de año del Art. 10. En TP u Oficio, los módulos requieren análisis particular de competencias y seguridad.", "image": "img/caso-4.svg", "alt": "Calendario de octubre con un día marcado, junto a un campo de temporada."}]};
 
+function saatSubRol(nombre, perfilId) {
+  const n = String(nombre || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (n.includes('vallejos') || n.includes('monjes') || n.includes('contreras') || n.includes('hernandez guerrero')) return 'aux';
+  if (n.includes('retamal') || n.includes('parada')) return 'mat';
+  if (n.includes('canales')) return 'ano';
+  if (n.includes('ramirez')) return 'not';
+  if (n.includes('alegria') || n.includes('ponce')) return 'atr';
+  if (perfilId === 'linea') return 'atr';
+  return 'std';
+}
+
+function filtrarPreguntasSaat(ps) {
+  const rol = saatSubRol(app.datos && app.datos.nombre, app.datos && app.datos.perfil && app.datos.perfil.id);
+  return (ps || []).filter(p => {
+    const id = String(p.id || '');
+    if (id.startsWith('saat_vf_') && rol === 'aux') return false;
+    if (id.startsWith('saat_sub_')) return id.startsWith('saat_sub_' + rol + '_');
+    return true;
+  });
+}
+
+const CASOS_SAAT_EXTRA = {
+  aux: {
+    id: 'saat-c4', numero: 4, eje: 'turno a turno', tema: 'saat',
+    titulo: 'Bitácora visual de resguardo: baños, salas y comedor entre turnos',
+    ficha: 'Caso ficticio pensado para auxiliares de servicio. Recorre un día normal entre jornada mañana, tarde y noche para evaluar si un módulo de fotos con fecha y hora en SAAT serviría para blindar tu trabajo y agilizar mantención.',
+    imagen: 'saat/caso-banner.svg', imagenAlt: 'Sistema SAAT — Propuesta Bitácora Visual Auxiliares',
+    fuenteTxt: 'Ver prototipo visual para Auxiliares', fuenteUrl: 'saat/index.html#perfiles',
+    resultado: 'Este caso busca co-diseñar con los auxiliares un posible módulo SAAT 2027 de Bitácora Visual de Espacios y Resguardo: simple, rápido y útil para respaldar su trabajo diario y canalizar mantención.',
+    hitos: [
+      { cuando: '07:45 · Entrega inicial', nivel: 'bien', que: 'Al comenzar la jornada, dejas los baños y el comedor impecables antes del ingreso de estudiantes. Hoy ese trabajo no deja ningún registro visual: solo se nota cuando algo falla.', datos: [{ k: 'Dependencias listas', v: 'Baños, salas y comedor', pct: 100 }, { k: 'Respaldo actual', v: 'Ninguno (solo palabra)', pct: 10 }], quien: 'Con un módulo de Bitácora Visual en SAAT bastaría 1 foto rápida con fecha y hora automática para dejar constancia de cómo se entregó el espacio.', oportunidad: '¿Te daría tranquilidad poder dejar una foto de respaldo al entregar o cerrar tu turno?' },
+      { cuando: '11:15 · Hallazgo tras recreo', nivel: 'alerta', que: 'Al revisar el baño después del recreo encuentras un dispensador roto, papeles mojados en el suelo y una llave goteando. Tienes que limpiar de nuevo, pero nadie vio cómo estaba antes de que tú entraras.', datos: [{ k: 'Sector afectado', v: 'Baños (daño + desorden)', pct: 70 }, { k: 'Tiempo de reporte', v: 'Aviso verbal / WhatsApp suelto', pct: 35 }], quien: 'Hoy el aviso suele quedar en comentarios verbales o mensajes sueltos que se pierden. En SAAT quedaría la foto con hora exacta, sector y categoría (daño / mantención).', oportunidad: 'Un registro con foto en 2 clics serviría a la vez para pedir mantención y mostrar a convivencia/inspectoría qué ocurrió tras ese recreo.' },
+      { cuando: '18:30 · Cambio de turno', nivel: 'grave', que: 'Entre la salida de la tarde y el inicio de la noche, dos salas quedan con mesas rayadas, restos de comida y sillas desordenadas. Al otro día llega un reclamo general sobre el estado de las salas.', datos: [{ k: 'Salas con hallazgos', v: '2 salas entre turnos', pct: 80 }, { k: 'Evidencia disponible', v: 'Sin foto ni hora oficial', pct: 15 }], quien: 'Sin evidencia objetiva de cómo se encontró la sala al cambiar de turno, el reclamo suele recaer injustamente en el equipo auxiliar.', oportunidad: 'Dejar foto de cómo recibes la sala o el comedor blinda tu labor y ayuda a conversar con los cursos con hechos objetivos.' },
+      { cuando: '22:00 · Cierre de jornada', nivel: 'alerta', que: 'Detectas una fuga de agua leve en el comedor y una chapa suelta en un taller. Si lo anotas solo en papel puede pasar días sin repararse o sin saber desde cuándo se avisó.', datos: [{ k: 'Fallas detectadas', v: 'Agua comedor + chapa taller', pct: 75 }, { k: 'Seguimiento', v: 'Sin historial centralizado', pct: 20 }], quien: 'En un módulo SAAT de Espacios y Resguardo quedaría registrada la fecha del primer aviso, la foto del desperfecto y cuándo fue resuelto.', oportunidad: 'Cuéntanos abajo si este módulo te serviría de verdad, qué debería incluir y qué lo haría fácil de usar desde tu celular en el colegio.' }
+    ]
+  },
+  mat: {
+    id: 'saat-c5', numero: 5, eje: 'hito a hito', tema: 'saat',
+    titulo: 'Matrícula y asistencia diaria: la base de todas las alertas de SAAT',
+    ficha: 'Caso ficticio enfocado en la administración de matrículas y la toma diaria de asistencia. Recorre 4 momentos clave donde la fecha de matrícula, el retiro oportuno y el registro diario definen la confiabilidad de todo SAAT.',
+    imagen: 'saat/caso-banner.svg', imagenAlt: 'Sistema SAAT — Matrícula y Asistencia diaria',
+    fuenteTxt: 'Ver guía por perfil en SAAT', fuenteUrl: 'saat/index.html#perfiles',
+    resultado: 'La administración de matrícula y la asistencia diaria son el corazón de SAAT: mejorar su rapidez, incorporar licencias médicas y evitar doble trabajo multiplica el valor de toda la plataforma.',
+    hitos: [
+      { cuando: 'Marzo · Ingresos tardíos', nivel: 'alerta', que: 'Tres estudiantes se matriculan a fines de marzo. Si su fecha de ingreso queda cargada como 1 de marzo por defecto, SAAT les contabiliza 3 semanas de inasistencias que no existieron y distorsiona su porcentaje real.', datos: [{ k: 'Efecto en días de clase', v: 'Depende de fecha matrícula', pct: 75 }, { k: 'Riesgo de dato erróneo', v: 'Proyección 80 % alterada', pct: 80 }], quien: 'En Control de Asistencia → Ver Resumen, el total de clases por alumno se calcula desde su fecha real de matrícula. Ese dato nace directamente en el Mantenedor de Matrículas.', oportunidad: 'Asegurar validaciones simples al ingresar una matrícula (fecha real de inicio y curso exacto) evita falsas alertas durante todo el año.' },
+      { cuando: 'Mayo · Días sin digitalizar', nivel: 'alerta', que: 'Por alta carga operativa en portería/inspectoría, un curso queda 4 días sin pasar asistencia en SAAT. Un profesor jefe entra a revisar el Reporte de Asistencia y ve datos incompletos; al abrir Quién registró confirma el desfase.', datos: [{ k: 'Desfase de carga', v: '4 días hábiles pendientes', pct: 65 }, { k: 'Trazabilidad', v: 'Visible en Quién registró', pct: 90 }], quien: 'El manual señala que la asistencia está en tiempo real solo cuando los encargados logran mantenerla al día. Si el formulario es lento o duplica el libro físico, el atraso es inevitable.', oportunidad: 'Identificar qué trabas ralentizan la toma diaria de asistencia en SAAT para simplificar la pantalla en 2027.' },
+      { cuando: 'Julio · Retiros y reintegros', nivel: 'grave', que: 'Un estudiante avisa que deja de asistir en junio, pero su retiro se registra recién en agosto. Mientras tanto sigue bajando el porcentaje general del curso y figurando como activo en las listas diarias.', datos: [{ k: 'Impacto en curso', v: 'Baja % general del curso', pct: 70 }, { k: 'Estado en Mantenedor', v: 'Retirar / Reintegrar', pct: 50 }], quien: 'Registrar el retiro (o un eventual reintegro) en la fecha correcta mantiene limpias las nóminas de Tomar Asistencia, Libro de Clases y Reporte de Alumnos Retirados.', oportunidad: 'Definir un flujo claro entre convivencia, dirección y administración de matrícula para actualizar retiros y reintegros a tiempo.' },
+      { cuando: 'Octubre · Licencias y cierres', nivel: 'grave', que: 'Al revisar la proyección al 80 %, varios alumnos con licencias médicas entregadas en inspectoría siguen marcados como Repite porque SAAT aún no descuenta días justificados por licencia médica.', datos: [{ k: 'Proyección SAAT 2026', v: 'No incluye licencias aún', pct: 40 }, { k: 'Consultas repetidas', v: 'Docentes piden revisión manual', pct: 85 }], quien: 'Permitir registrar licencias médicas justificadas directamente junto a la asistencia diaria ahorraría decenas de revisiones manuales a fin de año.', oportunidad: 'Priorizar en SAAT 2027 el registro rápido de licencias médicas y avisos automáticos por ausencias consecutivas.' }
+    ]
+  },
+  not: {
+    id: 'saat-c1', numero: 1, eje: 'mes a mes', tema: 'saat',
+    titulo: 'Asistencia bajo el 80 % y notas sin reflejar a tiempo',
+    ficha: 'Estudiante ficticio de 1° y 2° Medio que parte el año asistiendo con regularidad, pero desde abril acumula inasistencias y evaluaciones pendientes. Recorre el caso enfocándote en el flujo de carga de notas y reportes oficiales.',
+    imagen: 'saat/caso-banner.svg', imagenAlt: 'Sistema SAAT — Módulo de Notas y Alerta Temprana',
+    fuenteTxt: 'Ver guía por perfil en SAAT', fuenteUrl: 'saat/index.html#perfiles',
+    resultado: 'El caso muestra que la carga oportuna de notas y la depuración de asignaturas son determinantes para que el Perfil 360° y el Ranking sirvan como alerta temprana real.',
+    hitos: [
+      { cuando: 'Mayo · Notas pendientes', nivel: 'alerta', que: 'El estudiante tiene 3 notas rojas en el libro físico, pero en Reporte de Notas de SAAT todavía aparece Sin Notas porque aún no se han informado a UTP para subirlas.', datos: [{ k: 'Notas visibles en SAAT', v: 'Sin cargar (pendiente UTP)', pct: 15 }, { k: 'Asistencia acumulada', v: '76 % (en riesgo)', pct: 76 }], quien: 'Sin las calificaciones cargadas oportunamente, el Perfil Académico se ve incompleto cuando un docente o apoderado consulta en mayo.', oportunidad: 'Simplificar el flujo de recepción/carga de notas (o carga directa docente) acortaría semanas el desfase.' },
+      { cuando: 'Julio · Ranking crítico', nivel: 'grave', que: 'Al subir las notas del primer semestre, el Ranking de Notas (de menor a mayor) lo ubica con promedio 3,4 y marca varias asignaturas con la alerta \"Faltan alumnos con nota\".', datos: [{ k: 'Promedio 1° Semestre', v: '3,4 (Ranking crítico)', pct: 48 }, { k: 'Ramos con pendientes', v: 'Alerta de notas faltantes', pct: 40 }], quien: 'La alerta \"Faltan alumnos con nota\" ayuda a detectar rápido qué cursos tienen evaluaciones sin registrar antes de emitir consolidados.', oportunidad: 'Incorporar filtros rápidos de notas faltantes por docente y limpiar asignaturas no lectivas en 2027.' },
+      { cuando: 'Noviembre · Cierre inmediato', nivel: 'alerta', que: 'El estudiante solicita su Informe Individual antes del cierre oficial. Activar \"Calcular promedios finales\" permite entregar el PDF usando solo las notas registradas.', datos: [{ k: 'Emisión PDF oficial', v: 'Inmediata con cálculo parcial', pct: 95 }, { k: 'Consolidado anual', v: '1°S, 2°S y Final', pct: 90 }], quien: 'Esta función resuelve urgencias reales del establecimiento sin esperar el cierre manual de todo el curso.', oportunidad: 'Anotar en tu taller qué otro reporte o automatización de notas te ahorraría más tiempo en 2027.' }
+    ]
+  }
+};
+
+function casoSaatDe(nombre) {
+  const rol = saatSubRol(nombre, app.datos && app.datos.perfil && app.datos.perfil.id);
+  return CASOS_SAAT_EXTRA[rol] || null;
+}
+
 function vistaPreviaSaat() {
   return `<p class="muted">Conoce el <b>Sistema de Alerta y Acompañamiento Temprano (SAAT)</b>, desarrollado por el
       CEIA a través del ingeniero informático <b>Daniel Scarlazzetta</b>. Recorre la guía visual interactiva con
@@ -2626,9 +2704,10 @@ function vistaPreviaSaat() {
       <b>¿lo usas?, ¿te sirve?, ¿qué le falta? y ¿qué contribución le harías para 2027?</b>
     </div>
     <div class="rice-part-links">
+      <a href="saat/index.html#perfiles" target="_blank" rel="noopener">Guía por función y Auxiliares</a>
       <a href="saat/index.html#acceso" target="_blank" rel="noopener">Acceso y clave</a>
       <a href="saat/index.html#modulos" target="_blank" rel="noopener">Explorar los 6 módulos</a>
-      <a href="saat/index.html#atajos" target="_blank" rel="noopener">Guía rápida</a>
+      
       <a href="saat/index.html#practica" target="_blank" rel="noopener">Práctica V/F</a>
     </div>`;
 }
