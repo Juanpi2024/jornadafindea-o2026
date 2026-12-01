@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guía Visual Docente · Sistema SAAT · CEIA Parral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="saat.css">
+</head>
+<body>
+  <div class="franja" aria-hidden="true"></div>
+
+  <nav class="salida" aria-label="Navegación de la guía SAAT">
+    <div class="salida-izq">
+      <a class="volverApp" href="../index.html#dia-saat-dia-1">← Volver a la jornada SAAT</a>
+      <div class="nav-links">
+        <a href="#acceso">1. Acceso</a>
+        <a href="#panel">2. Panel inicio</a>
+        <a href="#modulos">3. Módulos</a>
+        <a href="#atajos">4. Guía rápida</a>
+        <a href="#practica">5. Práctica</a>
+      </div>
+    </div>
+    <div class="salida-der">
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir guía</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="caja">
+      <p class="eyebrow">CEIA Juanita Zúñiga Fuentes · Parral · SLEP Los Álamos</p>
+      <h1>Guía visual docente del Sistema SAAT</h1>
+      <p class="lead">
+        <strong>Sistema de Alerta y Acompañamiento Temprano</strong>: la plataforma interna desarrollada por
+        nuestro colegio a través del ingeniero informático <strong>Daniel Scarlazzetta</strong> para consultar
+        asistencia, proyecciones, notas, anotaciones, atrasos y perfiles académicos en un solo lugar.
+      </p>
+
+      <div class="hero-badges">
+        <span class="pill destacada">🏫 Red local interna del CEIA</span>
+        <span class="pill">👨‍💻 Desarrollo propio · SAAT v1.0</span>
+        <span class="pill">📊 8 reportes habilitados para perfil Docente</span>
+        <span class="pill">🛠️ En mejora continua hacia 2027</span>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <strong>¿Dónde se abre?</strong>
+          <span>Solo dentro del establecimiento en <code>http://192.168.100.3:8080/</code></span>
+        </div>
+        <div class="kpi-card">
+          <strong>¿Para qué sirve?</strong>
+          <span>Detectar señales de riesgo a tiempo (asistencia &lt; 80%, atrasos, notas y anotaciones).</span>
+        </div>
+        <div class="kpi-card">
+          <strong>¿Qué puedes descargar?</strong>
+          <span>Informes oficiales en <strong>PDF</strong> y planillas <strong>CSV</strong> por curso o alumno.</span>
+        </div>
+        <div class="kpi-card">
+          <strong>Tu opinión importa</strong>
+          <span>Después de revisar esta guía, en el taller podrás proponer qué le falta a SAAT para 2027.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <p class="nota-privacidad">
+      <strong>Nota de privacidad y uso didáctico:</strong> Todas las pantallas interactivas de esta guía recrean fielmente
+      el funcionamiento real del manual docente de SAAT utilizando <strong>datos 100 % ficticios</strong> para resguardar
+      la identidad de nuestros estudiantes. La plataforma está operativa y sujeta a mejoras continuas.
+    </p>
+
+    <!-- SECCIÓN 1: ACCESO Y RECUPERACIÓN -->
+    <section class="card" id="acceso">
+      <p class="sec-tag">Paso 1 · Entrada al sistema</p>
+      <h2>Inicio de sesión y recuperación de contraseña</h2>
+      <p class="muted">
+        SAAT es una plataforma web local: se abre desde cualquier navegador conectado a la red interna del CEIA.
+        Si no tienes cuenta creada, debes solicitarla al administrador. Si olvidaste tu clave, puedes recuperarla tú mismo en 2 pasos:
+      </p>
+
+      <div class="pasos-nav" role="tablist" aria-label="Pasos de acceso a SAAT">
+        <button type="button" class="tab-btn activo" data-login-step="login">1. Ingresar al sistema</button>
+        <button type="button" class="tab-btn" data-login-step="rec1">2. Recuperar clave (Paso 1: Usuario + RUN)</button>
+        <button type="button" class="tab-btn" data-login-step="rec2">3. Nueva contraseña (Paso 2)</button>
+      </div>
+
+      <div class="saat-frame">
+        <div class="saat-bar">
+          <span class="saat-dots"><i></i><i></i><i></i></span>
+          <span class="saat-url">http://192.168.100.3:8080/</span>
+          <span class="saat-tag-demo">Vista interactiva</span>
+        </div>
+        <div class="saat-body" id="loginSim">
+          <!-- Renderizado dinámicamente por saat.js -->
+        </div>
+      </div>
+
+      <div class="aviso">
+        <strong>Recuerda:</strong> Al ser una plataforma local del establecimiento, <b>no se puede abrir desde la casa ni con datos móviles</b>.
+        Para recuperar tu clave necesitas tu <b>usuario o correo institucional</b> y tu <b>RUN</b>; la nueva contraseña debe tener al menos <b>6 caracteres</b>.
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PANEL DE INICIO -->
+    <section class="card" id="panel">
+      <p class="sec-tag">Paso 2 · Orientación general</p>
+      <h2>Mapa interactivo del inicio de SAAT</h2>
+      <p class="muted">
+        Al ingresar con rol <strong>Docente</strong>, verás las tarjetas de acceso directo.
+        Haz clic en cualquiera de los módulos destacados para saltar a su recorrido detallado más abajo:
+      </p>
+
+      <div class="saat-frame">
+        <div class="saat-bar">
+          <span class="saat-dots"><i></i><i></i><i></i></span>
+          <span class="saat-url">http://192.168.100.3:8080/inicio</span>
+          <span class="saat-tag-demo">Rol: Docente</span>
+        </div>
+        <div class="saat-body">
+          <div class="saat-topbar-sim">
+            <div>
+              <strong>👋 Bienvenido/a Docente</strong>
+              <span>Inicio · Usuarios · Cursos · Inventario · Alumnos · Gestión Administrativa</span>
+            </div>
+            <span class="pill">Perfil: Docente</span>
+          </div>
+
+          <div class="home-cards">
+            <button type="button" class="home-card" data-jump-mod="reportes">
+              <span class="hc-ico">📊</span>
+              <strong>Centro de Reportes</strong>
+              <small>Exporta asistencia, notas, matrículas, PIE, etnia, alumno regular, retirados y procedencia.</small>
+              <span class="hc-go">Explorar módulo →</span>
+            </button>
+            <button type="button" class="home-card" data-jump-mod="asistencia">
+              <span class="hc-ico">🕒</span>
+              <strong>Control de Asistencia</strong>
+              <small>Resumen con proyección al 80% y Libro de Clases digital desplegable por mes.</small>
+              <span class="hc-go">Explorar módulo →</span>
+            </button>
+            <button type="button" class="home-card" data-jump-mod="notas">
+              <span class="hc-ico">⭐</span>
+              <strong>Notas y Reportes de Notas</strong>
+              <small>Informes individuales, por asignatura, consolidado anual y rankings de menor a mayor.</small>
+              <span class="hc-go">Explorar módulo →</span>
+            </button>
+            <button type="button" class="home-card" data-jump-mod="anotaciones">
+              <span class="hc-ico">📝</span>
+              <strong>Gestión de Anotaciones</strong>
+              <small>Consulta consolidada por curso y semestre (positivas, leves, graves, gravísimas) en PDF.</small>
+              <span class="hc-go">Explorar módulo →</span>
+            </button>
+            <button type="button" class="home-card" data-jump-mod="historial">
+              <span class="hc-ico">🎓</span>
+              <strong>Historial Académico</strong>
+              <small>Perfil Académico 360° por estudiante con descarga PDF seleccionando secciones.</small>
+              <span class="hc-go">Explorar módulo →</span>
+            </button>
+            <button type="button" class="home-card" data-jump-mod="atrasos">
+              <span class="hc-ico">⏰</span>
+              <strong>Reporte de Atrasos por Curso</strong>
+              <small>Filtros por año, curso, fechas, semestre o semana específica con ranking y PDF.</small>
+              <span class="hc-go">Explorar módulo →</span>
+            </button>
+            <div class="home-card" style="cursor:default;opacity:.9">
+              <span class="hc-ico">📘</span>
+              <strong>Reglamentos C.E.I.A.</strong>
+              <small>Acceso directo a reglamentos y protocolos vigentes del año lectivo.</small>
+              <span class="hc-go" style="border-style:dashed">Acceso externo</span>
+            </div>
+            <div class="home-card" style="cursor:default;opacity:.9">
+              <span class="hc-ico">🗂️</span>
+              <strong>Planificaciones</strong>
+              <small>Revisión de planificaciones docentes por curso y asignatura.</small>
+              <span class="hc-go" style="border-style:dashed">Consulta docente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: EXPLORADOR VISUAL DE MÓDULOS -->
+    <section class="card" id="modulos">
+      <p class="sec-tag">Paso 3 · Recorrido paso a paso por el manual</p>
+      <h2>Los 6 módulos clave para docentes (con pruebas interactivas)</h2>
+      <p class="muted">
+        Cambia de pestaña para explorar cada apartado del manual docente y prueba los filtros, ordenamientos y opciones reales de SAAT:
+      </p>
+
+      <div class="mod-tabs" role="tablist" aria-label="Módulos del manual docente SAAT">
+        <button type="button" class="tab-btn activo" data-mod="reportes">1. Centro de Reportes y Asistencia</button>
+        <button type="button" class="tab-btn" data-mod="notas">2. Reporte de Notas</button>
+        <button type="button" class="tab-btn" data-mod="asistencia">3. Control de Asistencia y Libro</button>
+        <button type="button" class="tab-btn" data-mod="anotaciones">4. Gestión de Anotaciones</button>
+        <button type="button" class="tab-btn" data-mod="historial">5. Perfil Académico 360°</button>
+        <button type="button" class="tab-btn" data-mod="atrasos">6. Reporte de Atrasos</button>
+      </div>
+
+      <!-- TAB 1: CENTRO DE REPORTES Y REPORTE DE ASISTENCIA -->
+      <div class="mod-panel activo" id="mod-reportes">
+        <h3>Centro de Reportes · 8 módulos disponibles para perfil Docente</h3>
+        <p class="muted">
+          Desde aquí puedes descargar información oficial en <strong>PDF</strong> (lectura/impresión) o <strong>CSV</strong> (planilla).
+          En el Centro de Reportes el perfil Docente cuenta hoy con <strong>8 módulos activos</strong> de 9:
+        </p>
+
+        <div class="saat-frame">
+          <div class="saat-bar">
+            <span class="saat-dots"><i></i><i></i><i></i></span>
+            <span class="saat-url">Centro de Reportes → Reporte de Asistencia</span>
+            <span class="saat-tag-demo">Prueba los filtros</span>
+          </div>
+          <div class="saat-body">
+            <div class="mini-grid" style="margin-top:0;margin-bottom:18px">
+              <div class="rep-chip"><strong>Asistencia <span class="st-ok">Disponible</span></strong><small>PDF y CSV · Mensual o acumulado</small></div>
+              <div class="rep-chip"><strong>Notas <span class="st-ok">Disponible</span></strong><small>PDF · Por alumno o asignatura</small></div>
+              <div class="rep-chip"><strong>Matrículas <span class="st-ok">Disponible</span></strong><small>PDF · Nómina activa por curso/año</small></div>
+              <div class="rep-chip"><strong>Alumnos Etnia <span class="st-ok">Disponible</span></strong><small>PDF y CSV · Por curso y etnia</small></div>
+              <div class="rep-chip"><strong>Alumnos PIE <span class="st-ok">Disponible</span></strong><small>PDF · Por curso, categoría y %</small></div>
+              <div class="rep-chip"><strong>Alumno Regular <span class="st-ok">Disponible</span></strong><small>PDF · Normal o con asistencia</small></div>
+              <div class="rep-chip"><strong>Alumnos Retirados <span class="st-ok">Disponible</span></strong><small>Por curso, fecha de retiro y %</small></div>
+              <div class="rep-chip"><strong>Procedencia <span class="st-ok">Disponible</span></strong><small>PDF · Colegio y comuna de origen</small></div>
+              <div class="rep-chip" style="opacity:.7"><strong>Atrasos (Centro) <span class="st-prox">Próximamente</span></strong><small>Hoy se consulta desde el inicio</small></div>
+            </div>
+
+            <h4 style="margin:0 0 8px;color:#FDE047;font-size:14.5px">Simulador: Reporte de Asistencia</h4>
+            <div class="demo-controls">
+              <div class="demo-field">
+                <label for="simAnio">Año académico (obligatorio)</label>
+                <select id="simAnio">
+                  <option value="2026" selected>2026</option>
+                  <option value="2027">2027</option>
+                </select>
+              </div>
+              <div class="demo-field">
+                <label for="simCurso">Curso (opcional — vacío = todos)</label>
+                <select id="simCurso">
+                  <option value="todos">— Todos los cursos —</option>
+                  <option value="hc12">1° y 2° HC</option>
+                  <option value="bas78">7° y 8° Básico con oficio</option>
+                  <option value="tp3p">3° Medio TP Párvulo</option>
+                  <option value="tp4e">4° Medio TP Eléctrico</option>
+                </select>
+              </div>
+              <div class="demo-field">
+                <label for="simMes">Mes (opcional — vacío = acumulado)</label>
+                <select id="simMes">
+                  <option value="anual">— Acumulado anual —</option>
+                  <option value="marzo">Marzo</option>
+                  <option value="mayo">Mayo</option>
+                  <option value="septiembre">Septiembre</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="demo-btns" id="asisBotones"></div>
+
+            <div class="saat-table-wrap">
+              <table class="saat-table" id="asisTabla"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="info">
+          <strong>Regla práctica del Reporte de Asistencia:</strong>
+          1) Al elegir un <b>curso específico</b> aparecen <b>dos botones adicionales</b> para descargar solo ese curso en CSV o PDF.
+          2) Solo podrás ver un mes cuando ya haya transcurrido <b>al menos un día</b> de ese mes (por ejemplo, en marzo no aparecerá abril).
+          3) La asistencia se ve en tiempo real siempre que los encargados la mantengan actualizada.
+        </div>
+      </div>
+
+      <!-- TAB 2: REPORTE DE NOTAS -->
+      <div class="mod-panel" id="mod-notas">
+        <h3>Reporte de Notas · 5 informes oficiales en PDF</h3>
+        <div class="aviso" style="margin-top:8px">
+          <strong>Dependencia clave con UTP:</strong> Si como docente <b>no informas tus notas a la coordinación de UTP</b>,
+          estas no aparecerán subidas en SAAT, ya que la carga al sistema la realizan otros funcionarios.
+        </div>
+
+        <div class="saat-frame">
+          <div class="saat-bar">
+            <span class="saat-dots"><i></i><i></i><i></i></span>
+            <span class="saat-url">Centro de Reportes → Reporte de Notas</span>
+            <span class="saat-tag-demo">5 herramientas PDF</span>
+          </div>
+          <div class="saat-body">
+            <div class="dos-col" style="margin-top:0">
+              <div class="perfil-box">
+                <h4>1. Informe Individual del Alumno</h4>
+                <p style="font-size:12.5px;color:#C7DCFA;margin:0 0 10px">
+                  Requiere elegir <strong>Año + Curso + Semestre</strong> (1°, 2° o <em>Final anual</em>) y un estudiante.
+                  Genera el informe oficial con todas las asignaturas, promedios y % de asistencia.
+                </p>
+                <label style="display:flex;align-items:flex-start;gap:8px;background:#0A1833;border:1px solid #2E4F8A;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:12.5px">
+                  <input type="checkbox" id="chkCalcProm" style="margin-top:3px">
+                  <span><strong>Calcular promedios finales</strong><br>
+                    <small style="color:#9BB2D6">Usa solo las notas registradas aunque falten evaluaciones (útil cuando un estudiante necesita el documento de inmediato).</small>
+                  </span>
+                </label>
+                <div id="notaPreview" style="margin-top:10px;background:#0A1833;border:1px solid #1E3766;border-radius:8px;padding:10px;font-size:12.5px"></div>
+              </div>
+
+              <div class="perfil-box">
+                <h4>2. Notas por Asignatura · 3. Consolidado · 4. Ranking · 5. Cursos</h4>
+                <ul style="margin:0;padding-left:18px;font-size:13px;color:#DCE9F8;display:flex;flex-direction:column;gap:8px">
+                  <li><strong>Notas por Asignatura:</strong> todas las evaluaciones de un ramo para el curso completo, con % de aprobación.
+                    <em style="color:#FBBF24">(Nota: en 2026 aparecen "Convivencia Escolar" e "Inspectoría" por registro de BD; se corrige en versión 2027).</em>
+                  </li>
+                  <li><strong>Consolidado de Notas:</strong> tabla completa del curso con el promedio de cada asignatura (semestral o anual 1°S / 2°S / Final).</li>
+                  <li><strong>Ranking de Notas (Por Alumno / Por Asignatura):</strong> ordena <strong>de menor a mayor promedio</strong> para detectar rápido casos críticos; muestra alertas cuando <em>"Faltan alumnos con nota"</em>.</li>
+                  <li><strong>Cursos por Promedio:</strong> compara todos los cursos del año sin tener que elegir uno, con barras en rojo (&lt; 4.0) y verde (≥ 4.0).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CONTROL DE ASISTENCIA Y LIBRO DE CLASES -->
+      <div class="mod-panel" id="mod-asistencia">
+        <h3>Control de Asistencia · Ver Resumen (Proyección 80%) y Libro de Clases</h3>
+        <p class="muted">
+          Cada curso muestra 3 botones: <em>Tomar Asistencia</em>, <strong>Ver Resumen</strong> y <strong>Libro de Clases</strong>.
+          Como docente utilizarás principalmente <strong>Ver Resumen</strong> y <strong>Libro de Clases</strong>.
+        </p>
+
+        <div class="saat-frame">
+          <div class="saat-bar">
+            <span class="saat-dots"><i></i><i></i><i></i></span>
+            <span class="saat-url">Control de Asistencia → 3° Medio TP (Datos ficticios)</span>
+            <span class="saat-tag-demo">Ordena la tabla</span>
+          </div>
+          <div class="saat-body">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+              <div style="border:1px solid #FACC15;background:rgba(250,204,21,0.08);border-radius:10px;padding:9px 14px;flex:1;min-width:220px">
+                <strong style="color:#FDE047;display:block">Asistencia General del Curso: 73%</strong>
+                <small style="color:#C7DCFA">Mínimo exigido para promoción: <strong>80%</strong> · Las clases varían según fecha de matrícula</small>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap" id="sortBtns">
+                <button type="button" class="s-btn osc activo" data-sort="lista">N° Lista</button>
+                <button type="button" class="s-btn osc" data-sort="retirados">Retirados</button>
+                <button type="button" class="s-btn osc" data-sort="pct">% Asistencia</button>
+                <button type="button" class="s-btn osc" data-sort="restantes">Días restantes</button>
+              </div>
+            </div>
+
+            <div class="saat-table-wrap">
+              <table class="saat-table" id="resumenTabla"></table>
+            </div>
+
+            <hr style="border:0;border-top:1px solid #1E3766;margin:18px 0">
+
+            <div class="dos-col" style="margin-top:0">
+              <div class="perfil-box">
+                <h4>Libro de Clases digital (desplegable por semestre y mes)</h4>
+                <p style="font-size:12.5px;color:#C7DCFA;margin:0 0 8px">
+                  Muestra días hábiles del mes, feriados marcados en <strong style="color:#FDE047">amarillo (F)</strong> y la grilla diaria con <span class="pct-ok">✓ Presente</span> y <span class="pct-bad">✗ Ausente</span>.
+                </p>
+                <div class="cal-mini">
+                  <span class="hd">Lu</span><span class="hd">Ma</span><span class="hd">Mi</span><span class="hd">Ju</span><span class="hd">Vi</span>
+                  <span class="p">✓ 04</span><span class="p">✓ 05</span><span class="a">✗ 06</span><span class="p">✓ 07</span><span class="f">F 08</span>
+                  <span class="p">✓ 11</span><span class="a">✗ 12</span><span class="a">✗ 13</span><span class="p">✓ 14</span><span class="p">✓ 15</span>
+                </div>
+              </div>
+              <div class="perfil-box">
+                <h4>Botones flotantes del Libro de Clases</h4>
+                <p style="font-size:12.5px;color:#C7DCFA;margin:0 0 10px">
+                  Abajo a la derecha encontrarás dos accesos rápidos:
+                </p>
+                <div class="demo-btns" style="margin-bottom:8px">
+                  <button type="button" class="s-btn azul" id="btnQuien">👤 Quién registró</button>
+                  <button type="button" class="s-btn amarillo" id="btnLibroPdf">⬇ Exportar PDF mensual</button>
+                </div>
+                <div id="libroPopover" style="background:#0A1833;border:1px solid #2E4F8A;border-radius:8px;padding:9px 11px;font-size:12.5px;color:#DCE9F8">
+                  Haz clic en <strong>Quién registró</strong> o <strong>Exportar PDF</strong> para ver qué muestra cada botón.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="aviso">
+          <strong>Punto pendiente de mejora (versión futura):</strong> La columna <b>Proyección (mín–máx)</b> calcula si el estudiante alcanza el 80 % según los días desde su matrícula. A futuro deberá incorporar los días justificados por <b>licencias médicas</b>.
+        </div>
+      </div>
+
+      <!-- TAB 4: GESTIÓN DE ANOTACIONES -->
+      <div class="mod-panel" id="mod-anotaciones">
+        <h3>Gestión de Anotaciones · Consulta y exportación por curso</h3>
+        <p class="muted">
+          Filtra por <strong>Año escolar</strong>, <strong>Curso</strong> y <strong>Semestre</strong> para consultar el conteo de anotaciones
+          (<em>Registros, Positivas, Leves, Graves y Gravísimas</em>) y descargar el reporte completo en PDF.
+        </p>
+
+        <div class="saat-frame">
+          <div class="saat-bar">
+            <span class="saat-dots"><i></i><i></i><i></i></span>
+            <span class="saat-url">Gestión de Anotaciones → 1° y 2° Medio TP (Ejemplo ficticio)</span>
+            <span class="saat-tag-demo">Resumen consultivo</span>
+          </div>
+          <div class="saat-body">
+            <div class="stat-row" style="grid-template-columns:repeat(auto-fit,minmax(100px,1fr))">
+              <div class="stat-box"><b>38</b><small>Total</small></div>
+              <div class="stat-box"><b class="pct-ok">5</b><small>Positivas</small></div>
+              <div class="stat-box"><b class="pct-warn">26</b><small>Leves</small></div>
+              <div class="stat-box"><b class="pct-bad">4</b><small>Graves</small></div>
+              <div class="stat-box"><b style="color:#F43F5E">0</b><small>Gravísimas</small></div>
+              <div class="stat-box"><b style="color:#60A5FA">3</b><small>Registros</small></div>
+            </div>
+            <div class="saat-table-wrap">
+              <table class="saat-table">
+                <thead>
+                  <tr><th>Estudiante (ficticio)</th><th>Total</th><th>Positivas</th><th>Leves</th><th>Graves</th><th>Apoderado notif.</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Estudiante Ejemplo A</td><td><strong>9</strong></td><td>1</td><td class="pct-warn">7</td><td class="pct-bad">1</td><td>No</td></tr>
+                  <tr><td>Estudiante Ejemplo B</td><td><strong>4</strong></td><td class="pct-ok">3</td><td>1</td><td>0</td><td>Sí</td></tr>
+                  <tr><td>Estudiante Ejemplo C</td><td><strong>14</strong></td><td>0</td><td class="pct-warn">12</td><td class="pct-bad">2</td><td>No</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="margin-top:12px;display:flex;justify-content:flex-end">
+              <span class="s-btn rojo" style="cursor:default">📄 Exportar Reporte (PDF)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info">
+          <strong>¿Por qué hoy es principalmente de consulta?</strong> Según el manual, este apartado se dejó como resumen consultivo porque al transcribir anotaciones desde el libro de clases físico pueden producirse errores. ¿Debería cambiar este flujo en 2027? ¡Compártelo en el taller!
+        </div>
+      </div>
+
+      <!-- TAB 5: HISTORIAL ACADÉMICO / PERFIL 360 -->
+      <div class="mod-panel" id="mod-historial">
+        <h3>Historial Académico · Perfil Académico 360° del Estudiante</h3>
+        <p class="muted">
+          Desde el <em>Mantenedor de Matrículas</em> busca por nombre, RUN, N° de matrícula, año o curso y presiona el botón verde
+          <strong>Perfil Académico</strong> (es la acción habilitada para perfil Docente). Allí verás las 4 dimensiones juntas y podrás generar un <strong>PDF a la medida</strong>:
+        </p>
+
+        <div class="saat-frame">
+          <div class="saat-bar">
+            <span class="saat-dots"><i></i><i></i><i></i></span>
+            <span class="saat-url">Perfil Académico · Estudiante Ejemplo (3° Medio TP)</span>
+            <span class="saat-tag-demo">Vista 360°</span>
+          </div>
+          <div class="saat-body">
+            <div class="perfil-grid">
+              <div class="perfil-box">
+                <h4>📚 Notas del Alumno</h4>
+                <p style="font-size:12.5px;color:#C7DCFA;margin:0 0 8px">Selector por semestre + botón <em>Ver todas las notas</em>.</p>
+                <table class="saat-table">
+                  <tr><td>Lengua Castellana</td><td>4.8 · 5.2</td><td class="pct-ok">5.0</td></tr>
+                  <tr><td>Matemática</td><td>3.2 · 3.6</td><td class="pct-bad">3.4</td></tr>
+                  <tr><td>Módulo Especialidad</td><td>5.5 · 6.0</td><td class="pct-ok">5.8</td></tr>
+                </table>
+              </div>
+
+              <div class="perfil-box">
+                <h4>📅 Asistencia por Calendario</h4>
+                <p style="font-size:12.5px;color:#C7DCFA;margin:0 0 6px">Meses desplegables: <span class="pct-ok">verde = presente</span> · <span class="pct-bad">rojo = ausente</span>.</p>
+                <div class="cal-mini">
+                  <span class="hd">Lu</span><span class="hd">Ma</span><span class="hd">Mi</span><span class="hd">Ju</span><span class="hd">Vi</span>
+                  <span class="a">2</span><span class="p">3</span><span class="p">4</span><span class="p">5</span><span class="a">6</span>
+                  <span class="a">9</span><span class="p">10</span><span class="p">11</span><span class="a">12</span><span class="a">13</span>
+                </div>
+              </div>
+
+              <div class="perfil-box">
+                <h4>📝 Anotaciones</h4>
+                <div class="stat-row">
+                  <div class="stat-box"><b>4</b><small>Total</small></div>
+                  <div class="stat-box"><b class="pct-ok">1</b><small>Positivas</small></div>
+                  <div class="stat-box"><b class="pct-warn">3</b><small>Leves</small></div>
+                </div>
+                <small style="color:#9BB2D6">Muestra fecha, asignatura, detalle y si el apoderado fue notificado.</small>
+              </div>
+
+              <div class="perfil-box">
+                <h4>⏰ Atrasos</h4>
+                <div class="stat-row">
+                  <div class="stat-box"><b>5</b><small>Total</small></div>
+                  <div class="stat-box"><b class="pct-ok">1</b><small>Justif.</small></div>
+                  <div class="stat-box"><b class="pct-bad">4</b><small>Injustif.</small></div>
+                </div>
+                <small style="color:#9BB2D6">Incluye hora exacta de llegada, semestre y observación (ej. locomoción).</small>
+              </div>
+            </div>
+
+            <div class="perfil-box" style="margin-top:12px;border-color:#2563EB">
+              <h4>📄 Descargar perfil en PDF — elige qué secciones incluir</h4>
+              <div class="pdf-checks" id="pdfChecks">
+                <label><input type="checkbox" value="Notas" checked> Notas</label>
+                <label><input type="checkbox" value="Asistencia" checked> Asistencia</label>
+                <label><input type="checkbox" value="Anotaciones" checked> Anotaciones</label>
+                <label><input type="checkbox" value="Atrasos" checked> Atrasos</label>
+              </div>
+              <div class="pdf-preview-msg" id="pdfMsg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: REPORTE DE ATRASOS -->
+      <div class="mod-panel" id="mod-atrasos">
+        <h3>Reporte de Atrasos por Curso · Filtros por fecha, semestre o semana</h3>
+        <p class="muted">
+          Permite ver el panorama completo del año o acotar la búsqueda a un curso, un rango de fechas o una <strong>semana exacta del calendario</strong>,
+          mostrando atrasos justificados, injustificados, top de estudiantes, tendencia semanal y exportación a PDF.
+        </p>
+
+        <div class="saat-frame">
+          <div class="saat-bar">
+            <span class="saat-dots"><i></i><i></i><i></i></span>
+            <span class="saat-url">Convivencia Escolar → Atrasos por Curso (Datos ilustrativos)</span>
+            <span class="saat-tag-demo">Cambia el período</span>
+          </div>
+          <div class="saat-body">
+            <div class="demo-btns" id="atrasoPeriodo">
+              <button type="button" class="s-btn osc activo" data-per="anual">Año completo (ejemplo)</button>
+              <button type="button" class="s-btn osc" data-per="sem38">Semana específica (ej. Sem 38)</button>
+            </div>
+            <div id="atrasoSim"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: GUÍA RÁPIDA (CHEATSHEET) -->
+    <section class="card" id="atajos">
+      <p class="sec-tag">Paso 4 · Referencia de bolsillo</p>
+      <h2>¿Qué necesito hacer? → Dónde ir en SAAT</h2>
+      <p class="muted">Guía rápida para resolver las consultas más frecuentes del día a día docente:</p>
+
+      <div class="atajos-grid">
+        <article class="atajo">
+          <p class="a-q">“Tengo entrevista con un apoderado y necesito todo en un solo PDF”</p>
+          <span class="a-ruta">Historial Académico → Perfil Académico → Descargar PDF</span>
+          <p class="a-tip">Marca solo las secciones pertinentes (Notas, Asistencia, Anotaciones y/o Atrasos) y genera el documento.</p>
+        </article>
+        <article class="atajo">
+          <p class="a-q">“Quiero saber si un estudiante todavía alcanza el 80 % de asistencia”</p>
+          <span class="a-ruta">Control de Asistencia → Elegir curso → Ver Resumen</span>
+          <p class="a-tip">Revisa la columna <b>Proyección (mín–máx)</b> y ordena por <b>% Asistencia</b> para detectar casos en riesgo.</p>
+        </article>
+        <article class="atajo">
+          <p class="a-q">“Un alumno pide su informe de notas antes del cierre oficial”</p>
+          <span class="a-ruta">Centro de Reportes → Reporte de Notas → Informe Individual</span>
+          <p class="a-tip">Selecciona curso y <b>Final (anual)</b>, y activa la casilla <b>Calcular promedios finales</b>.</p>
+        </article>
+        <article class="atajo">
+          <p class="a-q">“Quiero detectar qué alumnos o ramos tienen el promedio más bajo”</p>
+          <span class="a-ruta">Centro de Reportes → Reporte de Notas → Ranking de Notas</span>
+          <p class="a-tip">El ranking ordena <b>de menor a mayor promedio</b> y te avisa si faltan alumnos con nota.</p>
+        </article>
+        <article class="atajo">
+          <p class="a-q">“Necesito ver quién registró la asistencia un día específico”</p>
+          <span class="a-ruta">Control de Asistencia → Libro de Clases → Quién registró</span>
+          <p class="a-tip">El botón flotante azul muestra fecha, hora y funcionario que ingresó cada registro.</p>
+        </article>
+        <article class="atajo">
+          <p class="a-q">“Quiero revisar los atrasos solo de la semana pasada”</p>
+          <span class="a-ruta">Reporte de Atrasos por Curso → Selector Semana → Filtrar</span>
+          <p class="a-tip">Puedes filtrar por semana completa o rango de fechas y luego presionar <b>Exportar Reporte</b> (PDF).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: MINI PRÁCTICA INTERACTIVA -->
+    <section class="card" id="practica">
+      <p class="sec-tag">Paso 5 · Verificación rápida (sin nota)</p>
+      <h2>Práctica rápida: 6 claves del manual de SAAT</h2>
+      <p class="muted">
+        Comprueba en 2 minutos si quedaron claras las reglas clave antes de pasar al taller.
+        Esta práctica es solo para ti: no se califica ni se envía.
+      </p>
+
+      <div class="vf-lista" id="vfPractica"></div>
+
+      <div class="vf-resumen" id="vfResumen">
+        <span>Responde las 6 afirmaciones para ver tu resultado.</span>
+        <button type="button" class="tab-btn" id="vfReset" style="margin:0">Reiniciar práctica</button>
+      </div>
+    </section>
+
+    <!-- CTA FINAL AL TALLER -->
+    <section class="cta-final">
+      <div>
+        <h2>¿Listo/a para el taller del Miércoles 2?</h2>
+        <p>
+          Ahora vuelve a la jornada para compartir tu experiencia real con SAAT: si lo usas, si te sirve,
+          qué le falta, qué contribución le harías para 2027 y el análisis de un caso de alerta temprana.
+        </p>
+      </div>
+      <a class="btn-cta" href="../index.html#dia-saat-dia-1">Ir al taller de SAAT →</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    APP CEIA 2027 · Guía visual del Sistema SAAT (desarrollado por Ing. Daniel Scarlazzetta) · CEIA Juanita Zúñiga Fuentes · Parral
+  </footer>
+
+  <script src="saat.js"></script>
+</body>
+                                                                                                  </html>
