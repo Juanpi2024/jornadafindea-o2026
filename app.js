@@ -442,7 +442,7 @@ function tarjetaEstadistica() {
     <span class="estadIco" aria-hidden="true">\u{1F4CA}</span>
     <span class="estadTx">
       <b>Estadística 2026 CEIA <span class="estadBadge">NUEVO</span></b>
-      <span class="estadKpis"><b>137</b> matriculados \u00B7 <b>63%</b> promoci\u00F3n \u00B7 <b>61,5%</b> asistencia \u00B7 <b>37</b> deserci\u00F3n</span>
+      <span class="estadKpis"><b>137</b> matriculados \u00B7 <b>63,5%</b> promoci\u00F3n (85% sin desertores) \u00B7 <b>52</b> prematr\u00EDcula 2027 \u00B7 <b>61,5%</b> asistencia</span>
     </span>
     <span class="estadGo" aria-hidden="true">Ver \u2192</span>
   </a>`;
