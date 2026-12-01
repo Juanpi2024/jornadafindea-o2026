@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="Evaluación Diagnóstica en EPJA · UTP CEIA Parral">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B243B"/>
+      <stop offset="55%" stop-color="#14496A"/>
+      <stop offset="100%" stop-color="#1F6B8F"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#015EA9"/>
+      <stop offset="62%" stop-color="#015EA9"/>
+      <stop offset="62%" stop-color="#FFF00F"/>
+      <stop offset="100%" stop-color="#FFF00F"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="320" fill="url(#bg)"/>
+  <rect width="960" height="6" fill="url(#bar)"/>
+  <circle cx="850" cy="68" r="145" fill="#FFF00F" opacity="0.08"/>
+  <circle cx="120" cy="290" r="130" fill="#38BDF8" opacity="0.11"/>
+
+  <g transform="translate(570,48)">
+    <rect width="335" height="224" rx="16" fill="#0A1E33" stroke="#2D6A8F" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#9BD2EC" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">ESTRUCTURA DIAGNÓSTICA EPJA</text>
+
+    <rect x="22" y="48" width="291" height="44" rx="9" fill="#13314D" stroke="#265B7D"/>
+    <text x="34" y="68" fill="#FFF00F" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="800">70–80 %</text>
+    <text x="108" y="68" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700">Prerrequisitos Nucleares</text>
+    <text x="108" y="84" fill="#BBD8EC" font-family="Inter,Segoe UI,sans-serif" font-size="10.5">3 a 5 OA imprescindibles (nivel anterior)</text>
+
+    <rect x="22" y="102" width="291" height="44" rx="9" fill="#13314D" stroke="#265B7D"/>
+    <text x="34" y="122" fill="#34D399" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="800">4 Pilares</text>
+    <text x="108" y="122" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700">Módulos TP (Párvulos / Elect.)</text>
+    <text x="108" y="138" fill="#BBD8EC" font-family="Inter,Segoe UI,sans-serif" font-size="10.5">FG · Saberes previos · OAG · TICs</text>
+
+    <rect x="22" y="156" width="291" height="48" rx="9" fill="#103848" stroke="#1F8A70"/>
+    <text x="36" y="177" fill="#6EE7B7" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="800">PRODUCTO DE LA JORNADA</text>
+    <text x="36" y="194" fill="#E2F4FC" font-family="Inter,Segoe UI,sans-serif" font-size="11">Instrumento + Tabla de Especificaciones (UTP)</text>
+  </g>
+
+  <g transform="translate(52,58)">
+    <rect width="298" height="28" rx="14" fill="#FFF00F" opacity="0.16" stroke="#FFF00F" stroke-opacity="0.5"/>
+    <text x="15" y="18" fill="#FFF799" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">UTP · JORNADA EVALUACIÓN DIAGNÓSTICA</text>
+
+    <text x="0" y="76" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="33" font-weight="800">Evaluación Diagnóstica</text>
+    <text x="0" y="108" fill="#9BD2EC" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700">Criterios Técnicos, Normativos y Diseño</text>
+    <text x="0" y="146" fill="#DCE9F8" font-family="Inter,Segoe UI,sans-serif" font-size="14">Formación General (HC) y Técnico-Profesional (TP)</text>
+    <text x="0" y="168" fill="#DCE9F8" font-family="Inter,Segoe UI,sans-serif" font-size="14">9 láminas · 4 casos de apropiación · Ruta en 4 pasos</text>
+    <text x="0" y="210" fill="#9BD2EC" font-family="Inter,Segoe UI,sans-serif" font-size="12">CEIA Juanita Zúñiga Fuentes · Parral · SLEP Los Álamos</text>
+  </g>
+</svg>
