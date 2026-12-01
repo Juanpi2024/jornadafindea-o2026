@@ -1112,16 +1112,22 @@ function verJornada(j) {
   document.querySelectorAll('#formJ [name]').forEach(c =>
     c.addEventListener('focus', () => asomar(c.getAttribute('name'))));
 
-  // El quiz se corrige en el momento, sin esperar al envío.
+  // El quiz se corrige en el momento y la respuesta QUEDA FIJA: no se puede
+  // rectificar, para que el resultado refleje lo que de verdad sabían.
   document.querySelectorAll('#formJ .vf input[type=radio]').forEach(r =>
     r.addEventListener('change', () => {
       const caja = r.closest('.vf');
+      if (caja.classList.contains('bloq')) return;
       const bien = r.value === caja.dataset.ok;
+      caja.classList.add('bloq');
       caja.classList.toggle('bien', bien);
       caja.classList.toggle('mal', !bien);
+      caja.querySelectorAll('input[type=radio]').forEach(i => { i.disabled = true; });
       const p = caja.querySelector('.vfr');
       p.hidden = false;
       p.querySelector('b').textContent = bien ? 'Correcto.' : 'No era esa.';
+      // Dejar la respuesta en el borrador aunque los campos queden deshabilitados.
+      ls.set(LS_BORR + (app.jornada ? app.jornada.id : ''), leerForm(app.jornada));
     }));
 
   prepararTutor(j);
@@ -1158,16 +1164,17 @@ function campo(p, n, val) {
       <p class="muted" style="margin:-2px 0 8px">Marca todas las que correspondan${p.opcional?', o ninguna':''}.</p>
       <div class="ops multi">${o}</div></div>`;
   }
-  // Verdadero o falso: se corrige al tiro. La respuesta correcta viaja en
-  // opciones[0] y la explicación en opciones[1]. No es una prueba: es para
-  // asentar lo del día, así que se puede cambiar la respuesta las veces que sea.
+  // Verdadero o falso: se corrige al tiro y la respuesta queda FIJA. Una vez
+  // marcada no se puede cambiar (ni al recargar), para que mida lo que sabían.
+  // La respuesta correcta viaja en opciones[0] y la explicación en opciones[1].
   if (p.tipo === 'vf') {
     const ok = (p.opciones || [])[0] === 'V' ? 'Verdadero' : 'Falso';
     const retro = (p.opciones || [])[1] || '';
+    const fija = !!val;   // si ya hay respuesta guardada, nace bloqueada
     const o = ['Verdadero','Falso'].map(x =>
-      `<label><input type="radio" name="${esc(p.id)}" value="${x}" ${val===x?'checked':''} ${req}><span>${x}</span></label>`).join('');
+      `<label><input type="radio" name="${esc(p.id)}" value="${x}" ${val===x?'checked':''} ${fija?'disabled':''} ${req}><span>${x}</span></label>`).join('');
     const estado = val ? (val === ok ? 'bien' : 'mal') : '';
-    return `<div class="vf ${estado}" data-ok="${esc(ok)}" style="margin-bottom:16px">${cab}
+    return `<div class="vf ${estado}${fija?' bloq':''}" data-ok="${esc(ok)}" style="margin-bottom:16px">${cab}
       <div class="ops vfops">${o}</div>
       <p class="vfr" ${val ? '' : 'hidden'}><b>${val === ok ? 'Correcto.' : 'No era esa.'}</b> ${esc(retro)}</p>
     </div>`;
