@@ -81,6 +81,160 @@
   });
   renderLogin('login');
 
+  /* 1B. Selector de funciones en el CEIA + Prototipo Auxiliares 2027 */
+  const ROL_VIEWS = {
+    todos: `
+      <div class="rol-box">
+        <h3>Docentes, PIE y Equipo Multidisciplinario · Acceso integral</h3>
+        <p class="muted" style="margin:0">Cuentan con visibilidad completa de los módulos de consulta y reportes de SAAT para detectar señales tempranas y preparar entrevistas o consejos:</p>
+        <ul class="rol-list">
+          <li><strong>Centro de Reportes (8 reportes):</strong> Asistencia, Notas, Matrículas, Etnia, Alumnos PIE, Alumno Regular, Retirados y Procedencia.</li>
+          <li><strong>Control de Asistencia:</strong> Proyección al 80 % (<em>Ver Resumen</em>) y asistencia diaria (<em>Libro de Clases</em>).</li>
+          <li><strong>Perfil Académico 360°:</strong> Notas, calendario verde/rojo, anotaciones y atrasos en un PDF personalizable por secciones.</li>
+        </ul>
+      </div>`,
+    matricula: `
+      <div class="rol-box">
+        <h3>Asistentes · Administración de Matrícula y Asistencias Diarias</h3>
+        <p class="muted" style="margin:0">Sostienen la base de datos diaria sobre la que operan todas las alertas tempranas de SAAT:</p>
+        <ul class="rol-list">
+          <li><strong>Mantenedor de Matrículas:</strong> Ingreso de nuevas matrículas con <strong>fecha real de inicio</strong> (define el total de clases del estudiante en la proyección), edición, retiros oportunos y reintegros.</li>
+          <li><strong>Toma de Asistencia Diaria:</strong> Registro diario por curso en <em>Control de Asistencia → Tomar Asistencia</em>, reflejado en tiempo real en el <em>Libro de Clases</em> (con trazabilidad <em>Quién registró</em>) y en el <em>Reporte de Asistencia</em>.</li>
+          <li><strong>En tu taller hoy:</strong> Cuéntanos qué trabas ralentizan la matrícula o la toma diaria y qué mejora técnica ahorraría más tiempo en 2027.</li>
+        </ul>
+      </div>`,
+    anotaciones: `
+      <div class="rol-box">
+        <h3>Gestión de Anotaciones, Asistencias y Atrasos</h3>
+        <p class="muted" style="margin:0">Conecta el seguimiento disciplinario y convivencial con la asistencia diaria y la puntualidad:</p>
+        <ul class="rol-list">
+          <li><strong>Módulo de Anotaciones:</strong> Registro y consulta por curso/semestre (<em>Positivas, Leves, Graves, Gravísimas y Registros</em>), control de notificación al apoderado y exportación PDF sin errores de transcripción.</li>
+          <li><strong>Asistencias y Atrasos:</strong> Cruce de patrones de inasistencia en calendario y atrasos reiterados para activar derivaciones o entrevistas a tiempo.</li>
+          <li><strong>En tu taller hoy:</strong> Propón cómo mejorar el registro de anotaciones y qué alertas automáticas te ayudarían en 2027.</li>
+        </ul>
+      </div>`,
+    notas: `
+      <div class="rol-box">
+        <h3>Módulo de Notas · Carga, verificación y reportes oficiales</h3>
+        <p class="muted" style="margin:0">Asegura que las calificaciones informadas desde docentes/UTP estén completas y listas para emisión oficial:</p>
+        <ul class="rol-list">
+          <li><strong>Carga y verificación:</strong> Ingreso de evaluaciones por asignatura y semestre, detectando oportunamente etiquetas de <em>"Faltan alumnos con nota"</em> en el Ranking.</li>
+          <li><strong>Informes inmediatos:</strong> Emisión de <em>Informe Individual</em> (con casilla <strong>Calcular promedios finales</strong> cuando el alumno lo requiere antes del cierre), <em>Notas por Asignatura</em>, <em>Consolidado</em> y <em>Cursos por Promedio</em>.</li>
+          <li><strong>En tu taller hoy:</strong> Señala los cuellos de botella del flujo de notas y qué automatizaciones o limpieza de catálogo priorizarías en 2027.</li>
+        </ul>
+      </div>`,
+    atrasos: `
+      <div class="rol-box">
+        <h3>Módulo de Atrasos · Control de entrada y seguimiento semanal</h3>
+        <p class="muted" style="margin:0">Captura la primera señal temprana de riesgo de inasistencia o deserción:</p>
+        <ul class="rol-list">
+          <li><strong>Registro diario de atrasos:</strong> Hora exacta de llegada, clasificación <em>Justificado / Injustificado</em> y observación (ej. locomoción, viaja del campo, autorizado).</li>
+          <li><strong>Reporte de Atrasos por Curso:</strong> Filtros por año, curso, fechas, semestre o <strong>semana específica</strong>, ranking de estudiantes reiterados y exportación PDF.</li>
+          <li><strong>En tu taller hoy:</strong> Evalúa la rapidez del registro en hora punta y qué alerta automática debería avisar al 3° o 5° atraso en 2027.</li>
+        </ul>
+      </div>`,
+    auxiliares: `
+      <div class="saat-frame">
+        <div class="saat-bar">
+          <span class="saat-dots"><i></i><i></i><i></i></span>
+          <span class="saat-url">PROTOTIPO SAAT 2027 · Bitácora Visual de Espacios y Resguardo</span>
+          <span class="saat-tag-demo">En consulta para Auxiliares</span>
+        </div>
+        <div class="saat-body">
+          <p style="margin:0 0 12px;font-size:13.5px;color:#DCE9F8">
+            <strong style="color:#FDE047">Idea en consulta para 2027:</strong> un módulo simple pensado para
+            <strong>Auxiliares de Servicio</strong> que permita subir una foto rápida (con fecha, hora y turno automáticos)
+            de cómo encuentran o entregan <strong>baños, salas, comedor o talleres</strong> — para <strong>respaldar y blindar tu trabajo</strong> y reportar daños o fallas con evidencia objetiva.
+          </p>
+          <div class="demo-controls">
+            <div class="demo-field">
+              <label for="auxSector">Dependencia / Espacio</label>
+              <select id="auxSector">
+                <option value="banos">🚽 Baños</option>
+                <option value="salas">🏫 Salas de clases</option>
+                <option value="comedor">🍽️ Comedor</option>
+                <option value="talleres">🛠️ Talleres / Patios</option>
+              </select>
+            </div>
+            <div class="demo-field">
+              <label for="auxEstado">Tipo de registro</label>
+              <select id="auxEstado">
+                <option value="hallazgo">⚠️ Hallazgo / Desorden o daño encontrado</option>
+                <option value="limpio">✅ Entregado limpio (respaldo de cierre)</option>
+                <option value="falla">🔧 Falla de mantención (agua, luz, chapa)</option>
+              </select>
+            </div>
+            <div class="demo-field">
+              <label for="auxTurno">Turno</label>
+              <select id="auxTurno">
+                <option value="Mañana (08:00–13:30)">Mañana</option>
+                <option value="Tarde (14:00–18:30)">Tarde</option>
+                <option value="Noche (18:45–22:15)">Noche</option>
+              </select>
+            </div>
+          </div>
+          <div id="auxPreview"></div>
+        </div>
+      </div>`
+  };
+
+  const rolDetalle = document.getElementById('rolDetalle');
+  function renderAuxPreview() {
+    const prev = document.getElementById('auxPreview');
+    if (!prev) return;
+    const sec = document.getElementById('auxSector').value;
+    const est = document.getElementById('auxEstado').value;
+    const tur = document.getElementById('auxTurno').value;
+    const metaSec = {
+      banos: { ico: '🚽', nom: 'Baños estudiantes (Sector 1)' },
+      salas: { ico: '🏫', nom: 'Sala de clases 3° Medio' },
+      comedor: { ico: '🍽️', nom: 'Comedor principal CEIA' },
+      talleres: { ico: '🛠️', nom: 'Taller especialidad / Patio' }
+    }[sec];
+    const metaEst = {
+      limpio: { cls: '', badge: 'RESPALDO DE ENTREGA LIMPIA', desc: 'Espacio sanitizado, ordenado y sin novedades al cierre de turno. Respaldo visual archivado.' },
+      hallazgo: { cls: 'alerta', badge: 'HALLAZGO REGISTRADO · CON EVIDENCIA', desc: 'Se registra estado en que se encontró el espacio al cambio de turno o tras recreo para resguardo e informe a inspectoría.' },
+      falla: { cls: 'falla', badge: 'AVISO DE MANTENCIÓN GENERADO', desc: 'Se reporta desperfecto físico (llave/luz/chapa/mobiliario) con foto, fecha y hora exacta del primer aviso.' }
+    }[est];
+    prev.innerHTML = `
+      <div class="aux-evidencia">
+        <div class="aux-foto-sim">
+          <span class="aux-foto-ico">${metaSec.ico}</span>
+          <strong style="display:block;font-size:13.5px;color:#fff">📷 Foto adjunta de respaldo</strong>
+          <small style="color:#9BB2D6;display:block;margin-top:3px">Sello automático: 02/12/2026 · 14:35 hrs</small>
+          <span class="aux-sello ${metaEst.cls}">${metaEst.badge}</span>
+        </div>
+        <div>
+          <strong style="color:#FDE047;display:block;font-size:14.5px;margin-bottom:4px">${metaSec.nom}</strong>
+          <p style="margin:0 0 8px;font-size:13px;color:#DCE9F8">${metaEst.desc}</p>
+          <div style="font-size:12px;color:#9BB2D6;margin-bottom:10px">
+            <strong>Turno:</strong> ${tur} · <strong>Registrado por:</strong> Auxiliar de turno (ejemplo ficticio)
+          </div>
+          <div class="demo-btns" style="margin:0">
+            <span class="s-btn verde" style="cursor:default">📷 Subir foto (Wi-Fi CEIA)</span>
+            <span class="s-btn osc" style="cursor:default">📄 Exportar respaldo PDF</span>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderRol(rol) {
+    if (!rolDetalle) return;
+    rolDetalle.innerHTML = ROL_VIEWS[rol] || ROL_VIEWS.todos;
+    document.querySelectorAll('[data-rol]').forEach(b => b.classList.toggle('activo', b.dataset.rol === rol));
+    if (rol === 'auxiliares') {
+      ['auxSector', 'auxEstado', 'auxTurno'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('change', renderAuxPreview);
+      });
+      renderAuxPreview();
+    }
+  }
+  document.querySelectorAll('[data-rol]').forEach(b => {
+    b.addEventListener('click', () => renderRol(b.dataset.rol));
+  });
+  renderRol('todos');
+
   /* 2. Tabs de módulos + saltos desde el panel de inicio */
   function abrirModulo(id, scroll) {
     document.querySelectorAll('[data-mod]').forEach(b => b.classList.toggle('activo', b.dataset.mod === id));
