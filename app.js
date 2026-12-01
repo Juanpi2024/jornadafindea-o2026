@@ -938,10 +938,12 @@ function verDia(j) {
 
   if (j.id === 'evaluacion-dia-1') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación</h2>' + vistaPreviaEvaluacion();
+  }
+
 
   if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · SAAT</h2>' + vistaPreviaSaat();
-  }
+
   }
 
   activarVideos('#diaMaterial');
