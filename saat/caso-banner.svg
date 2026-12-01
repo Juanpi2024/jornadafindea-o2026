@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="Sistema SAAT — Alerta y Acompañamiento Temprano CEIA Parral">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071936"/>
+      <stop offset="55%" stop-color="#0C2F5A"/>
+      <stop offset="100%" stop-color="#0E6E75"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#015EA9"/>
+      <stop offset="62%" stop-color="#015EA9"/>
+      <stop offset="62%" stop-color="#FFF00F"/>
+      <stop offset="100%" stop-color="#FFF00F"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="320" fill="url(#bg)"/>
+  <rect width="960" height="6" fill="url(#bar)"/>
+  <circle cx="840" cy="70" r="140" fill="#FFF00F" opacity="0.08"/>
+  <circle cx="110" cy="280" r="130" fill="#38BDF8" opacity="0.10"/>
+
+  <!-- Tarjetas decorativas de señales -->
+  <g transform="translate(560,54)">
+    <rect width="340" height="212" rx="16" fill="#0B1D3D" stroke="#264A82" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#9BB2D6" font-family="Inter,Segoe UI,sans-serif" font-size="11" font-weight="700" letter-spacing="1.4">SEÑALES TEMPRANAS · SAAT</text>
+
+    <rect x="22" y="48" width="140" height="66" rx="10" fill="#12284F" stroke="#1E3F76"/>
+    <text x="34" y="72" fill="#F87171" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800">74%</text>
+    <text x="34" y="92" fill="#C7DCFA" font-family="Inter,Segoe UI,sans-serif" font-size="11">Proyección (&lt;80%)</text>
+
+    <rect x="176" y="48" width="142" height="66" rx="10" fill="#12284F" stroke="#1E3F76"/>
+    <text x="188" y="72" fill="#FACC15" font-family="Inter,Segoe UI,sans-serif" font-size="22" font-weight="800">12 IJ</text>
+    <text x="188" y="92" fill="#C7DCFA" font-family="Inter,Segoe UI,sans-serif" font-size="11">Atrasos acumulados</text>
+
+    <rect x="22" y="128" width="296" height="62" rx="10" fill="#102C3D" stroke="#186E75"/>
+    <text x="36" y="152" fill="#34D399" font-family="Inter,Segoe UI,sans-serif" font-size="12" font-weight="700">PERFIL ACADÉMICO 360°</text>
+    <text x="36" y="172" fill="#DCEEF7" font-family="Inter,Segoe UI,sans-serif" font-size="11.5">Asistencia · Notas · Anotaciones · Atrasos</text>
+  </g>
+
+  <!-- Texto institucional -->
+  <g transform="translate(56,64)">
+    <rect width="268" height="28" rx="14" fill="#FFF00F" opacity="0.16" stroke="#FFF00F" stroke-opacity="0.5"/>
+    <text x="16" y="18" fill="#FFF799" font-family="Inter,Segoe UI,sans-serif" font-size="11.5" font-weight="700" letter-spacing="1.2">JORNADA SAAT · CEIA PARRAL</text>
+
+    <text x="0" y="78" fill="#FFFFFF" font-family="Inter,Segoe UI,sans-serif" font-size="36" font-weight="800">Sistema SAAT</text>
+    <text x="0" y="110" fill="#A9D8DF" font-family="Inter,Segoe UI,sans-serif" font-size="18" font-weight="600">Alerta y Acompañamiento Temprano</text>
+    <text x="0" y="148" fill="#DCE9F8" font-family="Inter,Segoe UI,sans-serif" font-size="14">Caso de trayectoria anonimizado para analizar qué señales</text>
+    <text x="0" y="170" fill="#DCE9F8" font-family="Inter,Segoe UI,sans-serif" font-size="14">muestra SAAT y cuándo activamos el acompañamiento.</text>
+    <text x="0" y="210" fill="#9BB2D6" font-family="Inter,Segoe UI,sans-serif" font-size="12">CEIA Juanita Zúñiga Fuentes · Parral · Plataforma interna desarrollada por Ing. Daniel Scarlazzetta</text>
+  </g>
+</svg>
