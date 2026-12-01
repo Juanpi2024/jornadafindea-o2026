@@ -14,7 +14,7 @@
         <div class="login-form">
           <div>
             <div class="saat-lbl"><span>Usuario o email</span></div>
-            <div class="saat-inp">docente.ejemplo@ceia.cl</div>
+            <div class="saat-inp">funcionario.ejemplo@ceia.cl</div>
           </div>
           <div>
             <div class="saat-lbl">
@@ -137,14 +137,17 @@
       <div class="saat-frame">
         <div class="saat-bar">
           <span class="saat-dots"><i></i><i></i><i></i></span>
-          <span class="saat-url">PROTOTIPO SAAT 2027 · Bitácora Visual de Espacios y Resguardo</span>
-          <span class="saat-tag-demo">En consulta para Auxiliares</span>
+          <span class="saat-url">PROPUESTA EN DEMO · Bitácora Visual de Espacios y Resguardo</span>
+          <span class="saat-tag-demo">DEMO · EN EVALUACIÓN</span>
         </div>
         <div class="saat-body">
-          <p style="margin:0 0 12px;font-size:13.5px;color:#DCE9F8">
-            <strong style="color:#FDE047">Idea en consulta para 2027:</strong> un módulo simple pensado para
-            <strong>Auxiliares de Servicio</strong> que permita subir una foto rápida (con fecha, hora y turno automáticos)
-            de cómo encuentran o entregan <strong>baños, salas, comedor o talleres</strong> — para <strong>respaldar y blindar tu trabajo</strong> y reportar daños o fallas con evidencia objetiva.
+                  <div class="aux-demo-banner">
+          <strong>⚠️ Propuesta en demo (aún no existe en SAAT):</strong> Este simulador interactivo es solo una maqueta demostrativa para que <strong>auxiliares de servicio y equipo directivo evalúen</strong> si un módulo así sería útil, viable y pertinente para desarrollar en SAAT 2027. No sube ni guarda fotografías reales.
+        </div>
+<p style="margin:0 0 12px;font-size:13.5px;color:#DCE9F8">
+            <strong style="color:#FDE047">¿Cómo funcionaría esta propuesta?</strong> Permitiría a los
+            <strong>Auxiliares de Servicio</strong> subir una foto rápida (con fecha, hora y turno automáticos)
+            de cómo encuentran o entregan <strong>baños, salas, comedor o talleres</strong> — para <strong>respaldar y blindar su trabajo</strong> y reportar daños o fallas con evidencia objetiva.
           </p>
           <div class="demo-controls">
             <div class="demo-field">
