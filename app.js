@@ -280,7 +280,17 @@ const NOTA_PARTE = {
     <p>Queremos escuchar tu opinión sobre crear en SAAT una <b>Bitácora Visual de Espacios y Resguardo</b>
       (subir fotos con fecha y hora de cómo encuentras o entregas baños, salas, comedor o talleres) para
       <b>blindar tu trabajo</b> y respaldar avisos de mantención.</p>
+        </div>`,
 
+  '1 · Apropiación de criterios UTP': `<div class="solicita">
+    <p class="sqk">Orientaciones técnicas UTP · Evaluación Diagnóstica EPJA</p>
+    <p>Revisa primero las <b>9 láminas técnicas</b> sobre evaluación diagnóstica en Formación General (HC) y
+      Formación Diferenciada TP (Atención de Párvulos y Electricidad) antes de responder.</p>
+  </div>`,
+  '2 · Diseño de tu instrumento diagnóstico (HC / TP)': `<div class="solicita">
+    <p class="sqk">Producto esperado de la jornada</p>
+    <p>Cada docente diseña su instrumento diagnóstico junto con la <b>Tabla de Especificaciones Diagnóstica</b>
+      (con las habilidades priorizadas que quedarán registradas en el Libro de Clases) para entregar a UTP.</p>
   </div>`
 };
 
@@ -319,6 +329,14 @@ const CURSO = {
             'En qué momento las señales de SAAT permiten actuar antes de la deserción o repitencia',
             'Qué le falta a SAAT y qué contribución concreta propones para 2027'],
     releer: 'La guía visual docente de SAAT (acceso local, reportes, proyección de asistencia al 80 % y perfil académico).'
+  },
+  'diagnostico-dia-1': {
+    objetivo: 'Vas a aplicar los criterios técnicos y normativos de la Evaluación Diagnóstica en EPJA (HC y TP) para definir habilidades observables y entregar a UTP tu instrumento con Tabla de Especificaciones.',
+    criterio: 'Una buena respuesta formula habilidades observables (verbo Bloom + objeto + contexto) centradas en prerrequisitos o 4 Pilares TP, evitando contenidos nuevos o materiales infantilizados.',
+    lleva: ['Estructura 70–80 % nucleares (HC) y Los 4 Pilares TP (Párvulos y Electricidad)',
+            'Cómo redactar habilidades trazables para el Libro de Clases y DUA/NEE',
+            'Tabla de Especificaciones Diagnóstica y plan de nivelación (< 60 % Unidad Cero)'],
+    releer: 'Las 9 láminas técnicas UTP de Evaluación Diagnóstica y la Ruta en 4 Pasos.'
   },
   'evaluacion-dia-1': {
     objetivo: 'Vas a poder decir qué manda el Reglamento de Evaluación en las situaciones más frecuentes —inasistencia justificada, curso con muchos insuficientes, evaluación diferenciada— y en qué artículo está escrito.',
@@ -949,10 +967,17 @@ function verDia(j) {
 
 
   if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
-    $('#diaMaterial').innerHTML = '<h2>Material de la jornada · SAAT</h2>' + vistaPreviaSaat();
+         $('#diaMaterial').innerHTML = '<h2>Material de la jornada · SAAT</h2>' + vistaPreviaSaat();
 
   }
 
+
+     
+  if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
+    $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación Diagnóstica EPJA</h2>' + vistaPreviaDiagnostico();
+  }
+
+  
   activarVideos('#diaMaterial');
 
   $('#buscaNomina').value = '';
@@ -1100,8 +1125,15 @@ function verJornada(j) {
   }
 
   if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
-    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaSaat();
-}
+         $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaSaat();
+
+  }
+
+     
+  if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
+    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaDiagnostico();
+  }
+
 
   // Estadística 2026: insumo de todas las jornadas, arriba del dosier.
   $('#jDosier').insertAdjacentHTML('afterbegin', tarjetaEstadistica());
@@ -1630,6 +1662,9 @@ const MATERIAL = {
         nota:'Escúchala antes de responder. Puedes pausarla y seguir donde quedaste.'},
   SAAT: {url:'saat/index.html', titulo:'Guía visual docente de SAAT · 8 módulos interactivos',
         nota:'Recorre la guía visual antes de responder el taller. Incluye simulaciones y una práctica rápida.'},
+     'DIAGNÓSTICO': {url:'diagnostico/index.html', titulo:'Evaluación Diagnóstica en EPJA · 9 láminas UTP + constructor',
+        nota:'Revisa las 9 láminas técnicas, el quiz de apropiación y el constructor de Tabla de Especificaciones.'},
+
 };
 
 const PAL = ['#6E8BFF','#4FD1C5','#F6AD55','#A78BFA','#F56C6C','#63B3ED'];
@@ -2162,7 +2197,30 @@ const GUION = {
     cierreTx: `<p>Este caso no evalúa personas: muestra <b>dónde una alerta o rutina simple en SAAT
         habría cambiado la trayectoria del estudiante</b>.</p>`,
     pie: `Tu recorrido se guarda junto con tus respuestas y sirve para priorizar las mejoras de SAAT 2027
-      junto al equipo desarrollador y la dirección.`
+      junto al equipo desarrollador y la dirección.`,
+  diagnostico: {
+    eyebrow: (eje) => `diagnóstico EPJA · ${eje}`,
+    apertura: (eje) => `<b>Vas a recorrer este análisis ${eje} según las orientaciones técnicas de UTP.</b>
+      En cada paso pondrás a prueba cómo identificar habilidades observables o asegurar condiciones para una evaluación diagnóstica formativa y accesible.`,
+    irBtn: 'Comenzar el recorrido →',
+    aviso: `<b>Orientaciones técnicas UTP · EPJA.</b> Basado en el Decreto Exento 2169/2007, DS 10/2022, Decreto 136, Cartilla N° 1 MINEDUC y principios DUA.`,
+    pq: 'Desde tu función en el CEIA, ¿qué corresponde hacer en este punto?',
+    pqn: `Analiza cómo transformar el diagnóstico inicial en evidencia útil para ajustar la enseñanza y acompañar trayectorias.`,
+    verBtn: 'Ver orientación UTP',
+    revelaK: 'Orientación técnico-pedagógica UTP',
+    revelaVacio: 'Sin registro adicional.',
+    oportK: 'Del dato a la acción',
+    oportN: 'Lleva esta idea a tu respuesta del dosier de abajo.',
+    sigBtn: () => 'Avanzar al siguiente paso →',
+    finBtn: 'Ver resumen del recorrido →',
+    cierreEyebrow: 'tu análisis diagnóstico',
+    sinMover: `<p class="vt">Completaste la revisión de los momentos clave.</p><p class="vs">Deja escrita abajo tu propuesta concreta desde tu función.</p>`,
+    conMover: (n) => `<p class="vt">El primer punto donde activarías apoyo fue <b>${n}</b>.</p><p class="vs">Anota abajo cómo coordinamos esa acción desde marzo 2027.</p>`,
+    resultadoK: 'Idea clave UTP:',
+    cierreK: 'Producto de la jornada',
+    cierreTx: `<p>El diagnóstico solo cobra sentido cuando orienta la <b>toma de decisiones en aula</b> (Unidad Cero si el logro es &lt; 60 %) y en la <b>gestión institucional</b> (Planes de Acompañamiento y PME).</p>`,
+    pie: `Tu recorrido se guarda junto con tus respuestas como respaldo del trabajo técnico de la jornada.`
+  }
   }
 };
 const g = (caso, k) => (GUION[(caso||{}).tema] || {})[k] ?? GUION._[k];
@@ -2291,7 +2349,7 @@ const casoDeLaJornada = (jornadaId) => (casoDe(jornadaId) || {}).id || '';
 /** Cuántos casos tiene el juego al que pertenece este: el PEI y el RICE
  *  tienen tres; Evaluación cuatro, y AULA cuatro porque la primera línea y
  *  soporte tienen el suyo, el de la cadena que sostiene la clase. */
-const CUANTOS_CASOS = {evaluacion: 4, aula: 4, saat: 5};
+const CUANTOS_CASOS = {evaluacion: 4, aula: 4, saat: 5, diagnostico: 2};
 function totalCasos(caso) { return CUANTOS_CASOS[caso.tema] || 3; }
 
 function pintarApertura() {
@@ -2710,6 +2768,50 @@ function vistaPreviaSaat() {
       <a href="saat/index.html#modulos" target="_blank" rel="noopener">Explorar los 6 módulos</a>
       
       <a href="saat/index.html#practica" target="_blank" rel="noopener">Práctica V/F</a>
+    </div>`;
+}
+
+function vistaPreviaDiagnostico() {
+  return `<p class="muted">Revisa la presentación técnica de <b>UTP</b> sobre <b>Evaluación Diagnóstica en EPJA</b>
+      (Formación General HC y Especialidades TP: Atención de Párvulos y Electricidad), practica con los 4 casos
+      de apropiación y arma tu <b>Tabla de Especificaciones Diagnóstica</b> imprimible.</p>
+    <div class="materiales destacada" style="margin-bottom:14px">
+      <a class="mini" href="diagnostico/index.html" target="_blank" rel="noopener" aria-label="Abrir presentación interactiva de Evaluación Diagnóstica EPJA">
+        <span class="lienzo">
+          <span class="lam" style="background:linear-gradient(135deg,#0B243B 0%,#14496A 55%,#1F6B8F 100%)">
+            <span class="lamTag">UTP · 9 láminas técnicas EPJA</span>
+            <span class="lamTit">Evaluación Diagnóstica:<br>Criterios y Diseño</span>
+            <span class="lamSub">Formación General (70–80 %) · 4 Pilares TP · DUA · Unidad Cero</span>
+          </span>
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="dur">9 láminas</span>
+        </span>
+        <span class="miniPie">
+          <b>Presentación interactiva UTP (HC y TP)</b>
+          <small>Normativa 2169/2007, DS 10/2022, 4 Pilares Párvulos/Electricidad y Ruta en 4 pasos</small>
+        </span>
+      </a>
+      <a class="mini" href="diagnostico/index.html#tabla-spec" target="_blank" rel="noopener" aria-label="Abrir constructor de Tabla de Especificaciones Diagnóstica">
+        <span class="lienzo">
+          <span class="lam" style="background:linear-gradient(135deg,#1F6B8F 0%,#015EA9 100%)">
+            <span class="lamTag">Producto esperado para UTP</span>
+            <span class="lamTit">Tabla de Especificaciones<br>y Quiz de Apropiación</span>
+            <span class="lamSub">4 casos con pauta UTP + borrador imprimible para Libro de Clases</span>
+          </span>
+          <span class="play" aria-hidden="true">✎</span>
+          <span class="dur">Imprimible</span>
+        </span>
+        <span class="miniPie">
+          <b>Quiz docente + Constructor de Tabla</b>
+          <small>Formula tus habilidades (Bloom) e imprime o guarda en PDF para entregar a UTP</small>
+        </span>
+      </a>
+    </div>
+    <div class="rice-part-links">
+      <a href="diagnostico/index.html#presentacion" target="_blank" rel="noopener">Ver 9 láminas</a>
+      <a href="diagnostico/index.html#practica" target="_blank" rel="noopener">Quiz 4 casos UTP</a>
+      <a href="diagnostico/index.html#ruta" target="_blank" rel="noopener">Ruta en 4 pasos</a>
+      <a href="diagnostico/index.html#tabla-spec" target="_blank" rel="noopener">Tabla de Especificaciones</a>
     </div>`;
 }
 
