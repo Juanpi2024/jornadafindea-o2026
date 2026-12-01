@@ -142,7 +142,7 @@
         </div>
         <div class="saat-body">
                   <div class="aux-demo-banner">
-          <strong>⚠️ Propuesta en demo (aún no existe en SAAT):</strong> Este simulador interactivo es solo una maqueta demostrativa para que <strong>auxiliares de servicio y equipo directivo evalúen</strong> si un módulo así sería útil, viable y pertinente para desarrollar en SAAT 2027. No sube ni guarda fotografías reales.
+                    <strong>⚠️ Apéndice en evaluación (aún no existe en SAAT):</strong> Al igual que el SAAT ha ido incorporando módulos administrativos, reglamentos y planificadores, esta es una propuesta en demo para que el <strong>equipo de auxiliares (y dirección) la evalúe, valide y opine</strong> si resulta útil para respaldar su trabajo diario. No sube ni guarda fotografías reales.
         </div>
 <p style="margin:0 0 12px;font-size:13.5px;color:#DCE9F8">
             <strong style="color:#FDE047">¿Cómo funcionaría esta propuesta?</strong> Permitiría a los
@@ -221,8 +221,18 @@
       </div>`;
   }
 
+    function esModoApendiceAux() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      return sp.get('apendice') === 'auxiliares' || location.hash === '#apendice-auxiliares';
+    } catch (e) {
+      return location.hash === '#apendice-auxiliares';
+    }
+  }
+
   function renderRol(rol) {
     if (!rolDetalle) return;
+    if (rol === 'auxiliares' && !esModoApendiceAux()) rol = 'todos';
     rolDetalle.innerHTML = ROL_VIEWS[rol] || ROL_VIEWS.todos;
     document.querySelectorAll('[data-rol]').forEach(b => b.classList.toggle('activo', b.dataset.rol === rol));
     if (rol === 'auxiliares') {
@@ -236,7 +246,20 @@
   document.querySelectorAll('[data-rol]').forEach(b => {
     b.addEventListener('click', () => renderRol(b.dataset.rol));
   });
-  renderRol('todos');
+  function sincronizarModoApendice() {
+    const modoAux = esModoApendiceAux();
+    if (modoAux) {
+      document.documentElement.setAttribute('data-modo', 'apendice-aux');
+      document.body.classList.add('modo-apendice-aux');
+      renderRol('auxiliares');
+    } else {
+      document.documentElement.removeAttribute('data-modo');
+      document.body.classList.remove('modo-apendice-aux');
+      renderRol('todos');
+    }
+  }
+  window.addEventListener('hashchange', sincronizarModoApendice);
+  sincronizarModoApendice();
 
   /* 2. Tabs de módulos + saltos desde el panel de inicio */
   function abrirModulo(id, scroll) {
