@@ -257,7 +257,23 @@ const NOTA_PARTE = {
     <p class="sqk">Las mismas preguntas para los seis perfiles</p>
     <p>Este bloque no evalúa a nadie ni revisa si cumpliste tus funciones. Busca <b>dibujar el mapa</b>:
       qué te toca a ti, qué le pasas a otro y dónde ese camino no está claro.
-      Lo responden las seis funciones del establecimiento, dirección incluida.</p>
+      Lo responden las seis funciones del establecimiento, dirección incluida.</p>,
+  '1 · Uso real y utilidad de SAAT': `<div class="solicita">
+    <p class="sqk">Diagnóstico honesto de uso</p>
+    <p>El <b>Sistema de Alerta y Acompañamiento Temprano (SAAT)</b> es una plataforma propia del CEIA
+      desarrollada por el ingeniero informático <b>Daniel Scarlazzetta</b>. Aquí no se evalúa cuánto sabes usarla:
+      necesitamos tu experiencia real —aunque la hayas abierto poco o nunca— para mejorarla en 2027.</p>
+  </div>`,
+  '2 · Qué le falta y tu contribución para 2027': `<div class="solicita">
+    <p class="sqk">Co-diseño de SAAT 2027</p>
+    <p>Al ser un sistema desarrollado en nuestro propio establecimiento, <b>podemos mejorarlo a la medida del CEIA</b>.
+      Cuéntanos qué dato, alerta o flujo te faltó este año y qué contribución concreta propones para la versión 2027.</p>
+  </div>`,
+  '3 · Del caso a la alerta temprana': `<div class="solicita">
+    <p class="sqk">De los datos al acompañamiento</p>
+    <p>Conecta el caso que acabas de recorrer con un acuerdo simple y viable desde marzo 2027:
+      qué señal miramos en SAAT, cada cuánto tiempo y cómo activamos el apoyo.</p>
+  </div>`
   </div>`
 };
 
@@ -290,11 +306,12 @@ const CURSO = {
     releer: 'El perfil de egreso, en la presentación del PEI.'
   },
   'saat-dia-1': {
-    objetivo: 'Vas a saber en qué estado está el inventario de recursos del establecimiento y qué falta levantar en tu área.',
-    criterio: 'Una buena respuesta dice dónde está la cosa, en qué estado y quién la usa. Un "faltan materiales" no se puede inventariar.',
-    lleva: ['Qué hay y dónde está', 'Qué falta o está en mal estado',
-            'Quién responde por cada bodega o dependencia'],
-    releer: 'El inventario SAAT del año.'
+    objetivo: 'Vas a conocer qué ofrece hoy el Sistema de Alerta y Acompañamiento Temprano (SAAT), evaluar qué tanto te sirve en tu trabajo real y proponer mejoras concretas para su versión 2027.',
+    criterio: 'Una buena respuesta parte de tu uso real —aunque hoy lo uses poco o nada— y propone una mejora concreta (qué dato, alerta o flujo faltaría) en vez de un "mejorar la plataforma" genérico.',
+    lleva: ['Qué módulos y reportes de SAAT puedes consultar desde tu perfil hoy',
+            'En qué momento las señales de SAAT permiten actuar antes de la deserción o repitencia',
+            'Qué le falta a SAAT y qué contribución concreta propones para 2027'],
+    releer: 'La guía visual docente de SAAT (acceso local, reportes, proyección de asistencia al 80 % y perfil académico).'
   },
   'evaluacion-dia-1': {
     objetivo: 'Vas a poder decir qué manda el Reglamento de Evaluación en las situaciones más frecuentes —inasistencia justificada, curso con muchos insuficientes, evaluación diferenciada— y en qué artículo está escrito.',
@@ -706,10 +723,11 @@ function verCalendario() {
     if (!resto || resto.toLowerCase().startsWith(sigla.toLowerCase().slice(0, 4)))
       resto = j.titulo.split('·').slice(1).join('·').trim() || j.subtitulo || '';
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
+     if (j.id === 'saat-dia-1') resto = '';
+   return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
-      ${num}<span class="sigla">${esc(sigla)}</span><span class="eti">${esc(recorta(resto, 18))}</span></a>`;
+      ${num}<span class="sigla">${esc(sigla)}</span>${resto ? `<span class="eti">${esc(recorta(resto, 18))}</span>` : ''}</a>`;
   };
 
   /* Los sábados y domingos no se usan nunca, así que no se dibujan: la grilla
@@ -920,6 +938,10 @@ function verDia(j) {
 
   if (j.id === 'evaluacion-dia-1') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación</h2>' + vistaPreviaEvaluacion();
+
+  if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
+    $('#diaMaterial').innerHTML = '<h2>Material de la jornada · SAAT</h2>' + vistaPreviaSaat();
+  }
   }
 
   activarVideos('#diaMaterial');
@@ -1065,6 +1087,10 @@ function verJornada(j) {
   if (j.id === 'evaluacion-dia-1') {
     $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaEvaluacion();
   }
+
+  if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
+    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaSaat();
+}
 
   // Estadística 2026: insumo de todas las jornadas, arriba del dosier.
   $('#jDosier').insertAdjacentHTML('afterbegin', tarjetaEstadistica());
@@ -1591,6 +1617,8 @@ const MATERIAL = {
         nota:'Tres partes con locución de Silvana. Puedes pausar y volver a cualquier lámina.'},
   PEI: {url:'pei/index.html', titulo:'Presentación del PEI con audio · 44 láminas, 15:50',
         nota:'Escúchala antes de responder. Puedes pausarla y seguir donde quedaste.'},
+  SAAT: {url:'saat/index.html', titulo:'Guía visual docente de SAAT · 8 módulos interactivos',
+        nota:'Recorre la guía visual antes de responder el taller. Incluye simulaciones y una práctica rápida.'},
 };
 
 const PAL = ['#6E8BFF','#4FD1C5','#F6AD55','#A78BFA','#F56C6C','#63B3ED'];
@@ -2092,6 +2120,38 @@ const GUION = {
         donde cabe una.</p>`,
     pie: `Tu diseño se guarda junto con tus respuestas. Al equipo directivo le sirve para ver en qué
       punto se junta el compromiso de las distintas funciones, no para comparar personas.`
+  },
+  saat: {
+    eyebrow: (eje) => `alerta temprana · ${eje}`,
+    apertura: (eje) => `<b>Vas a recorrer este caso ${eje} mirando las señales de SAAT.</b>
+      En cada momento verás qué mostraba la plataforma y decidirás cuándo y cómo actuarías desde tu función.
+      No se busca culpables: buscamos detectar qué alerta o mejora en SAAT nos habría ayudado a llegar antes.`,
+    irBtn: 'Empezar a revisar las señales →',
+    aviso: `<b>Caso ficticio e ilustrativo de SAAT.</b> No identifica a ningún estudiante ni funcionario real.
+      Analizamos cómo la información de SAAT puede transformar datos en acompañamiento temprano.`,
+    pq: 'Con lo que muestra SAAT hasta <b>aquí</b>, y desde tu función: ¿qué haces?',
+    pqn: `No hay una única respuesta correcta. Importa ver en qué punto cada perfil nota la alerta y
+      qué le falta hoy a SAAT para avisarnos más temprano.`,
+    verBtn: 'Ver qué mostraba SAAT',
+    revelaK: 'Qué mostraba SAAT en este punto',
+    revelaVacio: 'Sin registro adicional en este punto.',
+    oportK: 'Oportunidad de mejora para SAAT 2027',
+    oportN: 'Guárdate esta idea para tus propuestas del taller de abajo.',
+    sigBtn: () => 'Avanzar al siguiente hito →',
+    finBtn: 'Ver el recorrido completo →',
+    cierreEyebrow: 'tu lectura de alertas',
+    sinMover: `<p class="vt">Recorriste el caso sin intervenir desde tu función.</p>
+       <p class="vs">Si desde tu puesto no te llegaba ninguna alerta ni había un canal claro en SAAT,
+       ese vacío es exactamente el hallazgo que necesitamos documentar para 2027.</p>`,
+    conMover: (n) => `<p class="vt">Desde tu función, la señal te llevó a actuar en <b>${n}</b>.</p>
+       <p class="vs">Comparar en qué mes ve la alerta cada uno de los seis perfiles ayuda a diseñar
+       avisos automáticos y flujos más útiles en SAAT 2027.</p>`,
+    resultadoK: 'Aprendizaje para SAAT 2027:',
+    cierreK: 'Lo que sigue',
+    cierreTx: `<p>Este caso no evalúa personas: muestra <b>dónde una alerta o rutina simple en SAAT
+        habría cambiado la trayectoria del estudiante</b>.</p>`,
+    pie: `Tu recorrido se guarda junto con tus respuestas y sirve para priorizar las mejoras de SAAT 2027
+      junto al equipo desarrollador y la dirección.`
   }
 };
 const g = (caso, k) => (GUION[(caso||{}).tema] || {})[k] ?? GUION._[k];
@@ -2220,7 +2280,7 @@ const casoDeLaJornada = (jornadaId) => (casoDe(jornadaId) || {}).id || '';
 /** Cuántos casos tiene el juego al que pertenece este: el PEI y el RICE
  *  tienen tres; Evaluación cuatro, y AULA cuatro porque la primera línea y
  *  soporte tienen el suyo, el de la cadena que sostiene la clase. */
-const CUANTOS_CASOS = {evaluacion: 4, aula: 4};
+const CUANTOS_CASOS = {evaluacion: 4, aula: 4, saat: 3};
 function totalCasos(caso) { return CUANTOS_CASOS[caso.tema] || 3; }
 
 function pintarApertura() {
@@ -2521,6 +2581,55 @@ function vistaPreviaRiceBase(){return `<div class="rice-material"><a class="mini
 
 
 const ACTIVIDADES_EVALUACION = {"vf": [{"id": "ev1", "statement": "Si un estudiante se frustra y entrega la prueba en blanco o sale de la sala, corresponde ponerle un 1,0 inmediato.", "page": 14, "article": "Art. 6.5", "feedback": "Falso. El docente registra formativamente en el leccionario, indaga las causas y remite de inmediato a Convivencia Educativa y/o PIE. Superada la dificultad, ofrece una nueva oportunidad con compromiso firmado, fecha y hora. El artículo contempla la posibilidad de nota mínima ante el incumplimiento de ese compromiso. No autoriza el 1,0 automático al ocurrir la desregulación.", "answer": false, "area": "En el aula"}, {"id": "ev2", "statement": "Las actividades formativas de proceso se promedian al final de la unidad para sacar una nota coeficiente 1.", "page": 11, "article": "Art. 4.2", "feedback": "Falso. La evaluación formativa monitorea y retroalimenta descriptivamente. La información de autoevaluación y coevaluación no se promedia mecánicamente como nota sumativa. Solo puede traducirse en calificación si constituye evidencia de desempeño terminal debidamente retroalimentada y consolidada.", "answer": false, "area": "En el aula"}, {"id": "ev5", "area": "En el aula", "answer": true, "statement": "Un estudiante con evaluación diferenciada puede obtener un 7,0.", "page": 14, "article": "Art. 5.2", "feedback": "Verdadero. A quien se evalúa en forma diferenciada no le está impedida la nota máxima. El reglamento recuerda que la calificación es una medida relativa: dice relación solo con los objetivos medidos en ese momento, no con el techo que puede alcanzar la persona."}, {"id": "ev6", "area": "En el aula", "answer": false, "statement": "Si sorprendo a alguien usando el celular en una prueba, basta con retirarle la prueba y dejarlo ahí.", "page": 15, "article": "Art. 6.8", "feedback": "Falso. Faltan dos pasos que el reglamento sí exige: dejar registro de la situación en la hoja de vida y dejar constancia del hecho en el libro de clases. Recién entonces corresponde la calificación mínima. Sin esos registros, la medida no se puede sostener después."}, {"id": "ev7", "area": "Registro y plazos", "answer": true, "statement": "Para corregir una nota ya registrada en el libro hay que pedir autorización a UTP o a Dirección.", "page": 15, "article": "Art. 6.12", "feedback": "Verdadero. Cualquier error, modificación o corrección en los registros de calificaciones se hace previa supervisión y autorización de UTP y/o Dirección, según corresponda. El mismo artículo fija el plazo para registrar: 10 días hábiles después de aplicada la evaluación."}, {"id": "ev8", "area": "Registro y plazos", "answer": false, "statement": "Se pueden tomar dos evaluaciones coeficiente uno el mismo día si el curso está de acuerdo.", "page": 16, "article": "Art. 6.18", "feedback": "Falso. No pueden efectuarse dos evaluaciones individuales coeficiente uno durante el mismo día, y el acuerdo del curso no cambia eso. Quedan excluidas de la regla las diagnósticas, las formativas, las guías y los trabajos grupales. El calendario de evaluaciones de UTP existe justamente para que esto no ocurra."}, {"id": "ev9", "area": "Registro y plazos", "answer": false, "statement": "El instrumento de evaluación se le puede entregar a UTP el mismo día en que se aplica.", "page": 15, "article": "Art. 6.9", "feedback": "Falso. Todo diseño de experiencia evaluativa e instrumento se analiza técnicamente con al menos 3 días hábiles de anticipación. En esa revisión se verifica la pertinencia curricular, la diversificación del instrumento y la adecuación para estudiantes con necesidades educativas especiales."}, {"id": "ev10", "area": "Cuando falta alguien", "answer": true, "statement": "Si el profesor falta el día fijado para una prueba, la puede aplicar el docente reemplazante o la educadora diferencial del PIE.", "page": 16, "article": "Art. 6.17", "feedback": "Verdadero, con una condición: el instrumento tiene que estar previamente elaborado, visado por UTP y disponible para su aplicación. Si no se cumple, la evaluación se reprograma en el calendario."}, {"id": "ev3", "statement": "Si más de la mitad del curso se saca rojo en una prueba, debo subir las notas al libro y luego avisar a UTP.", "page": 16, "article": "Art. 6.14", "feedback": "Falso. Con 50% o más de insuficientes entre quienes rindieron la sumativa, se informa a UTP ANTES del registro. UTP, docente y PIE cuando corresponda analizan el instrumento, las estrategias de enseñanza y las necesidades del curso. Definen remediales y dejan acuerdos escritos. El umbral incluye exactamente 50%.", "answer": false, "area": "Cuando el curso se cae"}, {"id": "ev4", "statement": "Un estudiante que falta a una prueba por turno laboral puede rendirla después, pero con un 60% o 70% de exigencia.", "page": 14, "article": "Arts. 6.4, 6.6 y 6.7", "feedback": "Falso. Ante una inasistencia justificada se mantiene escala 1,0–7,0 y exigencia institucional de 50%. El respaldo se presenta en hasta 5 días hábiles desde el primer día de inasistencia. La evaluación pendiente se rinde dentro de 10 días hábiles desde la reincorporación. La reiteración sin justificación exige derivación y gestiones documentadas con Convivencia y SAAT antes de cerrar con nota mínima.", "answer": false, "area": "Inasistencias y plazos"}, {"id": "ev14", "area": "Evaluación diferenciada", "answer": false, "statement": "La evaluación diferenciada se aplica en un horario distinto al del resto del curso.", "page": 11, "article": "Art. 4.4", "feedback": "Falso. Entre las formas de evaluación diferenciada que describe el reglamento, la última dice expresamente que se aplica en el mismo momento que al resto del curso. Lo que cambia es el instrumento o la forma de responder, no el horario ni el lugar."}, {"id": "ev11", "area": "Derechos del estudiante", "answer": false, "statement": "El estudiante puede pedir revisar su prueba corregida en cualquier momento del semestre.", "page": 16, "article": "Art. 6.16", "feedback": "Falso. El derecho a revisar la evaluación y hacer los alcances que estime necesarios se ejerce el día en que se entregan los resultados, antes de que la nota quede registrada en el leccionario. Por eso importa entregar y revisar en la misma clase."}, {"id": "ev12", "area": "Derechos del estudiante", "answer": true, "statement": "Un reclamo por una nota se presenta primero al profesor de la asignatura.", "page": 15, "article": "Art. 6.10", "feedback": "Verdadero. El primer paso es el profesor de la asignatura. Si no hay solución, queda un registro en UTP, que resuelve la situación junto con la Dirección y las partes. Saltarse el primer paso deja el reclamo sin la conversación que suele resolverlo."}, {"id": "ev13", "area": "Fin de año", "answer": true, "statement": "Un estudiante con menos del 80% de asistencia puede ser promovido igual.", "page": 16, "article": "Art. 7", "feedback": "Verdadero, pero no de forma automática: lo autoriza el Director o Directora cuando se acreditan razones de salud u otras circunstancias justificadas. El respaldo lo reúne y presenta el equipo psicosocial, en un informe formal a Dirección, con al menos dos días hábiles de anticipación al término del período escolar."}], "cases": [{"id": "1", "title": "Desregulación y contención", "article": "Art. 6.5", "page": 14, "text": "En 1° Nivel Medio HC de Parral, un estudiante joven con historial de frustración escolar recibe una prueba escrita de Matemática, la arruga y abandona la sala diciendo que no sirve para esto.", "challenge": "Definir el paso a paso, el registro en leccionario, la derivación a Convivencia/PIE y el compromiso de nueva fecha.", "guide": "Registrar el hecho formativamente e indagar causas pedagógicas o socioemocionales. Remitir de inmediato a Convivencia Educativa y/o PIE para contención y acompañamiento. Superada la dificultad, recoger evidencia en una nueva oportunidad con compromiso firmado, fecha y hora. Distinguir esta respuesta del 1,0 automático. Revisar también el alcance del inciso c ante incumplimiento del compromiso.", "image": "img/caso-1.svg", "alt": "Una prueba arrugada sobre el pupitre y la puerta de la sala abierta."}, {"id": "2", "title": "58% de reprobación en una sumativa", "article": "Art. 6.14", "page": 16, "text": "En un módulo de 3° Medio Electricidad del CEIA, el 58% de quienes rindieron una evaluación sumativa obtiene nota inferior a 4,0. La misma situación puede analizarse en un módulo de Atención de Párvulos.", "challenge": "Diseñar la ruta antes de registrar notas, las evidencias para UTP y PIE y las medidas remediales.", "guide": "Informar a UTP antes del registro. Llevar instrumento, pauta o rúbrica, objetivos trabajados y resultados por objetivo, junto con antecedentes de enseñanza y apoyos. Analizar pertinencia y claridad del instrumento y necesidades del curso con UTP y PIE cuando corresponda. Definir retroalimentación, reforzamiento, ajustes didácticos o una nueva oportunidad evaluativa. Registrar por escrito los acuerdos. El 58% supera el umbral de 50% del artículo.", "image": "img/caso-2.svg", "alt": "Gráfico de barras: más de la mitad del curso queda bajo la línea del 4,0."}, {"id": "3", "title": "Guías de proceso y autoevaluación", "article": "Art. 4.2", "page": 11, "text": "Un docente realiza tres guías de proceso y una autoevaluación durante el mes. Quiere promediarlas directamente como nota final de unidad.", "challenge": "Reformular la práctica para conservar la función descriptiva de la evaluación formativa e identificar la condición para calificar.", "guide": "Usar las guías y la autoevaluación para identificar avances, retroalimentar y ajustar la enseñanza. Evitar el promedio mecánico. Si la información va a traducirse en calificación, debe constituir evidencia de desempeño terminal debidamente retroalimentada y consolidada. Explicar qué producto o desempeño final permitirá demostrar los aprendizajes y con qué criterios se valorará.", "image": "img/caso-3.svg", "alt": "Tres guías de proceso con visto bueno y una flecha hacia una nota con signo de pregunta."}, {"id": "4", "title": "Trabajo de temporada y solicitud de cierre", "article": "Art. 4.5 y Anexo 1", "page": 28, "text": "Una estudiante de 2° Nivel Medio trabaja en temporada agrícola en los alrededores de Parral. Deja de asistir en octubre y solicita finalizar anticipadamente el año. Como variante, analizar una licencia médica prolongada.", "challenge": "Distinguir la evaluación especial con apoyo pedagógico de la finalización anticipada del año, y ordenar el camino: quién recibe la solicitud por escrito, quién la analiza técnicamente, quién resuelve y cómo se le comunica a la estudiante.", "guide": "Primero reunir antecedentes y precisar si la estudiante puede continuar con un plan de apoyo. Art. 4.5: Dupla y/o profesor jefe reciben solicitud escrita y firmada, remiten por correo a UTP, esta analiza y Dirección autoriza condiciones, plazos y evaluaciones. Si solicita cierre anticipado, aplicar Anexo 1: solicitud escrita a Dirección, revisión por UTP, informe integrado con asistencia de Inspectoría, antecedentes de Dupla y PIE si corresponde, resolución fundada y comunicación formal. El cierre no promueve automáticamente. No confundir estos procedimientos con la evaluación de fin de año del Art. 10. En TP u Oficio, los módulos requieren análisis particular de competencias y seguridad.", "image": "img/caso-4.svg", "alt": "Calendario de octubre con un día marcado, junto a un campo de temporada."}]};
+
+function vistaPreviaSaat() {
+  return `<p class="muted">Conoce el <b>Sistema de Alerta y Acompañamiento Temprano (SAAT)</b>, desarrollado por el
+      CEIA a través del ingeniero informático <b>Daniel Scarlazzetta</b>. Recorre la guía visual interactiva con
+      ejemplos ficticios antes de responder el taller y el caso.</p>
+    <div class="materiales destacada" style="margin-bottom:14px">
+      <a class="mini" href="saat/index.html" target="_blank" rel="noopener" aria-label="Abrir guía visual interactiva de SAAT para docentes">
+        <span class="lienzo">
+          <span class="lam" style="background:linear-gradient(135deg,#071936 0%,#0C2D57 52%,#0E6E75 100%)">
+            <span class="lamTag">Sistema SAAT v1.0 · Manual docente visual</span>
+            <span class="lamTit">Sistema de Alerta y<br>Acompañamiento Temprano</span>
+            <span class="lamSub">Acceso local · 8 reportes · Proyección 80 % · Perfil 360°</span>
+          </span>
+          <span class="play" aria-hidden="true">▶</span>
+          <span class="dur">Guía visual</span>
+        </span>
+        <span class="miniPie">
+          <b>Guía visual docente de SAAT (interactiva)</b>
+          <small>Simulaciones con datos ficticios, atajos rápidos y pasos del manual · imprimible</small>
+        </span>
+      </a>
+      <a class="mini" href="saat/index.html#practica" target="_blank" rel="noopener" aria-label="Abrir práctica rápida de 6 claves sobre SAAT">
+        <span class="lienzo">
+          <span class="lam" style="background:linear-gradient(135deg,#0E6E75 0%,#015EA9 100%)">
+            <span class="lamTag">Verificación rápida · Sin nota</span>
+            <span class="lamTit">Práctica rápida:<br>6 claves de SAAT</span>
+            <span class="lamSub">Verdadero o falso con retroalimentación al instante</span>
+          </span>
+          <span class="play" aria-hidden="true">✓</span>
+          <span class="dur">2 min</span>
+        </span>
+        <span class="miniPie">
+          <b>Comprueba lo esencial antes del taller</b>
+          <small>Red local, flujo UTP, proyección de asistencia, Perfil 360° y atrasos</small>
+        </span>
+      </a>
+    </div>
+    <div class="info" style="margin:0 0 10px">
+      <b>Recuerda:</b> SAAT funciona únicamente dentro de la red interna del establecimiento
+      (<code>http://192.168.100.3:8080/</code>). En este taller buscamos recoger tu experiencia real:
+      <b>¿lo usas?, ¿te sirve?, ¿qué le falta? y ¿qué contribución le harías para 2027?</b>
+    </div>
+    <div class="rice-part-links">
+      <a href="saat/index.html#acceso" target="_blank" rel="noopener">Acceso y clave</a>
+      <a href="saat/index.html#modulos" target="_blank" rel="noopener">Explorar los 6 módulos</a>
+      <a href="saat/index.html#atajos" target="_blank" rel="noopener">Guía rápida</a>
+      <a href="saat/index.html#practica" target="_blank" rel="noopener">Práctica V/F</a>
+    </div>`;
+}
 
 function vistaPreviaEvaluacion() {
   // Igual que en el PEI y el RICE: el dosier entrega el material y el caso
