@@ -8,6 +8,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="saat.css">
+  <style>
+    [data-apendice="aux"] { display: none !important; }
+    html[data-modo="apendice-aux"] [data-apendice="aux"] { display: block !important; }
+    html[data-modo="apendice-aux"] button[data-apendice="aux"] { display: inline-flex !important; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var sp = new URLSearchParams(location.search);
+        if (sp.get('apendice') === 'auxiliares' || location.hash === '#apendice-auxiliares') {
+          document.documentElement.setAttribute('data-modo', 'apendice-aux');
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <div class="franja" aria-hidden="true"></div>
@@ -120,12 +135,22 @@
       </div>
     </section>
 
-    <!-- SECCIÓN 2: GUÍA POR FUNCIÓN Y PROPUESTA AUXILIARES 2027 -->
+    <!-- SECCIÓN 2: APÉNDICE EN EVALUACIÓN (SOLO MODO APÉNDICE AUXILIARES) -->
+    <section class="card" id="apendice-auxiliares" data-apendice="aux" style="border:2px solid #F59E0B;background:linear-gradient(180deg,#FFFBEB 0%,#FFFFFF 100%)">
+      <p class="sec-tag" style="color:#B45309">Apéndice al SAAT · En evaluación 2027</p>
+      <h2>Apéndice al SAAT · Propuesta de módulo para Auxiliares de Servicio</h2>
+      <p class="muted" style="margin:0">
+        <strong>Apéndice en evaluación:</strong> Al igual que el SAAT ha ido incorporando módulos administrativos, reglamentos y planificadores, esta es una propuesta en demo para que el equipo de auxiliares (y dirección) la evalúe, valide y opine si resulta útil para respaldar su trabajo diario.
+      </p>
+      <a class="tab-btn tab-demo activo" href="#perfiles" style="display:inline-flex;margin-top:12px;text-decoration:none">Ver propuesta demo de Auxiliares ↓</a>
+    </section>
+
+    <!-- SECCIÓN 2: GUÍA POR FUNCIÓN OPERATIVA -->
     <section class="card" id="perfiles">
       <p class="sec-tag">Paso 2 · Tu rol en el CEIA</p>
-      <h2>¿Qué usa cada función en SAAT? (y propuesta 2027 para Auxiliares)</h2>
+            <h2>¿Qué usa cada función operativa en SAAT?</h2>
       <p class="muted">
-        En el CEIA cada equipo cumple una función clave para que SAAT funcione de verdad. Selecciona tu área para ver tu enfoque específico en esta jornada — incluido el <strong>prototipo en consulta para Auxiliares de Servicio</strong>:
+                En el CEIA cada equipo cumple una función clave para que SAAT funcione de verdad. Selecciona tu área operativa (5 perfiles operativos) para ver tu enfoque específico en esta jornada:
       </p>
 
       <div class="mod-tabs" role="tablist" aria-label="Funciones en SAAT">
@@ -134,7 +159,7 @@
         <button type="button" class="tab-btn" data-rol="anotaciones">📝 Anotaciones, Asistencias y Atrasos</button>
         <button type="button" class="tab-btn" data-rol="notas">⭐ Módulo de Notas</button>
         <button type="button" class="tab-btn" data-rol="atrasos">⏰ Módulo de Atrasos</button>
-        <button type="button" class="tab-btn tab-demo" data-rol="auxiliares">🛡️ Propuesta demo 2027: Auxiliares</button>
+                <button type="button" class="tab-btn tab-demo" data-rol="auxiliares" data-apendice="aux">🛡️ Apéndice demo: Auxiliares</button>
       </div>
 
       <div id="rolDetalle"></div>
