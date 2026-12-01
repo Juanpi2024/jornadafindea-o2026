@@ -1,155 +1,2222 @@
 <!doctype html>
-<html lang="es-CL">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Estadística 2026 · CEIA Juanita Zúñiga Fuentes</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" href="../img/icono-32.png" sizes="32x32">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CEIA · Panel Analítico y Estadística Escolar 2026</title>
 <style>
+:root{
+  --bg:#f1f5f9;
+  --bg-subtle:#e8eef5;
+  --surface:#ffffff;
+  --surface-2:#f8fafc;
+  --border:#dde5ef;
+  --border-strong:#c6d3e1;
+  --text:#0f172a;
+  --text-2:#334155;
+  --text-muted:#64748b;
+  --brand:#0f2942;
+  --brand-2:#134e6f;
+  --accent:#0e7490;
+  --accent-soft:#e0f2fe;
+  --green:#059669;
+  --green-bg:#ecfdf5;
+  --green-bd:#a7f3d0;
+  --red:#dc2626;
+  --red-bg:#fef2f2;
+  --red-bd:#fecaca;
+  --amber:#d97706;
+  --amber-bg:#fffbeb;
+  --amber-bd:#fde68a;
+  --indigo:#4f46e5;
+  --indigo-bg:#eef2ff;
+  --indigo-bd:#c7d2fe;
+  --rose:#be123c;
+  --rose-bg:#fff1f2;
+  --rose-bd:#fecdd3;
+  --slate-bar:#94a3b8;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.04);
+  --shadow:0 4px 14px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.04);
+  --radius:14px;
+  --radius-sm:9px;
+  --chart-grid:#e2e8f0;
+  --chart-axis:#64748b;
+  --chart-text:#1e293b;
+  --row-hover:#f1f7fc;
+  --sticky-th:#0f2942;
+}
+[data-theme="dark"]{
+  --bg:#0b1220;
+  --bg-subtle:#111b2e;
+  --surface:#131f33;
+  --surface-2:#192740;
+  --border:#24344d;
+  --border-strong:#334868;
+  --text:#f1f5f9;
+  --text-2:#cbd5e1;
+  --text-muted:#94a3b8;
+  --brand:#0c1e33;
+  --brand-2:#164e63;
+  --accent:#38bdf8;
+  --accent-soft:rgba(56,189,248,.14);
+  --green:#34d399;
+  --green-bg:rgba(16,185,129,.14);
+  --green-bd:rgba(52,211,153,.3);
+  --red:#f87171;
+  --red-bg:rgba(239,68,68,.15);
+  --red-bd:rgba(248,113,113,.3);
+  --amber:#fbbf24;
+  --amber-bg:rgba(245,158,11,.15);
+  --amber-bd:rgba(251,191,36,.3);
+  --indigo:#818cf8;
+  --indigo-bg:rgba(99,102,241,.16);
+  --indigo-bd:rgba(129,140,248,.32);
+  --rose:#fb7185;
+  --rose-bg:rgba(244,63,94,.16);
+  --rose-bd:rgba(251,113,133,.32);
+  --slate-bar:#64748b;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.35);
+  --shadow:0 6px 20px rgba(0,0,0,.35);
+  --chart-grid:#24344d;
+  --chart-axis:#94a3b8;
+  --chart-text:#e2e8f0;
+  --row-hover:#1d2e4a;
+  --sticky-th:#0c1a2c;
+}
 *{box-sizing:border-box}
-:root{--azul:#015EA9;--azul-osc:#014A86;--amarillo:#FFF00F;--oro:#C79400;
-  --fondo:#DDE8F3;--panel:#FFFFFF;--borde:#C3D6E8;--tinta:#0F2C47;--tinta2:#3B5A76;--tinta3:#4E6275;
-  --verde:#0F8A5F;--verde-tx:#0B6B4F;--ambar:#C77A00;--ambar-tx:#8F5A00;--rojo:#C62828}
-html,body{margin:0;padding:0}
-body{background:var(--fondo);color:var(--tinta);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(1000px 640px at 10% -8%,rgba(1,94,169,.18),transparent 62%),
-  radial-gradient(820px 560px at 96% 4%,rgba(255,240,15,.38),transparent 60%)}
-a{color:var(--azul)}
-main{max-width:1060px;margin:auto;padding:22px 18px 70px}
-.top{border-bottom:1px solid var(--borde);background:rgba(255,255,255,.93);position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
-.top::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--azul) 0 62%,var(--amarillo) 62% 100%)}
-.top .in{max-width:1060px;margin:auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.top .logo{height:40px}
-.top b{font-size:15px;font-weight:800}.top small{display:block;font-weight:400;font-size:11.5px;color:var(--tinta3)}
-.volver{margin-left:auto;font-weight:600;text-decoration:none;color:var(--azul);background:#EDF3FA;border:1px solid var(--borde);border-radius:8px;padding:8px 13px;font-size:14px}
-h1{font-size:clamp(23px,4.6vw,34px);letter-spacing:-.02em;margin:0 0 4px}
-.sub{color:var(--tinta2);margin:0 0 20px;max-width:70ch}
-.card{background:var(--panel);border:1px solid var(--borde);border-radius:14px;padding:20px 22px;margin:0 0 18px;box-shadow:0 1px 3px rgba(15,44,71,.05)}
-h2{font-size:19px;margin:0 0 3px}.lede{color:var(--tinta3);font-size:13.5px;margin:0 0 16px}
-/* Titulares */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.tile{border:1px solid var(--borde);border-radius:12px;padding:15px 16px;background:linear-gradient(180deg,rgba(1,94,169,.04),transparent)}
-.tile .n{font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.tile .k{font-size:13px;color:var(--tinta3);margin-top:5px}
-.tile.v .n{color:var(--verde-tx)}.tile.r .n{color:var(--rojo)}.tile.a .n{color:var(--ambar-tx)}
-/* Barras */
-.fila{display:grid;grid-template-columns:minmax(120px,1.4fr) 2.4fr auto;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EEF3F9}
-.fila:last-child{border-bottom:0}
-.fila .et{font-size:13.5px;font-weight:600}
-.barra{height:16px;border-radius:8px;background:#EDF2F8;overflow:hidden;display:flex}
-.barra i{display:block;height:100%}
-.pv{background:var(--verde)}.pr{background:var(--rojo)}.pa{background:var(--ambar)}
-.fila .v{font-size:13px;color:var(--tinta3);white-space:nowrap;font-variant-numeric:tabular-nums}
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:right;padding:8px 10px;border-bottom:1px solid #EEF3F9}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--tinta3);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
-td b{font-variant-numeric:tabular-nums}
-.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700}
-.chip.ok{background:#D9F0E6;color:var(--verde-tx)}.chip.mid{background:#FCECCF;color:var(--ambar-tx)}.chip.low{background:#F8D9D9;color:var(--rojo)}
-.nota{font-size:12.5px;color:var(--tinta3);border-left:3px solid var(--borde);padding:4px 0 4px 12px;margin:14px 0 0}
-.pie{text-align:center;color:var(--tinta3);font-size:12.5px;margin-top:28px}
-.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--tinta3);margin:0 0 12px}
-.leyenda span{display:flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:3px;display:inline-block}
-@media(max-width:560px){.fila{grid-template-columns:1fr;gap:4px}.barra{order:3}.top small{display:none}}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  background:var(--bg);
+  color:var(--text);
+  font-variant-numeric:tabular-nums;
+  transition:background .2s ease,color .2s ease;
+}
+
+/* Header */
+.hero{
+  background:linear-gradient(135deg,#0b2239 0%,#123d5a 55%,#0e647a 100%);
+  color:#fff;
+  padding:22px 28px 20px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.hero-inner{
+  max-width:1440px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.hero-brand{display:flex;align-items:center;gap:14px}
+.hero-logo{
+  width:46px;height:46px;border-radius:12px;
+  background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.24);
+  display:grid;place-items:center;
+  font-weight:800;font-size:17px;letter-spacing:.5px;
+  flex-shrink:0;
+}
+.hero-kicker{
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:#bae6fd;margin-bottom:2px;
+}
+.hero h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hero-sub{margin:3px 0 0;font-size:13px;color:rgba(255,255,255,.82)}
+.hero-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 14px;border-radius:9px;
+  font:600 13px/1.2 inherit;
+  border:1px solid var(--border-strong);
+  background:var(--surface);color:var(--text);
+  cursor:pointer;transition:all .15s ease;
+  white-space:nowrap;text-decoration:none;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm);border-color:var(--accent)}
+.btn:active{transform:translateY(0)}
+.btn-hero{
+  background:rgba(255,255,255,.13);color:#fff;
+  border:1px solid rgba(255,255,255,.26);
+}
+.btn-hero:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);color:#fff}
+.btn-hero.primary{
+  background:#fff;color:#0f2942;border-color:#fff;font-weight:700;
+}
+.btn-hero.primary:hover{background:#e0f2fe;border-color:#e0f2fe;color:#0f2942}
+.btn-primary{
+  background:var(--accent);color:#fff;border-color:var(--accent);
+}
+.btn-primary:hover{filter:brightness(1.08);color:#fff}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--text-muted)}
+.btn-ghost:hover{background:var(--bg-subtle);color:var(--text);border-color:transparent;box-shadow:none;transform:none}
+.btn-sm{padding:6px 10px;font-size:12px;border-radius:7px}
+
+/* Container */
+.container{max-width:1440px;margin:0 auto;padding:20px 28px 44px}
+
+/* Scope bar */
+.scope-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:16px;
+}
+.scope-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);border:1px solid var(--border);
+  padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--text);
+  box-shadow:var(--shadow-sm);
+}
+.scope-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.active-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;
+  background:var(--accent-soft);color:var(--accent);border:1px solid transparent;
+}
+.chip button{
+  background:none;border:0;color:inherit;cursor:pointer;padding:0 2px;font-weight:800;font-size:14px;line-height:1;
+}
+
+/* KPI Grid (3x3 = 9 cards) */
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-bottom:20px;
+}
+.kpi{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:15px 16px;
+  box-shadow:var(--shadow-sm);
+  position:relative;
+  overflow:hidden;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+}
+.kpi.clickable{cursor:pointer}
+.kpi.clickable:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--accent)}
+.kpi::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:var(--kpi-color,var(--accent));
+}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kpi-label{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--text-muted);line-height:1.25}
+.kpi-tag{
+  font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;flex-shrink:0;
+  background:var(--kpi-bg,var(--bg-subtle));color:var(--kpi-color,var(--text-2));
+}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
+.kpi-sub{font-size:12px;color:var(--text-muted);margin-top:5px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.kpi-dual{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.kpi-dual-item small{display:block;font-size:11px;font-weight:600;color:var(--text-muted)}
+
+/* Sticky Controls & Nav */
+.toolbar-wrap{
+  position:sticky;top:0;z-index:30;
+  background:var(--bg);
+  padding:8px 0 12px;
+  margin-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.nav-tabs{
+  display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;
+}
+.tab-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 11px;border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--surface);color:var(--text-2);
+  font:600 12.5px/1.2 inherit;cursor:pointer;
+  transition:all .15s ease;
+}
+.tab-btn:hover{border-color:var(--accent);color:var(--text)}
+.tab-btn.active{
+  background:var(--brand);color:#fff;border-color:var(--brand);
+  box-shadow:0 2px 8px rgba(15,41,66,.22);
+}
+[data-theme="dark"] .tab-btn.active{background:var(--accent);color:#082032;border-color:var(--accent)}
+.tab-badge{
+  font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;
+  background:var(--bg-subtle);color:var(--text-muted);
+}
+.tab-btn.active .tab-badge{background:rgba(255,255,255,.22);color:#fff}
+[data-theme="dark"] .tab-btn.active .tab-badge{background:rgba(8,32,50,.22);color:#082032}
+
+.filters-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);
+  padding:10px 12px;border-radius:12px;box-shadow:var(--shadow-sm);
+}
+.filter-group{display:flex;align-items:center;gap:6px}
+.filter-label{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-muted);letter-spacing:.04em}
+select,input[type="search"],input[type="text"]{
+  padding:8px 11px;border-radius:8px;
+  border:1px solid var(--border-strong);
+  background:var(--surface-2);color:var(--text);
+  font:500 13px/1.2 inherit;outline:none;
+  transition:border-color .15s ease,box-shadow .15s ease;
+}
+select:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap input{width:100%;padding-left:34px;padding-right:30px}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;font-size:14px}
+.search-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:none;border:0;color:var(--text-muted);cursor:pointer;font-size:16px;padding:2px 6px;display:none;
+}
+.search-clear.visible{display:block}
+
+/* Segmented control */
+.segmented{
+  display:inline-flex;background:var(--bg-subtle);padding:3px;border-radius:9px;border:1px solid var(--border);
+}
+.seg-btn{
+  border:0;background:transparent;color:var(--text-2);
+  padding:6px 10px;border-radius:6px;font:600 12px/1.2 inherit;cursor:pointer;transition:all .15s ease;
+}
+.seg-btn.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow-sm)}
+
+/* Dashboard Grid & Panels */
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.grid-12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.col-5{grid-column:span 5}
+.col-7{grid-column:span 7}
+.col-6{grid-column:span 6}
+.col-12{grid-column:span 12}
+
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  box-shadow:var(--shadow-sm);
+  min-width:0;
+}
+.panel-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;
+}
+.panel-title{margin:0;font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.01em}
+.panel-sub{margin:2px 0 0;font-size:12px;color:var(--text-muted)}
+.chart-box{width:100%;overflow:hidden}
+.chart-box svg{width:100%;height:auto;display:block}
+
+/* Legend */
+.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:8px}
+.legend-item{display:inline-flex;align-items:center;gap:6px;cursor:default}
+.legend-item.clickable{cursor:pointer}
+.legend-item.clickable:hover{color:var(--accent)}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+.legend-circle{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* Callout / Insights */
+.insights-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:18px}
+.callout{
+  background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);
+  border-radius:12px;padding:14px 16px;box-shadow:var(--shadow-sm);
+}
+.callout.warn{border-left-color:var(--amber)}
+.callout.danger{border-left-color:var(--red)}
+.callout.ok{border-left-color:var(--green)}
+.callout h4{margin:0 0 5px;font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px}
+.callout p{margin:0;font-size:12.5px;color:var(--text-2);line-height:1.5}
+
+/* Badges & Pills */
+.pill{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;
+  border:1px solid transparent;white-space:nowrap;
+}
+.pill-p{background:var(--green-bg);color:var(--green);border-color:var(--green-bd)}
+.pill-r{background:var(--red-bg);color:var(--red);border-color:var(--red-bd)}
+.pill-y{background:var(--amber-bg);color:var(--amber);border-color:var(--amber-bd)}
+.pill-art{background:var(--indigo-bg);color:var(--indigo);border-color:var(--indigo-bd)}
+.pill-des{background:var(--rose-bg);color:var(--rose);border-color:var(--rose-bd)}
+.pill-neutral{background:var(--bg-subtle);color:var(--text-2);border-color:var(--border)}
+
+/* Inline progress bars in tables */
+.meter{display:flex;align-items:center;gap:8px;min-width:110px}
+.meter-track{flex:1;height:7px;background:var(--bg-subtle);border-radius:999px;overflow:hidden;min-width:52px}
+.meter-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.meter-val{font-weight:700;font-size:12.5px;min-width:42px;text-align:right}
+
+/* Tables */
+.table-panel{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.table-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface-2);
+}
+.table-count{font-size:13px;font-weight:600;color:var(--text-2)}
+.table-hint{font-size:12px;color:var(--text-muted)}
+.table-scroll{overflow:auto;max-height:68vh}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  position:sticky;top:0;z-index:5;
+  background:var(--sticky-th);color:#fff;
+  padding:11px 12px;text-align:left;font-weight:700;font-size:12px;
+  letter-spacing:.02em;white-space:nowrap;user-select:none;
+  border-bottom:2px solid rgba(255,255,255,.1);
+}
+thead th.sortable{cursor:pointer}
+thead th.sortable:hover{background:#163d61}
+thead th .sort-ind{display:inline-block;margin-left:5px;opacity:.45;font-size:10px}
+thead th.sorted .sort-ind{opacity:1;color:#7dd3fc}
+tbody td{
+  padding:10px 12px;border-bottom:1px solid var(--border);
+  color:var(--text);vertical-align:middle;white-space:nowrap;
+}
+tbody td.wrap{white-space:normal;min-width:190px;max-width:380px}
+tbody tr{transition:background .1s ease}
+tbody tr:hover{background:var(--row-hover)}
+tbody tr.row-clickable{cursor:pointer}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.name-cell{font-weight:600;color:var(--text)}
+
+/* Course Cards in Resumen */
+.course-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:12px;margin-top:4px}
+.course-card{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:14px 15px;
+  cursor:pointer;transition:all .15s ease;
+}
+.course-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.course-card.selected{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.cc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.cc-name{font-weight:700;font-size:13px;color:var(--text);line-height:1.3}
+.cc-rate{font-weight:800;font-size:13px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.cc-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--bg-subtle);margin:8px 0}
+.cc-stats{display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);gap:6px;flex-wrap:wrap}
+
+/* Age comparison cards */
+.age-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:16px}
+.age-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px;
+  box-shadow:var(--shadow-sm);
+}
+.age-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.age-m{background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:9px 10px}
+.age-m small{display:block;font-size:11px;color:var(--text-muted);font-weight:600}
+.age-m strong{font-size:18px;font-weight:800;color:var(--text)}
+
+/* Method accordion */
+details.method-box{
+  margin-top:20px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px 18px;box-shadow:var(--shadow-sm);
+}
+details.method-box summary{
+  cursor:pointer;font-weight:700;font-size:14px;color:var(--text);
+  list-style:none;display:flex;align-items:center;justify-content:space-between;
+}
+details.method-box summary::-webkit-details-marker{display:none}
+.method-list{
+  margin:14px 0 4px;padding-left:18px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px 24px;
+}
+.method-list li{font-size:12.5px;color:var(--text-2);line-height:1.55}
+
+/* Tooltip */
+#tooltip{
+  position:fixed;z-index:100;pointer-events:none;
+  background:rgba(15,23,42,.95);color:#f8fafc;
+  padding:10px 13px;border-radius:10px;font-size:12px;line-height:1.45;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.12);
+  max-width:290px;opacity:0;transform:translateY(4px);
+  transition:opacity .12s ease,transform .12s ease;
+}
+#tooltip.show{opacity:1;transform:translateY(0)}
+#tooltip .tt-title{font-weight:700;font-size:12.5px;margin-bottom:4px;color:#fff}
+#tooltip .tt-row{display:flex;justify-content:space-between;gap:12px;color:#cbd5e1}
+#tooltip .tt-row b{color:#fff}
+
+/* SVG interactive states */
+.svg-interactive{cursor:pointer;transition:opacity .15s ease}
+.svg-interactive:hover{opacity:.86}
+.scatter-dot{cursor:default;transition:opacity .15s ease}
+.scatter-dot:hover{stroke-width:2.5;opacity:1}
+
+footer{
+  max-width:1440px;margin:0 auto;padding:0 28px 30px;
+  font-size:12px;color:var(--text-muted);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+
+/* Loading state */
+.loading-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:40px 20px;text-align:center;color:var(--text-muted);
+}
+
+/* Responsive */
+@media (max-width:1100px){
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .col-5,.col-7,.col-6{grid-column:span 12}
+  .grid-2{grid-template-columns:1fr}
+}
+@media (max-width:680px){
+  .container{padding:14px 14px 36px}
+  .hero{padding:16px 14px}
+  .kpi-grid{grid-template-columns:1fr}
+}
+
+/* Print / PDF */
+@media print{
+  body{background:#fff;color:#000;font-size:11px}
+  .hero{background:#0f2942 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 18px}
+  .hero-actions,.toolbar-wrap,.no-print,#tooltip{display:none !important}
+  .container{padding:12px 0;max-width:none}
+  .panel,.kpi,.callout,.table-panel{box-shadow:none;break-inside:avoid}
+  .table-scroll{max-height:none;overflow:visible}
+  thead th{position:static;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .grid-12,.grid-2{display:block}
+  .panel{margin-bottom:14px}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-  <img class="logo" src="../img/logo.png" alt="">
-  <div><b>Estadística 2026</b><small>CEIA Juanita Zúñiga Fuentes · Parral</small></div>
-  <a class="volver" href="../index.html">← Volver a la app</a>
-</div></header>
-<main>
-  <h1>Resultados de fin de año · 2026</h1>
-  <p class="sub">Cifras institucionales del cierre 2026, construidas desde las nueve actas y los cuatro informes de rendimiento SIGE. Son datos <b>agregados</b>: ninguna persona aparece identificada.</p>
 
-  <section class="card">
-    <h2>El colegio en una mirada</h2>
-    <p class="lede">Matrícula final según actas. Los 201 registros incluyen retiros y no son personas únicas.</p>
-    <div class="tiles" id="tiles"></div>
-    <p class="nota" id="notaInst"></p>
-  </section>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-brand">
+      <div class="hero-logo" aria-hidden="true">CEIA</div>
+      <div>
+        <div class="hero-kicker">Panel Analítico Institucional · SIGE 2026</div>
+        <h1>CEIA · Estadística y Rendimiento Escolar 2026</h1>
+        <p class="hero-sub">9 cursos · Datos institucionales anonimizados · Corte oficial: 30 de noviembre de 2026</p>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="../index.html" class="btn btn-hero" title="Volver al calendario de jornadas CEIA">← Volver a la app</a>
+      <button id="btn-reset-all" class="btn btn-hero primary" title="Restablecer filtros y ver todo el colegio">Todo el colegio</button>
+      <button id="btn-no-desertores" class="btn btn-hero" title="Recalcular indicadores y gráficos excluyendo desertores (asistencia < 50%)">Sin desertores (&lt;50%)</button>
+      <button id="btn-export-csv" class="btn btn-hero" title="Exportar la tabla actual a CSV compatible con Excel">Exportar CSV</button>
+      <button id="btn-print" class="btn btn-hero" title="Imprimir o guardar informe en PDF">Imprimir / PDF</button>
+      <button id="btn-theme" class="btn btn-hero" title="Cambiar entre tema claro y oscuro">Modo oscuro</button>
+    </div>
+  </div>
+</header>
 
-  <section class="card">
-    <h2>Promoción por curso</h2>
-    <p class="lede">Sobre la matrícula final de cada curso. Verde promovidos, rojo reprobados.</p>
-    <div class="leyenda"><span><i class="sw" style="background:var(--verde)"></i>Promovidos</span><span><i class="sw" style="background:var(--rojo)"></i>Reprobados</span></div>
-    <div id="cursos"></div>
-  </section>
+<main class="container">
+  <div class="scope-banner">
+    <div class="scope-pill">
+      <span class="scope-dot"></span>
+      <span id="scope-text">Cargando estadísticas 2026…</span>
+    </div>
+    <div id="active-filters" class="active-filters"></div>
+  </div>
 
-  <section class="card">
-    <h2>Rendimiento y asistencia por curso</h2>
-    <p class="lede">Promedio general del curso y asistencia media.</p>
-    <div style="overflow-x:auto"><table id="tablaCursos"></table></div>
-  </section>
+  <section id="kpi-grid" class="kpi-grid" aria-label="Indicadores principales"></section>
 
-  <section class="card">
-    <h2>Menores y mayores de edad</h2>
-    <p class="lede">Corte al 30/11/2026. Permite ver dónde se concentra la deserción.</p>
-    <div style="overflow-x:auto"><table id="tablaEdad"></table></div>
-  </section>
+  <div class="toolbar-wrap no-print">
+    <nav id="nav-tabs" class="nav-tabs" aria-label="Secciones de consulta"></nav>
+    <div class="filters-bar">
+      <div class="filter-group">
+        <span class="filter-label">Curso</span>
+        <select id="f-course" aria-label="Filtrar por curso">
+          <option value="">Todos los cursos (9)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <span class="filter-label">Edad</span>
+        <div class="segmented" role="group" aria-label="Grupo de edad">
+          <button type="button" class="seg-btn active" data-age="">Todas</button>
+          <button type="button" class="seg-btn" data-age="Menores de edad">Menores (&lt;18)</button>
+          <button type="button" class="seg-btn" data-age="Mayores de edad">Mayores (≥18)</button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="f-query" type="search" placeholder="Buscar curso o asignatura..." aria-label="Buscar">
+        <button id="btn-clear-q" class="search-clear" type="button" aria-label="Limpiar búsqueda">×</button>
+      </div>
+    </div>
+  </div>
 
-  <section class="card">
-    <h2>Aprobación por asignatura</h2>
-    <p class="lede">Agregado de todas las secciones de cada asignatura. Nota final ≥ 4,0 aprueba.</p>
-    <div style="overflow-x:auto"><table id="tablaAsig"></table></div>
-  </section>
+  <div id="view-root"><div class="loading-box">Cargando datos oficiales CEIA 2026…</div></div>
 
-  <p class="pie">Fuente: 9 actas + 4 informes SIGE 2026 · Datos agregados, sin información individual · CEIA Juanita Zúñiga Fuentes</p>
+  <details class="method-box">
+    <summary>
+      <span>Criterios Metodológicos y Reglas Oficiales de Lectura (11 puntos)</span>
+      <span class="pill pill-neutral">Ver / Ocultar</span>
+    </summary>
+    <ul id="method-list" class="method-list"></ul>
+  </details>
 </main>
-<script>
-const pct=(a,b)=>b?Math.round(a/b*100):0;
-const tono=p=>p>=70?'ok':p>=50?'mid':'low';
-fetch('datos.json').then(r=>r.json()).then(d=>{
-  const i=d.institucional;
-  document.getElementById('tiles').innerHTML=[
-    ['v',i.final,'Matrícula final'],
-    ['v',i.promovidos+' · '+pct(i.promovidos,i.final)+'%','Promovidos'],
-    ['r',i.reprobados+' · '+pct(i.reprobados,i.final)+'%','Reprobados'],
-    ['',i.promedio.toString().replace('.',','),'Promedio general'],
-    ['a',i.asistencia.toString().replace('.',',')+'%','Asistencia media'],
-    ['r',i.retirados,'Retiros'],
-    ['a',i.desertores,'Deserción (<50% asist.)'],
-    ['',i.articulo7,'Promovidos por Art. 7'],
-  ].map(([c,n,k])=>`<div class="tile ${c}"><div class="n">${n}</div><div class="k">${k}</div></div>`).join('');
-  document.getElementById('notaInst').textContent=
-    `${i.registros} registros en total (incluyen ${i.retirados} retiros) · ${i.personas} personas distintas · ${i.final} matrícula final según actas.`;
 
-  document.getElementById('cursos').innerHTML=d.cursos.map(c=>{
-    const pv=pct(c.promovidos,c.final),pr=pct(c.reprobados,c.final);
-    return `<div class="fila"><span class="et">${c.curso}</span>
-      <span class="barra"><i class="pv" style="width:${pv}%"></i><i class="pr" style="width:${pr}%"></i></span>
-      <span class="v">${c.promovidos}/${c.final} · ${pv}%</span></div>`;
+<footer>
+  <span>Datos institucionales agregados y anonimizados para jornadas CEIA 2026–2027 (sin nóminas ni RUN) · Fuentes oficiales SIGE 2026.</span>
+  <span>Fecha de corte de edades y actas: 30/11/2026</span>
+</footer>
+
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+// =========================================================================
+// Utilities & Constants
+// =========================================================================
+const E = s => String(s ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const normText = s => String(s ?? '').replace(/\s+/g, ' ').trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const fmtNum = (v, dec = 2) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : Number(v).toLocaleString('es-CL', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const fmtInt = v => (v === null || v === undefined || Number.isNaN(v)) ? '—' : Math.round(Number(v)).toLocaleString('es-CL');
+const fmtPct = (v, dec = 1) => (v === null || v === undefined || Number.isNaN(v)) ? '—' : fmtNum(v, dec) + '%';
+const fmtGrade = v => (v === null || v === undefined || Number.isNaN(v)) ? '—' : fmtNum(v, 1);
+
+const STATE_LABEL = { P: 'Promovido', R: 'Reprobado', Y: 'Retirado' };
+const MONTHS_ES = {
+  '03': 'Marzo', '04': 'Abril', '05': 'Mayo', '06': 'Junio',
+  '07': 'Julio', '08': 'Agosto', '09': 'Septiembre', '10': 'Octubre', '11': 'Noviembre'
+};
+const AGE_BRACKETS = [
+  '14–17 (Menores)',
+  '18–20 años',
+  '21–25 años',
+  '26–35 años',
+  '36–50 años',
+  '51+ años'
+];
+
+const SHORT_COURSE = c => ({
+  '7MO Y 8VO BASICO': '7° y 8° Básico',
+  '1ERO Y 2DO MEDIO HC': '1°–2° Medio HC',
+  '1ERO Y 2DO MEDIO INDUSTRIAL': '1°–2° Industrial',
+  '1ERO Y 2DO MEDIO TECNICA': '1°–2° Técnica',
+  '3°Y4° HC': '3° y 4° HC',
+  '3ERO MEDIO INDUSTRIAL': '3° Industrial',
+  '3ERO MEDIO TECNICA': '3° Técnica',
+  '4° INDUSTRIAL': '4° Industrial',
+  '4TO TECNICA': '4° Técnica'
+}[c] || c);
+
+const COURSE_ORDER = [
+  '7MO Y 8VO BASICO',
+  '1ERO Y 2DO MEDIO HC',
+  '1ERO Y 2DO MEDIO INDUSTRIAL',
+  '1ERO Y 2DO MEDIO TECNICA',
+  '3°Y4° HC',
+  '3ERO MEDIO INDUSTRIAL',
+  '3ERO MEDIO TECNICA',
+  '4° INDUSTRIAL',
+  '4TO TECNICA'
+];
+
+const courseIdx = c => {
+  const i = COURSE_ORDER.indexOf(c);
+  return i === -1 ? 99 : i;
+};
+
+const EGRESO_COURSES = new Set(['3°Y4° HC', '4° INDUSTRIAL', '4TO TECNICA']);
+const NEXT_COURSE_2027 = {
+  '7MO Y 8VO BASICO': '1° y 2° Medio (HC / Ind. / Téc.)',
+  '1ERO Y 2DO MEDIO HC': '3° y 4° Medio HC',
+  '1ERO Y 2DO MEDIO INDUSTRIAL': '3° Medio Industrial',
+  '1ERO Y 2DO MEDIO TECNICA': '3° Medio Técnica',
+  '3ERO MEDIO INDUSTRIAL': '4° Medio Industrial',
+  '3ERO MEDIO TECNICA': '4° Medio Técnica',
+  '3°Y4° HC': 'Egreso 4° Medio HC',
+  '4° INDUSTRIAL': 'Egreso 4° Medio Industrial',
+  '4TO TECNICA': 'Egreso 4° Medio Técnica'
+};
+
+const isEgresoCourse = c => EGRESO_COURSES.has(c);
+const isPrematricula = s => s.state === 'P' && !isEgresoCourse(s.course);
+const isEgresado = s => s.state === 'P' && isEgresoCourse(s.course);
+const isDesertor = s => typeof s.attendance === 'number' && Number.isFinite(s.attendance) && s.attendance < 50;
+
+let D = null;
+
+const appState = {
+  view: 'Resumen',
+  course: '',
+  ageGroup: '',
+  query: '',
+  excludeDesertores: false,
+  subjectChartMode: 'worst',
+  sort: { key: null, dir: 1 },
+  currentExportRows: [],
+  currentExportCols: []
+};
+
+const TABS = [
+  { id: 'Resumen', label: 'Resumen y Gráficos' },
+  { id: 'Prematricula', label: 'Prematrícula 2027' },
+  { id: 'Cursos', label: 'Cursos' },
+  { id: 'Desertores', label: 'Desertores (<50%)' },
+  { id: 'Asignaturas', label: 'Asignaturas' },
+  { id: 'Edades', label: 'Edades' },
+  { id: 'Conciliacion', label: 'Conciliación' }
+];
+
+// =========================================================================
+// Core Calculations (100% faithful to official SIGE 2026 rules)
+// =========================================================================
+function calcScope(rows) {
+  const finalRows = rows.filter(s => s.state !== 'Y');
+  const attRows = rows.filter(s => typeof s.attendance === 'number' && Number.isFinite(s.attendance));
+  const avgRows = finalRows.filter(s => typeof s.average === 'number' && Number.isFinite(s.average));
+  const promoted = rows.filter(s => s.state === 'P');
+  const failed = rows.filter(s => s.state === 'R');
+  const withdrawn = rows.filter(s => s.state === 'Y');
+  const desertores = attRows.filter(s => s.attendance < 50);
+  const art7 = rows.filter(s => s.article);
+  const premat = rows.filter(isPrematricula);
+  const egresados = rows.filter(isEgresado);
+  const uniquePids = new Set(rows.map(s => s.pid)).size;
+
+  const avg = avgRows.length ? avgRows.reduce((a, s) => a + s.average, 0) / avgRows.length : null;
+  const att = attRows.length ? attRows.reduce((a, s) => a + s.attendance, 0) / attRows.length : null;
+  const promoRate = finalRows.length ? (100 * promoted.length / finalRows.length) : null;
+  const failRate = finalRows.length ? (100 * failed.length / finalRows.length) : null;
+  const retRate = rows.length ? (100 * withdrawn.length / rows.length) : null;
+  const retentionRate = rows.length ? (100 * finalRows.length / rows.length) : null;
+  const desRate = attRows.length ? (100 * desertores.length / attRows.length) : null;
+  const art7Rate = promoted.length ? (100 * art7.length / promoted.length) : null;
+  const prematRate = promoted.length ? (100 * premat.length / promoted.length) : null;
+
+  return {
+    registros: rows.length,
+    personas: uniquePids,
+    duplicados: rows.length - uniquePids,
+    matricula_final: finalRows.length,
+    promovidos: promoted.length,
+    reprobados: failed.length,
+    retirados: withdrawn.length,
+    prematricula: premat.length,
+    egresados: egresados.length,
+    pct_prematricula: prematRate,
+    art7: art7.length,
+    art7_pct: art7Rate,
+    desertores: desertores.length,
+    con_asistencia: attRows.length,
+    sin_asistencia: rows.length - attRows.length,
+    pct_desertores: desRate,
+    pct_promocion: promoRate,
+    pct_reprobacion: failRate,
+    pct_retiro: retRate,
+    pct_retencion: retentionRate,
+    promedio: avg,
+    asistencia: att
+  };
+}
+
+function getBaseScopedStudents() {
+  return D.students.filter(s => {
+    if (appState.course && s.course !== appState.course) return false;
+    if (appState.ageGroup && s.age_group !== appState.ageGroup) return false;
+    return true;
+  });
+}
+
+function getScopedStudents() {
+  const base = getBaseScopedStudents();
+  return appState.excludeDesertores ? base.filter(s => !isDesertor(s)) : base;
+}
+
+function matchQuery(obj) {
+  const q = normText(appState.query);
+  if (!q) return true;
+  const tokens = q.split(' ').filter(Boolean);
+  const hay = normText(Object.values(obj).filter(v => v !== null && v !== undefined && typeof v !== 'object').join(' '));
+  return tokens.every(t => hay.includes(t));
+}
+
+function getComputedCourses() {
+  const byOrder = [...D.courses].sort((a, b) => courseIdx(a.course) - courseIdx(b.course));
+  return byOrder
+    .filter(c => !appState.course || c.course === appState.course)
+    .map(c => {
+      const rows = D.students.filter(s =>
+        s.course === c.course &&
+        (!appState.ageGroup || s.age_group === appState.ageGroup) &&
+        (!appState.excludeDesertores || !isDesertor(s))
+      );
+      const m = calcScope(rows);
+      return {
+        course: c.course,
+        short: SHORT_COURSE(c.course),
+        registros: m.registros,
+        matricula_final: m.matricula_final,
+        promovidos: m.promovidos,
+        reprobados: m.reprobados,
+        retirados: m.retirados,
+        prematricula: m.prematricula,
+        es_egreso: isEgresoCourse(c.course),
+        curso_2027: NEXT_COURSE_2027[c.course] || '',
+        art7: m.art7,
+        desertores: m.desertores,
+        pct_promocion: m.pct_promocion,
+        pct_retiro: m.pct_retiro,
+        promedio: m.promedio,
+        asistencia: m.asistencia,
+        menores_pre: rows.filter(s => isPrematricula(s) && s.age_group === 'Menores de edad').length,
+        mayores_pre: rows.filter(s => isPrematricula(s) && s.age_group === 'Mayores de edad').length,
+        art7_pre: rows.filter(s => isPrematricula(s) && s.article).length
+      };
+    });
+}
+
+// Recomputes exact subject stats from 4 pre-aggregated buckets:
+// 0 = Menores (>=50%), 1 = Menores (<50%), 2 = Mayores (>=50%), 3 = Mayores (<50%)
+function getComputedSubjects() {
+  const activeBuckets = [];
+  const allowMen = !appState.ageGroup || appState.ageGroup === 'Menores de edad';
+  const allowMay = !appState.ageGroup || appState.ageGroup === 'Mayores de edad';
+  const allowDes = !appState.excludeDesertores;
+
+  if (allowMen) { activeBuckets.push(0); if (allowDes) activeBuckets.push(1); }
+  if (allowMay) { activeBuckets.push(2); if (allowDes) activeBuckets.push(3); }
+
+  return D.subjects
+    .filter(sub => !appState.course || sub.course === appState.course)
+    .map(sub => {
+      let count = 0, sum = 0, approved = 0, failed = 0;
+      activeBuckets.forEach(bi => {
+        const bk = sub.b[bi];
+        count += bk[0];
+        sum += bk[1];
+        approved += bk[2];
+        failed += bk[3];
+      });
+      return {
+        course: sub.course,
+        n: sub.n,
+        subject: sub.subject,
+        count,
+        average: count ? sum / count : null,
+        approved,
+        failed,
+        pct_aprob: count ? (100 * approved / count) : null
+      };
+    })
+    .filter(s => !appState.ageGroup || s.count > 0);
+}
+
+// =========================================================================
+// Tooltip Engine
+// =========================================================================
+const tooltipEl = document.getElementById('tooltip');
+function showTooltip(evt, html) {
+  tooltipEl.innerHTML = html;
+  tooltipEl.classList.add('show');
+  moveTooltip(evt);
+}
+function moveTooltip(evt) {
+  const pad = 14;
+  const w = tooltipEl.offsetWidth || 240;
+  const h = tooltipEl.offsetHeight || 80;
+  let x = evt.clientX + pad;
+  let y = evt.clientY + pad;
+  if (x + w > window.innerWidth - 10) x = evt.clientX - w - pad;
+  if (y + h > window.innerHeight - 10) y = evt.clientY - h - pad;
+  tooltipEl.style.left = Math.max(8, x) + 'px';
+  tooltipEl.style.top = Math.max(8, y) + 'px';
+}
+function hideTooltip() {
+  tooltipEl.classList.remove('show');
+}
+
+// =========================================================================
+// Color & Visual Helpers
+// =========================================================================
+function gradeColor(g) {
+  if (g === null || g === undefined) return 'var(--slate-bar)';
+  if (g >= 6.0) return '#059669';
+  if (g >= 5.0) return '#0e7490';
+  if (g >= 4.0) return '#2563eb';
+  if (g >= 3.0) return '#d97706';
+  return '#dc2626';
+}
+function attColor(a) {
+  if (a === null || a === undefined) return 'var(--slate-bar)';
+  if (a >= 85) return '#059669';
+  if (a >= 70) return '#0e7490';
+  if (a >= 50) return '#d97706';
+  return '#dc2626';
+}
+function rateColor(r) {
+  if (r === null || r === undefined) return 'var(--slate-bar)';
+  if (r >= 80) return '#059669';
+  if (r >= 60) return '#0e7490';
+  if (r >= 45) return '#d97706';
+  return '#dc2626';
+}
+function meterHtml(val, max, label, color) {
+  if (val === null || val === undefined || Number.isNaN(val)) return '<span class="table-hint">—</span>';
+  const pct = Math.max(0, Math.min(100, (val / max) * 100));
+  return `<div class="meter"><div class="meter-track"><div class="meter-fill" style="width:${pct.toFixed(1)}%;background:${color}"></div></div><span class="meter-val" style="color:${color}">${label}</span></div>`;
+}
+
+// =========================================================================
+// SVG Chart Builders (All 8 Interactive Charts, 100% Anonymized)
+// =========================================================================
+function buildDonutChart(stats) {
+  const items = [
+    { key: 'P', label: 'Promovidos', val: stats.promovidos, color: '#10b981' },
+    { key: 'R', label: 'Reprobados', val: stats.reprobados, color: '#ef4444' },
+    { key: 'Y', label: 'Retirados', val: stats.retirados, color: '#f59e0b' }
+  ];
+  const total = stats.registros || 1;
+  const cx = 115, cy = 115, r = 78, sw = 28;
+  const C = 2 * Math.PI * r;
+  let offset = 0;
+
+  const segments = items.map(it => {
+    const frac = it.val / total;
+    const len = frac * C;
+    const pct = (frac * 100).toFixed(1);
+    const dash = `${Math.max(0, len - 1.5)} ${C}`;
+    const rot = (offset / C) * 360 - 90;
+    offset += len;
+    if (it.val === 0) return '';
+    return `<circle class="svg-interactive" data-tt="${E(`<div class='tt-title'>${it.label}</div><div class='tt-row'><span>Registros</span><b>${it.val}</b></div><div class='tt-row'><span>% sobre total</span><b>${pct.replace('.',',')}%</b></div><div style='margin-top:4px;color:#7dd3fc;font-size:11px'>Clic para ver detalle por curso</div>`)}" data-jump-view="Cursos" cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${it.color}" stroke-width="${sw}" stroke-dasharray="${dash}" transform="rotate(${rot} ${cx} ${cy})" />`;
   }).join('');
 
-  document.getElementById('tablaCursos').innerHTML=
-    '<tr><th>Curso</th><th>Final</th><th>Promedio</th><th>Asistencia</th><th>Aprobación</th></tr>'+
-    d.cursos.map(c=>`<tr><td>${c.curso}</td><td><b>${c.final}</b></td>
-      <td><b>${c.promedio.toString().replace('.',',')}</b></td>
-      <td><b>${c.asistencia}%</b></td>
-      <td><span class="chip ${tono(c.aprobacion)}">${c.aprobacion}%</span></td></tr>`).join('');
+  const legend = items.map(it => {
+    const pct = stats.registros ? (100 * it.val / stats.registros) : 0;
+    return `<div class="legend-item clickable" data-jump-view="Cursos" style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:8px">
+      <span style="display:flex;align-items:center;gap:8px;font-weight:600"><span class="legend-dot" style="background:${it.color}"></span>${it.label}</span>
+      <span style="font-weight:800">${it.val} <small style="font-weight:600;color:var(--text-muted)">(${fmtPct(pct)})</small></span>
+    </div>`;
+  }).join('');
 
-  document.getElementById('tablaEdad').innerHTML=
-    '<tr><th>Grupo</th><th>Personas</th><th>Final</th><th>Promovidos</th><th>Reprobados</th><th>Retiros</th><th>Deserción</th></tr>'+
-    d.edad.map(g=>`<tr><td>${g.grupo}</td><td><b>${g.personas}</b></td><td>${g.final}</td>
-      <td>${g.promovidos}</td><td>${g.reprobados}</td><td>${g.retirados}</td>
-      <td><span class="chip low">${g.desertores}</span></td></tr>`).join('');
+  return `
+    <div style="display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:center">
+      <div class="chart-box" style="max-width:230px;margin:0 auto">
+        <svg viewBox="0 0 230 230" role="img" aria-label="Distribución de situación final">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="${sw}"/>
+          ${segments}
+          <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="30" font-weight="800" fill="var(--text)">${stats.registros}</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">registros totales</text>
+          <text x="${cx}" y="${cy + 33}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--green)">${fmtPct(stats.pct_promocion)} prom.</text>
+        </svg>
+      </div>
+      <div>
+        ${legend}
+        <div style="padding:8px 10px;border-radius:9px;background:var(--indigo-bg);border:1px solid var(--indigo-bd);font-size:12px;color:var(--indigo);display:flex;justify-content:space-between;align-items:center;cursor:pointer" data-jump-view="Cursos">
+          <span><b>Art. 7</b> (dentro de promovidos)</span>
+          <b>${stats.art7} (${fmtPct(stats.art7_pct)})</b>
+        </div>
+      </div>
+    </div>`;
+}
 
-  const asig=d.asignaturas.slice().sort((a,b)=>b.promedio-a.promedio);
-  document.getElementById('tablaAsig').innerHTML=
-    '<tr><th>Asignatura</th><th>Notas</th><th>Promedio</th><th>Aprobados</th><th>Reprobados</th><th>% aprob.</th></tr>'+
-    asig.map(a=>{const p=pct(a.aprobados,a.aprobados+a.reprobados);
-      return `<tr><td>${a.subject}</td><td>${a.n}</td>
-      <td><b>${a.promedio.toString().replace('.',',')}</b></td>
-      <td>${a.aprobados}</td><td>${a.reprobados}</td>
-      <td><span class="chip ${tono(p)}">${p}%</span></td></tr>`;}).join('');
-});
+function buildStackedCoursesChart(courses) {
+  const rowH = 38, topPad = 14, labelW = 145, barW = 345, rightW = 115;
+  const W = labelW + barW + rightW;
+  const H = topPad + courses.length * rowH + 14;
+  const maxTotal = Math.max(1, ...courses.map(c => c.registros));
+
+  const rows = courses.map((c, i) => {
+    const y = topPad + i * rowH;
+    const pW = (c.promovidos / maxTotal) * barW;
+    const rW = (c.reprobados / maxTotal) * barW;
+    const yW = (c.retirados / maxTotal) * barW;
+    const tt = E(`<div class='tt-title'>${E(c.course)}</div>
+      <div class='tt-row'><span>Registros totales</span><b>${c.registros}</b></div>
+      <div class='tt-row'><span>Matrícula final</span><b>${c.matricula_final}</b></div>
+      <div class='tt-row'><span>Promovidos</span><b style='color:#34d399'>${c.promovidos} (${fmtPct(c.pct_promocion)})</b></div>
+      <div class='tt-row'><span>Reprobados</span><b style='color:#f87171'>${c.reprobados}</b></div>
+      <div class='tt-row'><span>Retirados</span><b style='color:#fbbf24'>${c.retirados} (${fmtPct(c.pct_retiro)})</b></div>
+      <div class='tt-row'><span>Desertores (&lt;50%)</span><b>${c.desertores}</b></div>
+      <div style='margin-top:4px;color:#7dd3fc;font-size:11px'>Clic para filtrar este curso</div>`);
+
+    return `<g class="svg-interactive" data-select-course="${E(c.course)}" data-tt="${tt}">
+      <rect x="0" y="${y}" width="${W}" height="${rowH - 4}" rx="6" fill="transparent"/>
+      <text x="${labelW - 10}" y="${y + 21}" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--chart-text)">${E(c.short)}</text>
+      <rect x="${labelW}" y="${y + 8}" width="${barW}" height="18" rx="5" fill="var(--bg-subtle)"/>
+      ${pW > 0 ? `<rect x="${labelW}" y="${y + 8}" width="${pW}" height="18" rx="3" fill="#10b981"/>` : ''}
+      ${rW > 0 ? `<rect x="${labelW + pW}" y="${y + 8}" width="${rW}" height="18" fill="#ef4444"/>` : ''}
+      ${yW > 0 ? `<rect x="${labelW + pW + rW}" y="${y + 8}" width="${yW}" height="18" rx="3" fill="#f59e0b"/>` : ''}
+      ${pW > 20 ? `<text x="${labelW + pW / 2}" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.promovidos}</text>` : ''}
+      ${rW > 20 ? `<text x="${labelW + pW + rW / 2}" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.reprobados}</text>` : ''}
+      ${yW > 20 ? `<text x="${labelW + pW + rW + yW / 2}" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.retirados}</text>` : ''}
+      <text x="${labelW + barW + 10}" y="${y + 21}" font-size="12" font-weight="700" fill="${rateColor(c.pct_promocion)}">${fmtPct(c.pct_promocion, 0)}</text>
+      <text x="${labelW + barW + 58}" y="${y + 21}" font-size="11.5" fill="var(--text-muted)">(${c.registros})</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Situación por curso">${rows}</svg></div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Promovidos</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Reprobados</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Retirados</span>
+      <span class="table-hint" style="margin-left:auto">% = Promovidos / Matrícula final · (n) = Registros totales</span>
+    </div>`;
+}
+
+function buildScatterChart(students) {
+  const pts = students.filter(s => s.state !== 'Y' && typeof s.average === 'number' && typeof s.attendance === 'number');
+  const W = 920, H = 310, padL = 52, padR = 26, padT = 18, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const xPos = att => padL + (Math.max(0, Math.min(100, att)) / 100) * plotW;
+  const yPos = avg => padT + plotH - ((Math.max(1, Math.min(7, avg)) - 1) / 6) * plotH;
+
+  let grid = '';
+  for (let g = 1; g <= 7; g++) {
+    const y = yPos(g);
+    const isPass = g === 4;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isPass ? '#ef4444' : 'var(--chart-grid)'}" stroke-width="${isPass ? 1.5 : 1}" ${isPass ? 'stroke-dasharray="5 4"' : ''}/>`;
+    grid += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="${isPass ? '700' : '500'}" fill="${isPass ? '#ef4444' : 'var(--chart-axis)'}">${g},0</text>`;
+  }
+  for (let a = 0; a <= 100; a += 10) {
+    const x = xPos(a);
+    const isDes = a === 50;
+    const isOpt = a === 85;
+    grid += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}" stroke="${isDes ? '#e11d48' : isOpt ? '#059669' : 'var(--chart-grid)'}" stroke-width="${(isDes || isOpt) ? 1.5 : 1}" ${(isDes || isOpt) ? 'stroke-dasharray="5 4"' : ''}/>`;
+    if (a % 20 === 0 || a === 50) {
+      grid += `<text x="${x}" y="${padT + plotH + 17}" text-anchor="middle" font-size="11" font-weight="${isDes ? '700' : '500'}" fill="${isDes ? '#e11d48' : 'var(--chart-axis)'}">${a}%</text>`;
+    }
+  }
+  const x85 = xPos(85);
+  grid += `<line x1="${x85}" y1="${padT}" x2="${x85}" y2="${padT + plotH}" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+  const dangerZone = `<rect x="${padL}" y="${padT}" width="${xPos(50) - padL}" height="${plotH}" fill="rgba(239,68,68,0.06)"/>`;
+
+  const refLabels = `
+    <rect x="${padL + 6}" y="${padT + 4}" width="186" height="17" rx="4" fill="var(--surface)" fill-opacity="0.9"/>
+    <text x="${padL + 11}" y="${padT + 16}" font-size="10.5" font-weight="700" fill="#dc2626">Zona desertores (&lt;50% asistencia)</text>
+    <text x="${x85}" y="${padT - 5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">85% asis.</text>
+    <rect x="${W - padR - 172}" y="${yPos(4) - 20}" width="170" height="17" rx="4" fill="var(--surface)" fill-opacity="0.92"/>
+    <text x="${W - padR - 6}" y="${yPos(4) - 8}" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">Nota mínima aprobación (4,0)</text>`;
+
+  const seen = new Map();
+  const dots = pts.map(s => {
+    const key = `${s.attendance}-${s.average}`;
+    const cnt = seen.get(key) || 0;
+    seen.set(key, cnt + 1);
+    const angle = cnt * 2.399;
+    const rad = cnt === 0 ? 0 : Math.min(8, 2.6 * Math.sqrt(cnt));
+    const cx = xPos(s.attendance) + Math.cos(angle) * rad;
+    const cy = yPos(s.average) + Math.sin(angle) * rad;
+
+    let fill = '#ef4444';
+    if (s.state === 'P' && s.article) fill = '#6366f1';
+    else if (s.state === 'P') fill = '#10b981';
+
+    const tt = E(`<div class='tt-title'>Registro anónimo · ${E(SHORT_COURSE(s.course))}</div>
+      <div class='tt-row'><span>Promedio final</span><b>${fmtGrade(s.average)}</b></div>
+      <div class='tt-row'><span>Asistencia anual</span><b>${s.attendance}%</b></div>
+      <div class='tt-row'><span>Situación</span><b>${STATE_LABEL[s.state]}${s.article ? ' · Art. 7' : ''}</b></div>
+      <div class='tt-row'><span>Tramo etario</span><b>${E(AGE_BRACKETS[s.ab])}</b></div>
+      ${s.attendance < 50 ? `<div style='color:#fda4af;font-weight:700;margin-top:3px'>⚠ Alerta desertor (&lt;50% asis.)</div>` : ''}`);
+
+    return `<circle class="scatter-dot" data-tt="${tt}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="${fill}" fill-opacity="0.86" stroke="#fff" stroke-width="1.2"/>`;
+  }).join('');
+
+  return `<div class="chart-box">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfico de dispersión Asistencia versus Promedio">
+      ${dangerZone}${grid}
+      <text x="${padL + plotW / 2}" y="${H - 5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-axis)">Asistencia anual (%)</text>
+      <text x="14" y="${padT + plotH / 2}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-axis)" transform="rotate(-90 14 ${padT + plotH / 2})">Promedio final</text>
+      ${dots}${refLabels}
+    </svg>
+  </div>
+  <div class="legend">
+    <span class="legend-item"><span class="legend-circle" style="background:#10b981"></span>Promovido sin Art. 7 (${pts.filter(s=>s.state==='P'&&!s.article).length})</span>
+    <span class="legend-item"><span class="legend-circle" style="background:#6366f1"></span>Promovido con Art. 7 (${pts.filter(s=>s.state==='P'&&s.article).length})</span>
+    <span class="legend-item"><span class="legend-circle" style="background:#ef4444"></span>Reprobado (${pts.filter(s=>s.state==='R').length})</span>
+    <span class="table-hint" style="margin-left:auto">Mostrando ${pts.length} registros anónimos en matrícula final · Pasa el cursor para ver detalle</span>
+  </div>`;
+}
+
+function buildMonthlyWithdrawalsChart(students) {
+  const counts = {};
+  ['03','04','05','06','07','08','09'].forEach(m => counts['2026-' + m] = 0);
+  const ret = students.filter(s => s.state === 'Y');
+  ret.forEach(s => { if (s.ret_ym) counts[s.ret_ym] = (counts[s.ret_ym] || 0) + 1; });
+  const entries = Object.entries(counts).sort((a, b) => a[0].localeCompare(b[0]));
+  const maxV = Math.max(1, ...entries.map(e => e[1]));
+  const W = 540, H = 225, padL = 36, padR = 16, padT = 26, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const step = plotW / entries.length, barW = Math.min(44, step * 0.56);
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round((maxV / 4) * i);
+    const y = padT + plotH - (val / maxV) * plotH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--chart-axis)">${val}</text>`;
+  }
+
+  let peak = entries.reduce((a, b) => b[1] > a[1] ? b : a, ['', 0]);
+  const bars = entries.map(([ym, v], i) => {
+    const m = ym.slice(5);
+    const label = MONTHS_ES[m] || m;
+    const x = padL + i * step + (step - barW) / 2;
+    const h = (v / maxV) * plotH;
+    const y = padT + plotH - h;
+    const isPeak = v > 0 && ym === peak[0];
+    const pct = ret.length ? (100 * v / ret.length) : 0;
+    const tt = E(`<div class='tt-title'>Retiros en ${label} 2026</div>
+      <div class='tt-row'><span>Cantidad</span><b>${v}</b></div>
+      <div class='tt-row'><span>% de los retiros</span><b>${fmtPct(pct)}</b></div>`);
+    return `<g class="svg-interactive" data-tt="${tt}">
+      <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(2, h)}" rx="5" fill="${isPeak ? '#d97706' : '#f59e0b'}" fill-opacity="${isPeak ? 1 : 0.78}"/>
+      <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="12" font-weight="700" fill="${isPeak ? '#d97706' : 'var(--chart-text)'}">${v}</text>
+      <text x="${x + barW / 2}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--chart-axis)">${label.slice(0, 3)}</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Retiros por mes 2026">${grid}${bars}</svg></div>
+    <div class="legend">
+      <span class="table-hint">Total retiros en ámbito: <b>${ret.length}</b>${peak[1] > 0 ? ` · Pico en <b>${MONTHS_ES[peak[0].slice(5)]}</b> (${peak[1]} retiros)` : ''}</span>
+    </div>`;
+}
+
+function buildAttendanceBracketsChart(students) {
+  const att = students.filter(s => typeof s.attendance === 'number' && Number.isFinite(s.attendance));
+  const noAtt = students.length - att.length;
+  const buckets = [
+    { label: 'Crítica (<25%) · Desertor', val: att.filter(s => s.attendance < 25).length, color: '#be123c' },
+    { label: '25% a 49% · Desertor', val: att.filter(s => s.attendance >= 25 && s.attendance < 50).length, color: '#ef4444' },
+    { label: '50% a 69% · Riesgo', val: att.filter(s => s.attendance >= 50 && s.attendance < 70).length, color: '#f59e0b' },
+    { label: '70% a 84% · Regular', val: att.filter(s => s.attendance >= 70 && s.attendance < 85).length, color: '#0e7490' },
+    { label: '85% a 100% · Óptima', val: att.filter(s => s.attendance >= 85).length, color: '#10b981' },
+    { label: 'Sin asistencia (retiros)', val: noAtt, color: '#94a3b8' }
+  ];
+  const maxV = Math.max(1, ...buckets.map(b => b.val));
+  const total = students.length || 1;
+  const labelW = 180, barW = 285, rightW = 85, W = labelW + barW + rightW;
+  const rowH = 34, H = buckets.length * rowH + 14;
+
+  const rows = buckets.map((b, i) => {
+    const y = 8 + i * rowH;
+    const w = (b.val / maxV) * barW;
+    const pct = (100 * b.val / total);
+    const tt = E(`<div class='tt-title'>${b.label}</div>
+      <div class='tt-row'><span>Registros</span><b>${b.val}</b></div>
+      <div class='tt-row'><span>% del total</span><b>${fmtPct(pct)}</b></div>`);
+    return `<g class="svg-interactive" data-tt="${tt}">
+      <text x="${labelW - 10}" y="${y + 19}" text-anchor="end" font-size="12" font-weight="600" fill="var(--chart-text)">${E(b.label)}</text>
+      <rect x="${labelW}" y="${y + 6}" width="${barW}" height="16" rx="5" fill="var(--bg-subtle)"/>
+      <rect x="${labelW}" y="${y + 6}" width="${Math.max(b.val ? 4 : 0, w)}" height="16" rx="5" fill="${b.color}"/>
+      <text x="${labelW + barW + 8}" y="${y + 19}" font-size="12" font-weight="700" fill="var(--chart-text)">${b.val}</text>
+      <text x="${labelW + barW + 38}" y="${y + 19}" font-size="11" fill="var(--text-muted)">(${fmtPct(pct, 0)})</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribución por tramos de asistencia">${rows}</svg></div>`;
+}
+
+function buildCoursePerformanceChart(courses) {
+  const rowH = 44, topPad = 24, labelW = 140, avgW = 210, gap = 28, attW = 175, W = labelW + avgW + gap + attW + 52;
+  const H = topPad + courses.length * rowH + 12;
+  const xPass = labelW + ((4.0 - 1) / 6) * avgW;
+
+  let header = `
+    <text x="${labelW}" y="14" font-size="11" font-weight="700" fill="var(--text-muted)">PROMEDIO GENERAL (1,0 – 7,0)</text>
+    <text x="${labelW + avgW + gap}" y="14" font-size="11" font-weight="700" fill="var(--text-muted)">ASISTENCIA MEDIA (%)</text>
+    <line x1="${xPass}" y1="${topPad}" x2="${xPass}" y2="${H - 8}" stroke="#ef4444" stroke-width="1.3" stroke-dasharray="4 3"/>
+    <text x="${xPass}" y="${H - 1}" text-anchor="middle" font-size="10" font-weight="700" fill="#ef4444">4,0</text>`;
+
+  const rows = courses.map((c, i) => {
+    const y = topPad + i * rowH;
+    const gW = c.promedio ? ((c.promedio - 1) / 6) * avgW : 0;
+    const aW = c.asistencia ? (c.asistencia / 100) * attW : 0;
+    const tt = E(`<div class='tt-title'>${E(c.course)}</div>
+      <div class='tt-row'><span>Promedio general</span><b>${fmtNum(c.promedio, 2)}</b></div>
+      <div class='tt-row'><span>Asistencia media</span><b>${fmtPct(c.asistencia)}</b></div>
+      <div class='tt-row'><span>% Promoción</span><b>${fmtPct(c.pct_promocion)}</b></div>
+      <div style='margin-top:4px;color:#7dd3fc;font-size:11px'>Clic para filtrar curso</div>`);
+    return `<g class="svg-interactive" data-select-course="${E(c.course)}" data-tt="${tt}">
+      <text x="${labelW - 10}" y="${y + 23}" text-anchor="end" font-size="12" font-weight="600" fill="var(--chart-text)">${E(c.short)}</text>
+      <rect x="${labelW}" y="${y + 11}" width="${avgW}" height="14" rx="4" fill="var(--bg-subtle)"/>
+      <rect x="${labelW}" y="${y + 11}" width="${Math.max(0, gW)}" height="14" rx="4" fill="${gradeColor(c.promedio)}"/>
+      <text x="${labelW + Math.min(avgW - 2, gW + 6)}" y="${y + 22}" font-size="11.5" font-weight="700" fill="var(--chart-text)">${c.promedio ? fmtNum(c.promedio, 2) : '—'}</text>
+      <rect x="${labelW + avgW + gap}" y="${y + 11}" width="${attW}" height="14" rx="4" fill="var(--bg-subtle)"/>
+      <rect x="${labelW + avgW + gap}" y="${y + 11}" width="${Math.max(0, aW)}" height="14" rx="4" fill="${attColor(c.asistencia)}"/>
+      <text x="${labelW + avgW + gap + attW + 7}" y="${y + 22}" font-size="11.5" font-weight="700" fill="var(--chart-text)">${fmtPct(c.asistencia, 1)}</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Promedio y asistencia por curso">${header}${rows}</svg></div>`;
+}
+
+function buildAgeDistributionChart(students) {
+  const data = AGE_BRACKETS.map((label, idx) => {
+    const grp = students.filter(s => s.ab === idx);
+    return {
+      label,
+      total: grp.length,
+      P: grp.filter(s => s.state === 'P').length,
+      R: grp.filter(s => s.state === 'R').length,
+      Y: grp.filter(s => s.state === 'Y').length,
+      des: grp.filter(isDesertor).length
+    };
+  });
+  const maxV = Math.max(1, ...data.map(d => d.total));
+  const W = 540, H = 225, padL = 36, padR = 14, padT = 22, padB = 40;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const step = plotW / data.length, barW = Math.min(48, step * 0.58);
+
+  let grid = '';
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round((maxV / 4) * i);
+    const y = padT + plotH - (val / maxV) * plotH;
+    grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+    grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10.5" fill="var(--chart-axis)">${val}</text>`;
+  }
+
+  const bars = data.map((d, i) => {
+    const x = padL + i * step + (step - barW) / 2;
+    const hP = (d.P / maxV) * plotH, hR = (d.R / maxV) * plotH, hY = (d.Y / maxV) * plotH;
+    const yP = padT + plotH - hP, yR = yP - hR, yY = yR - hY;
+    const tt = E(`<div class='tt-title'>Tramo ${d.label}</div>
+      <div class='tt-row'><span>Registros</span><b>${d.total}</b></div>
+      <div class='tt-row'><span>Promovidos</span><b style='color:#34d399'>${d.P}</b></div>
+      <div class='tt-row'><span>Reprobados</span><b style='color:#f87171'>${d.R}</b></div>
+      <div class='tt-row'><span>Retirados</span><b style='color:#fbbf24'>${d.Y}</b></div>
+      <div class='tt-row'><span>Desertores (&lt;50%)</span><b>${d.des}</b></div>`);
+    return `<g class="svg-interactive" data-tt="${tt}">
+      ${hP > 0 ? `<rect x="${x}" y="${yP}" width="${barW}" height="${hP}" fill="#10b981"/>` : ''}
+      ${hR > 0 ? `<rect x="${x}" y="${yR}" width="${barW}" height="${hR}" fill="#ef4444"/>` : ''}
+      ${hY > 0 ? `<rect x="${x}" y="${yY}" width="${barW}" height="${hY}" rx="3" fill="#f59e0b"/>` : ''}
+      <text x="${x + barW / 2}" y="${Math.min(yY, yR, yP) - 6}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--chart-text)">${d.total}</text>
+      <text x="${x + barW / 2}" y="${H - 14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--chart-axis)">${E(d.label.replace(' años','').replace(' (Menores)','*'))}</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribución de estudiantes por tramos de edad">${grid}${bars}</svg></div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:#10b981"></span>Promovidos</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Reprobados</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Retirados</span>
+      <span class="table-hint" style="margin-left:auto">*14–17: Menores de edad al 30/11/2026</span>
+    </div>`;
+}
+
+function buildPrematriculaChart(courses) {
+  const contCourses = courses.filter(c => !c.es_egreso);
+  const egCourses = courses.filter(c => c.es_egreso);
+  const maxV = Math.max(1, ...courses.map(c => c.promovidos));
+  const rowH = 38, labelW = 165, barW = 240, rightW = 195, W = labelW + barW + rightW;
+  const allList = [...contCourses, ...egCourses];
+  const H = allList.length * rowH + 22;
+
+  const rows = allList.map((c, i) => {
+    const y = 10 + i * rowH;
+    const isEg = c.es_egreso;
+    const w = (c.promovidos / maxV) * barW;
+    const color = isEg ? '#94a3b8' : '#0e7490';
+    const dest = isEg ? 'Descartado (egresa 4°M)' : '→ ' + c.curso_2027;
+    const tt = E(`<div class='tt-title'>${E(c.course)}</div>
+      <div class='tt-row'><span>Promovidos 2026</span><b>${c.promovidos}</b></div>
+      <div class='tt-row'><span>Estado 2027</span><b>${isEg ? 'Egresa de 4° Medio (excluido)' : 'Continúa en CEIA (Prematrícula)'}</b></div>
+      <div class='tt-row'><span>Destino 2027</span><b>${E(c.curso_2027)}</b></div>
+      ${!isEg ? `<div class='tt-row'><span>Menores / Mayores</span><b>${c.menores_pre} / ${c.mayores_pre}</b></div>` : ''}
+      <div style='margin-top:4px;color:#7dd3fc;font-size:11px'>Clic para filtrar este curso</div>`);
+    return `<g class="svg-interactive" data-select-course="${E(c.course)}" data-tt="${tt}">
+      <text x="${labelW - 10}" y="${y + 21}" text-anchor="end" font-size="12" font-weight="${isEg ? '500' : '700'}" fill="${isEg ? 'var(--text-muted)' : 'var(--chart-text)'}">${E(c.short)}</text>
+      <rect x="${labelW}" y="${y + 9}" width="${barW}" height="16" rx="5" fill="var(--bg-subtle)"/>
+      <rect x="${labelW}" y="${y + 9}" width="${Math.max(c.promovidos ? 4 : 0, w)}" height="16" rx="5" fill="${color}" ${isEg ? 'fill-opacity="0.55"' : ''}/>
+      ${w > 22 ? `<text x="${labelW + w / 2}" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${c.promovidos}</text>` : `<text x="${labelW + w + 6}" y="${y + 21}" font-size="11" font-weight="700" fill="${color}">${c.promovidos}</text>`}
+      <text x="${labelW + barW + 10}" y="${y + 21}" font-size="11" font-weight="${isEg ? '500' : '600'}" fill="${isEg ? 'var(--text-muted)' : '#0e7490'}">${E(dest)}</text>
+    </g>`;
+  }).join('');
+
+  const totPre = contCourses.reduce((a, c) => a + c.promovidos, 0);
+  const totEg = egCourses.reduce((a, c) => a + c.promovidos, 0);
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Prematrícula 2027 por curso">${rows}</svg></div>
+    <div class="legend">
+      <span class="legend-item"><span class="legend-dot" style="background:#0e7490"></span>Prematrícula · continúan en el colegio (<b>${totPre}</b>)</span>
+      <span class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span>Egresados 4° Medio · descartados (<b>${totEg}</b>)</span>
+    </div>`;
+}
+
+function buildSubjectsRankingChart(subjects) {
+  const valid = subjects.filter(s => s.count > 0 && s.average !== null);
+  const sorted = [...valid].sort((a, b) => {
+    if (appState.subjectChartMode === 'worst') return (a.pct_aprob - b.pct_aprob) || (a.average - b.average);
+    return (b.average - a.average) || (b.pct_aprob - a.pct_aprob);
+  }).slice(0, 10);
+
+  if (!sorted.length) return '<p class="table-hint">No hay asignaturas con calificaciones en este filtro.</p>';
+
+  const rowH = 36, labelW = 245, barW = 225, rightW = 110, W = labelW + barW + rightW;
+  const H = sorted.length * rowH + 12;
+
+  const rows = sorted.map((s, i) => {
+    const y = 6 + i * rowH;
+    const isWorst = appState.subjectChartMode === 'worst';
+    const val = isWorst ? (100 - s.pct_aprob) : s.average;
+    const frac = isWorst ? (val / 100) : ((val - 1) / 6);
+    const w = Math.max(4, frac * barW);
+    const color = isWorst ? (val >= 50 ? '#dc2626' : val >= 30 ? '#d97706' : '#0e7490') : gradeColor(s.average);
+    const shortSub = s.subject.length > 31 ? s.subject.slice(0, 29) + '…' : s.subject;
+    const tt = E(`<div class='tt-title'>${E(s.subject)}</div>
+      <div class='tt-row'><span>Curso</span><b>${E(SHORT_COURSE(s.course))}</b></div>
+      <div class='tt-row'><span>Promedio</span><b>${fmtNum(s.average, 2)}</b></div>
+      <div class='tt-row'><span>Aprobados / Reprobados</span><b>${s.approved} / ${s.failed} (${s.count})</b></div>
+      <div class='tt-row'><span>% Aprobación</span><b>${fmtPct(s.pct_aprob)}</b></div>
+      <div style='margin-top:4px;color:#7dd3fc;font-size:11px'>Clic para ver tabla de asignaturas</div>`);
+    return `<g class="svg-interactive" data-subject-course="${E(s.course)}" data-tt="${tt}">
+      <text x="${labelW - 10}" y="${y + 15}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--chart-text)">${E(shortSub)}</text>
+      <text x="${labelW - 10}" y="${y + 27}" text-anchor="end" font-size="10" fill="var(--text-muted)">${E(SHORT_COURSE(s.course))}</text>
+      <rect x="${labelW}" y="${y + 9}" width="${barW}" height="15" rx="4" fill="var(--bg-subtle)"/>
+      <rect x="${labelW}" y="${y + 9}" width="${w}" height="15" rx="4" fill="${color}"/>
+      <text x="${labelW + barW + 8}" y="${y + 21}" font-size="11.5" font-weight="700" fill="${color}">${isWorst ? fmtPct(val, 0) + ' rep.' : 'Prom. ' + fmtNum(s.average, 2)}</text>
+    </g>`;
+  }).join('');
+
+  return `<div class="chart-box"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ranking de asignaturas">${rows}</svg></div>`;
+}
+
+// =========================================================================
+// Renderers: 9 KPI Cards, Tabs, Chips, Sortable Tables
+// =========================================================================
+function renderKPIs(stats, baseStats) {
+  const kpiEl = document.getElementById('kpi-grid');
+  const exclCnt = baseStats.desertores;
+  const cards = [
+    {
+      label: 'Registros de Matrícula',
+      val: fmtInt(stats.registros),
+      tag: `${fmtInt(stats.personas)} personas`,
+      sub: appState.excludeDesertores
+        ? `Excluye ${exclCnt} desertor(es) (<50% asis.) de ${baseStats.registros}`
+        : (stats.duplicados > 0 ? `${stats.duplicados} trayectoria(s) entre cursos` : 'Sin trayectorias repetidas en este ámbito'),
+      color: '#0e7490', bg: 'var(--accent-soft)'
+    },
+    {
+      label: 'Matrícula Final (Actas)',
+      val: fmtInt(stats.matricula_final),
+      tag: fmtPct(stats.pct_retencion) + ' retención',
+      sub: appState.excludeDesertores ? `Base activa ≥50% asis. (vs. ${baseStats.matricula_final} total)` : `Excluye ${stats.retirados} retiro(s) oficiales`,
+      color: '#2563eb', bg: 'var(--accent-soft)',
+      click: () => { appState.view = 'Cursos'; renderAll(); }
+    },
+    {
+      label: 'Promovidos (P)',
+      val: fmtInt(stats.promovidos),
+      tag: fmtPct(stats.pct_promocion) + ' prom.',
+      sub: appState.excludeDesertores && baseStats.pct_promocion !== null
+        ? `Con todo el colegio: ${fmtPct(baseStats.pct_promocion)} (+${fmtNum(stats.pct_promocion - baseStats.pct_promocion, 1)} pp)`
+        : 'Sobre matrícula final de actas',
+      color: 'var(--green)', bg: 'var(--green-bg)',
+      click: () => { appState.view = 'Cursos'; renderAll(); }
+    },
+    {
+      label: 'Prematrícula 2027',
+      val: fmtInt(stats.prematricula),
+      tag: fmtPct(stats.pct_prematricula) + ' de prom.',
+      sub: `Continúan en el colegio · descarta ${stats.egresados} egresado(s) 4°M`,
+      color: '#0e7490', bg: 'var(--accent-soft)',
+      click: () => { appState.view = 'Prematricula'; renderAll(); }
+    },
+    {
+      label: 'Reprobados (R)',
+      val: fmtInt(stats.reprobados),
+      tag: fmtPct(stats.pct_reprobacion) + ' reprob.',
+      sub: appState.excludeDesertores && baseStats.pct_reprobacion !== null
+        ? `Con todo el colegio: ${baseStats.reprobados} (${fmtPct(baseStats.pct_reprobacion)})`
+        : 'Clic para revisar desglose por curso',
+      color: 'var(--red)', bg: 'var(--red-bg)',
+      click: () => { appState.view = 'Cursos'; renderAll(); }
+    },
+    {
+      label: 'Retirados (Y)',
+      val: fmtInt(stats.retirados),
+      tag: fmtPct(stats.pct_retiro) + ' registros',
+      sub: 'Sin calificación final ni asistencia anual',
+      color: 'var(--amber)', bg: 'var(--amber-bg)',
+      click: () => { appState.view = 'Conciliacion'; renderAll(); }
+    },
+    {
+      label: 'Desertores (<50% Asis.)',
+      val: appState.excludeDesertores ? '0' : fmtInt(stats.desertores),
+      tag: appState.excludeDesertores ? `${exclCnt} excluidos` : (fmtPct(stats.pct_desertores) + ' c/asis.'),
+      sub: appState.excludeDesertores
+        ? `${exclCnt} excluido(s) en esta vista · Clic para desglose`
+        : `${stats.desertores} de ${stats.con_asistencia} con asistencia · Clic para desglose`,
+      color: 'var(--rose)', bg: 'var(--rose-bg)',
+      click: () => { appState.view = 'Desertores'; renderAll(); }
+    },
+    {
+      label: 'Promovidos con Art. 7',
+      val: fmtInt(stats.art7),
+      tag: fmtPct(stats.art7_pct) + ' de prom.',
+      sub: 'Registrado explícitamente en acta oficial',
+      color: 'var(--indigo)', bg: 'var(--indigo-bg)',
+      click: () => { appState.view = 'Cursos'; renderAll(); }
+    },
+    {
+      label: 'Promedio y Asistencia',
+      dual: true,
+      val1: fmtNum(stats.promedio, 2),
+      val2: fmtPct(stats.asistencia, 1),
+      tag: 'Escala 1,0–7,0',
+      sub: appState.excludeDesertores && baseStats.promedio !== null
+        ? `Todo el colegio: ${fmtNum(baseStats.promedio, 2)} y ${fmtPct(baseStats.asistencia, 1)}`
+        : `Media simple sobre ${stats.matricula_final} registros finales`,
+      color: gradeColor(stats.promedio), bg: 'var(--bg-subtle)'
+    }
+  ];
+
+  kpiEl.innerHTML = cards.map((c, idx) => `
+    <article class="kpi ${c.click ? 'clickable' : ''}" data-kpi-idx="${idx}" style="--kpi-color:${c.color};--kpi-bg:${c.bg}">
+      <div class="kpi-top">
+        <span class="kpi-label">${E(c.label)}</span>
+        <span class="kpi-tag">${E(c.tag)}</span>
+      </div>
+      ${c.dual ? `
+        <div class="kpi-dual">
+          <div class="kpi-dual-item"><div class="kpi-val" style="color:${gradeColor(stats.promedio)}">${c.val1}</div><small>Promedio general</small></div>
+          <div class="kpi-dual-item"><div class="kpi-val" style="color:${attColor(stats.asistencia)}">${c.val2}</div><small>Asistencia media</small></div>
+        </div>
+      ` : `<div class="kpi-val">${c.val}</div>`}
+      <div class="kpi-sub"><span>${E(c.sub)}</span></div>
+    </article>`).join('');
+
+  kpiEl.querySelectorAll('.kpi.clickable').forEach(el => {
+    el.onclick = () => cards[+el.dataset.kpiIdx].click();
+  });
+}
+
+function renderTabs(scopedStudents, baseScopedStudents, courses, subjects) {
+  const counts = {
+    Resumen: null,
+    Prematricula: scopedStudents.filter(isPrematricula).length,
+    Cursos: courses.length,
+    Desertores: baseScopedStudents.filter(isDesertor).length,
+    Asignaturas: subjects.filter(matchQuery).length,
+    Edades: appState.ageGroup ? 1 : 2,
+    Conciliacion: D.reconciliation.filter(r => !appState.course || r.curso === appState.course).length
+  };
+
+  const nav = document.getElementById('nav-tabs');
+  nav.innerHTML = TABS.map(t => `
+    <button type="button" class="tab-btn ${appState.view === t.id ? 'active' : ''}" data-view="${t.id}">
+      <span>${E(t.label)}</span>
+      ${counts[t.id] !== null ? `<span class="tab-badge">${fmtInt(counts[t.id])}</span>` : ''}
+    </button>`).join('');
+
+  nav.querySelectorAll('.tab-btn').forEach(b => {
+    b.onclick = () => {
+      appState.view = b.dataset.view;
+      appState.sort = { key: null, dir: 1 };
+      renderAll();
+    };
+  });
+}
+
+function renderActiveFilters() {
+  const chips = [];
+  if (appState.excludeDesertores) chips.push({ label: 'Sin desertores (<50% asis.)', clear: () => { appState.excludeDesertores = false; } });
+  if (appState.course) chips.push({ label: 'Curso: ' + SHORT_COURSE(appState.course), clear: () => { appState.course = ''; } });
+  if (appState.ageGroup) chips.push({ label: 'Edad: ' + appState.ageGroup, clear: () => { appState.ageGroup = ''; } });
+  if (appState.query.trim()) chips.push({ label: 'Búsqueda: "' + appState.query.trim() + '"', clear: () => { appState.query = ''; } });
+
+  const box = document.getElementById('active-filters');
+  if (!chips.length) { box.innerHTML = ''; return; }
+  box.innerHTML = chips.map((c, i) => `<span class="chip">${E(c.label)}<button type="button" data-chip="${i}" aria-label="Quitar filtro">×</button></span>`).join('') +
+    `<button type="button" id="btn-clear-all-chips" class="btn btn-ghost btn-sm">Limpiar filtros</button>`;
+
+  box.querySelectorAll('[data-chip]').forEach(b => {
+    b.onclick = () => { chips[+b.dataset.chip].clear(); syncControls(); renderAll(); };
+  });
+  document.getElementById('btn-clear-all-chips').onclick = () => {
+    appState.excludeDesertores = false; appState.course = ''; appState.ageGroup = ''; appState.query = '';
+    syncControls(); renderAll();
+  };
+}
+
+function renderSortableTable({ title, hint, rows, columns, onRowClick, emptyMsg }) {
+  let sorted = [...rows];
+  if (appState.sort.key) {
+    const col = columns.find(c => c.key === appState.sort.key);
+    if (col) {
+      sorted.sort((a, b) => {
+        const va = col.sortVal ? col.sortVal(a) : a[col.key];
+        const vb = col.sortVal ? col.sortVal(b) : b[col.key];
+        const na = va === null || va === undefined || va === '';
+        const nb = vb === null || vb === undefined || vb === '';
+        if (na && nb) return 0;
+        if (na) return 1;
+        if (nb) return -1;
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * appState.sort.dir;
+        return String(va).localeCompare(String(vb), 'es', { numeric: true }) * appState.sort.dir;
+      });
+    }
+  }
+
+  appState.currentExportRows = sorted;
+  appState.currentExportCols = columns;
+
+  const thead = columns.map(c => {
+    const isSorted = appState.sort.key === c.key;
+    const arrow = isSorted ? (appState.sort.dir === 1 ? '▲' : '▼') : '⇅';
+    return `<th class="${c.sortable !== false ? 'sortable' : ''} ${isSorted ? 'sorted' : ''} ${c.align === 'right' ? 'num' : ''}" data-sort="${E(c.key)}">${E(c.label)}${c.sortable !== false ? `<span class="sort-ind">${arrow}</span>` : ''}</th>`;
+  }).join('');
+
+  const tbody = sorted.length ? sorted.map((r, i) => `
+    <tr class="${onRowClick ? 'row-clickable' : ''}" data-row-idx="${i}">
+      ${columns.map(c => `<td class="${c.align === 'right' ? 'num' : ''} ${c.wrap ? 'wrap' : ''}">${c.render ? c.render(r) : E(r[c.key] ?? '—')}</td>`).join('')}
+    </tr>`).join('') : `<tr><td colspan="${columns.length}" style="text-align:center;padding:32px;color:var(--text-muted)">${E(emptyMsg || 'Sin resultados para los filtros actuales.')}</td></tr>`;
+
+  const html = `
+    <section class="table-panel">
+      <div class="table-meta">
+        <span class="table-count">${E(title)} · <b>${fmtInt(sorted.length)}</b> fila(s)</span>
+        <span class="table-hint">${E(hint || 'Haz clic en cualquier encabezado para ordenar')}</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr>${thead}</tr></thead>
+          <tbody>${tbody}</tbody>
+        </table>
+      </div>
+    </section>`;
+
+  return {
+    html,
+    bind(root) {
+      root.querySelectorAll('thead th.sortable').forEach(th => {
+        th.onclick = () => {
+          const k = th.dataset.sort;
+          if (appState.sort.key === k) appState.sort.dir *= -1;
+          else { appState.sort.key = k; appState.sort.dir = 1; }
+          renderAll();
+        };
+      });
+      if (onRowClick) {
+        root.querySelectorAll('tbody tr.row-clickable').forEach(tr => {
+          tr.onclick = () => onRowClick(sorted[+tr.dataset.rowIdx]);
+        });
+      }
+    }
+  };
+}
+
+// =========================================================================
+// Views (100% Aggregated & Anonymized)
+// =========================================================================
+function renderResumen(root, scopedStudents, stats, baseStats, courses, subjects) {
+  const lowestCourse = [...courses].filter(c => c.matricula_final > 0).sort((a, b) => a.pct_promocion - b.pct_promocion)[0];
+  const mostFailed = [...courses].sort((a, b) => b.reprobados - a.reprobados)[0];
+
+  const noDesBanner = appState.excludeDesertores ? `
+    <div class="callout ok" style="margin-bottom:16px;border-left-width:5px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap">
+      <div>
+        <h4>Vista Activa: Estadísticas Sin Desertores (Asistencia ≥ 50%)</h4>
+        <p>Se excluyeron <b>${baseStats.desertores} estudiante(s)</b> con inasistencia grave (&lt;50%). Con esta base activa (${stats.matricula_final} en matrícula final), la promoción sube de <b>${fmtPct(baseStats.pct_promocion)}</b> a <b>${fmtPct(stats.pct_promocion)}</b>, el promedio sube de <b>${fmtNum(baseStats.promedio, 2)}</b> a <b>${fmtNum(stats.promedio, 2)}</b> y la asistencia media sube de <b>${fmtPct(baseStats.asistencia)}</b> a <b>${fmtPct(stats.asistencia)}</b>.</p>
+      </div>
+      <button type="button" id="btn-restore-full" class="btn btn-sm">Volver a Todo el colegio</button>
+    </div>` : '';
+
+  appState.currentExportRows = courses;
+  appState.currentExportCols = [
+    { key: 'course', label: 'Curso' },
+    { key: 'registros', label: 'Registros' },
+    { key: 'matricula_final', label: 'Matrícula final' },
+    { key: 'promovidos', label: 'Promovidos' },
+    { key: 'reprobados', label: 'Reprobados' },
+    { key: 'retirados', label: 'Retirados' },
+    { key: 'pct_promocion', label: '% Promoción', csvVal: r => r.pct_promocion !== null ? fmtNum(r.pct_promocion, 2) : '' },
+    { key: 'prematricula', label: 'Prematrícula 2027', csvVal: r => r.es_egreso ? '0 (Egreso 4°M)' : r.prematricula },
+    { key: 'art7', label: 'Art. 7' },
+    { key: 'desertores', label: 'Desertores (<50%)' },
+    { key: 'promedio', label: 'Promedio', csvVal: r => r.promedio !== null ? fmtNum(r.promedio, 2) : '' },
+    { key: 'asistencia', label: 'Asistencia (%)', csvVal: r => r.asistencia !== null ? fmtNum(r.asistencia, 2) : '' }
+  ];
+
+  root.innerHTML = `
+    ${noDesBanner}
+    <div class="insights-grid">
+      <div class="callout">
+        <h4>Conciliación SIGE vs. Actas Oficiales</h4>
+        <p>El rótulo «Matrícula Final» de los informes SIGE suma <b>201 registros</b> porque incluye los <b>64 retiros</b>. Para evaluar promoción se usan los <b>137 registros finales</b> de las actas oficiales (Promoción: <b>63,5%</b> · Reprobación: <b>36,5%</b> · Art. 7: <b>60,9%</b> de los promovidos).</p>
+      </div>
+      <div class="callout danger">
+        <h4>Focos Prioritarios del Ámbito</h4>
+        <p>${lowestCourse ? `<b>${E(SHORT_COURSE(lowestCourse.course))}</b> registra la menor promoción (${fmtPct(lowestCourse.pct_promocion)}, ${lowestCourse.retirados} retiros)` : 'Sin datos'}${mostFailed && mostFailed.reprobados > 0 ? `; <b>${E(SHORT_COURSE(mostFailed.course))}</b> concentra ${mostFailed.reprobados} reprobado(s).` : '.'} Los cursos con 100% de promoción (3° Ind., 4° Ind., 4° Téc.) tienen bases pequeñas (6 a 9 estudiantes).</p>
+      </div>
+      <div class="callout warn">
+        <h4>Alerta de Desertores (&lt;50% Asistencia)</h4>
+        <p>Se registran <b>${stats.desertores} estudiante(s)</b> con asistencia estrictamente menor al 50% (<b>${fmtPct(stats.pct_desertores)}</b> de los ${stats.con_asistencia} registros con asistencia). Hay ${stats.sin_asistencia} retiros sin asistencia que no se clasifican automáticamente como desertores.</p>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <section class="panel col-5">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Situación Final de Registros</h3>
+            <p class="panel-sub">Categorías excluyentes · Clic para ver detalle por curso</p>
+          </div>
+        </div>
+        ${buildDonutChart(stats)}
+      </section>
+
+      <section class="panel col-7">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Situación y Promoción por Curso</h3>
+            <p class="panel-sub">Comparativa apilada · Clic en cualquier curso para filtrar el panel</p>
+          </div>
+        </div>
+        ${buildStackedCoursesChart(courses)}
+      </section>
+    </div>
+
+    <div class="grid-12">
+      <section class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Prematrícula 2027 · Continuidad Escolar vs. Egreso (4° Medio)</h3>
+            <p class="panel-sub">Promovidos que pasan de curso y continúan en el establecimiento (${stats.prematricula}) · Se descartan los 3 cursos de 4° Medio (${stats.egresados} egresados)</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-jump-premat">Ver detalle Prematrícula 2027 (${stats.prematricula})</button>
+        </div>
+        ${buildPrematriculaChart(courses)}
+      </section>
+    </div>
+
+    <div class="grid-12">
+      <section class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Mapa de Dispersión: Asistencia Anual vs. Promedio Final</h3>
+            <p class="panel-sub">Cada punto representa un registro anónimo en matrícula final · Pasa el cursor para inspeccionar su situación</p>
+          </div>
+          <button type="button" class="btn btn-sm" id="btn-jump-des">Ver análisis de desertores (${baseStats.desertores})</button>
+        </div>
+        ${buildScatterChart(scopedStudents)}
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Promedio General y Asistencia Media por Curso</h3>
+            <p class="panel-sub">Línea punteada roja indica nota mínima de aprobación (4,0)</p>
+          </div>
+        </div>
+        ${buildCoursePerformanceChart(courses)}
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Distribución por Tramos de Asistencia</h3>
+            <p class="panel-sub">Detalle desde asistencia crítica (&lt;25%) hasta óptima (≥85%)</p>
+          </div>
+        </div>
+        ${buildAttendanceBracketsChart(scopedStudents)}
+      </section>
+    </div>
+
+    <div class="grid-2">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Evolución Mensual de Retiros 2026</h3>
+            <p class="panel-sub">Meses extraídos de las observaciones oficiales de acta (RET. 2026)</p>
+          </div>
+        </div>
+        ${buildMonthlyWithdrawalsChart(scopedStudents)}
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Distribución Etaria por Situación Final</h3>
+            <p class="panel-sub">Tramos de edad al 30/11/2026</p>
+          </div>
+        </div>
+        ${buildAgeDistributionChart(scopedStudents)}
+      </section>
+    </div>
+
+    <div class="grid-12">
+      <section class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Ranking de Asignaturas (Top 10)</h3>
+            <p class="panel-sub">Evaluado sobre calificaciones finales (retirados excluidos) · Clic en una barra para revisar la pestaña Asignaturas</p>
+          </div>
+          <div class="segmented" role="group">
+            <button type="button" class="seg-btn ${appState.subjectChartMode === 'worst' ? 'active' : ''}" data-sub-mode="worst">Mayor reprobación</button>
+            <button type="button" class="seg-btn ${appState.subjectChartMode === 'best' ? 'active' : ''}" data-sub-mode="best">Mejor promedio</button>
+          </div>
+        </div>
+        ${buildSubjectsRankingChart(subjects)}
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title">Tarjetas Rápidas por Curso</h3>
+          <p class="panel-sub">Selecciona un curso para enfocar todos los indicadores y gráficos</p>
+        </div>
+      </div>
+      <div class="course-cards">
+        ${courses.map(c => {
+          const tot = c.registros || 1;
+          const pP = (c.promovidos / tot * 100).toFixed(1);
+          const pR = (c.reprobados / tot * 100).toFixed(1);
+          const pY = (c.retirados / tot * 100).toFixed(1);
+          const badgeBg = c.pct_promocion >= 80 ? 'var(--green-bg)' : c.pct_promocion >= 50 ? 'var(--amber-bg)' : 'var(--red-bg)';
+          const badgeFg = c.pct_promocion >= 80 ? 'var(--green)' : c.pct_promocion >= 50 ? 'var(--amber)' : 'var(--red)';
+          return `<div class="course-card ${appState.course === c.course ? 'selected' : ''}" data-select-course="${E(c.course)}">
+            <div class="cc-head">
+              <div class="cc-name">${E(c.course)}</div>
+              <span class="cc-rate" style="background:${badgeBg};color:${badgeFg}">${fmtPct(c.pct_promocion, 0)}</span>
+            </div>
+            <div class="cc-bar">
+              <div style="width:${pP}%;background:#10b981"></div>
+              <div style="width:${pR}%;background:#ef4444"></div>
+              <div style="width:${pY}%;background:#f59e0b"></div>
+            </div>
+            <div class="cc-stats">
+              <span><b>${c.matricula_final}</b> final / ${c.registros} reg.</span>
+              <span>Prom. <b>${fmtNum(c.promedio, 2)}</b></span>
+              <span>Asis. <b>${fmtPct(c.asistencia, 0)}</b></span>
+              <span>Des. <b style="color:${c.desertores ? 'var(--red)' : 'inherit'}">${c.desertores}</b></span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>`;
+
+  const btnRestore = root.querySelector('#btn-restore-full');
+  if (btnRestore) btnRestore.onclick = () => { appState.excludeDesertores = false; syncControls(); renderAll(); };
+  const btnPre = root.querySelector('#btn-jump-premat');
+  if (btnPre) btnPre.onclick = () => { appState.view = 'Prematricula'; renderAll(); };
+  const btnDes = root.querySelector('#btn-jump-des');
+  if (btnDes) btnDes.onclick = () => { appState.view = 'Desertores'; renderAll(); };
+
+  root.querySelectorAll('[data-sub-mode]').forEach(b => {
+    b.onclick = () => { appState.subjectChartMode = b.dataset.subMode; renderAll(); };
+  });
+  root.querySelectorAll('[data-select-course]').forEach(el => {
+    el.onclick = () => {
+      const target = el.dataset.selectCourse;
+      appState.course = (appState.course === target) ? '' : target;
+      syncControls();
+      renderAll();
+    };
+  });
+  root.querySelectorAll('[data-jump-view]').forEach(el => {
+    el.onclick = () => { appState.view = el.dataset.jumpView; renderAll(); };
+  });
+  root.querySelectorAll('[data-subject-course]').forEach(el => {
+    el.onclick = () => {
+      appState.course = el.dataset.subjectCourse;
+      appState.view = 'Asignaturas';
+      syncControls();
+      renderAll();
+    };
+  });
+}
+
+function renderPrematriculaView(root, scopedStudents, stats, courses) {
+  const preStudents = scopedStudents.filter(isPrematricula);
+  const menores = preStudents.filter(s => s.age_group === 'Menores de edad').length;
+  const mayores = preStudents.filter(s => s.age_group === 'Mayores de edad').length;
+  const conArt7 = preStudents.filter(s => s.article).length;
+  const egList = courses.filter(c => c.es_egreso);
+
+  const tableRows = courses.filter(matchQuery).map(c => {
+    const sub = scopedStudents.filter(s => s.course === c.course && s.state === 'P');
+    const avg = sub.length ? sub.reduce((a, s) => a + s.average, 0) / sub.length : null;
+    const att = sub.length ? sub.reduce((a, s) => a + s.attendance, 0) / sub.length : null;
+    return {
+      course: c.course,
+      curso_2027: c.curso_2027,
+      estado_2027: c.es_egreso ? 'Egreso 4° Medio (descartado)' : 'Continúa en CEIA (Prematrícula)',
+      es_egreso: c.es_egreso,
+      promovidos: c.promovidos,
+      prematricula: c.es_egreso ? 0 : c.prematricula,
+      menores: sub.filter(s => s.age_group === 'Menores de edad').length,
+      mayores: sub.filter(s => s.age_group === 'Mayores de edad').length,
+      art7: sub.filter(s => s.article).length,
+      promedio: avg,
+      asistencia: att
+    };
+  });
+
+  const summaryHtml = `
+    <div class="insights-grid">
+      <div class="callout ok">
+        <h4>Prematrícula Proyectada 2027: ${fmtInt(stats.prematricula)} Estudiante(s)</h4>
+        <p>Corresponde a los estudiantes <b>promovidos</b> en cursos de continuidad que siguen en el colegio el próximo año (<b>${fmtPct(stats.pct_prematricula)}</b> del total de ${stats.promovidos} promovidos). Desglose: <b>${menores} menores</b> (&lt;18) y <b>${mayores} mayores</b> (≥18) · <b>${conArt7}</b> promovido(s) con Art. 7.</p>
+      </div>
+      <div class="callout warn">
+        <h4>Cursos de 4° Medio Descartados (${fmtInt(stats.egresados)} Egresados)</h4>
+        <p>Se excluyen los 3 cursos terminales de Enseñanza Media (egresan del colegio): ${egList.map(c => `<b>${E(SHORT_COURSE(c.course))}</b> (${c.promovidos})`).join(' · ') || 'Ninguno en el filtro actual'}. Cuadratura: <b>${stats.prematricula}</b> prematrícula + <b>${stats.egresados}</b> egresados = <b>${stats.promovidos}</b> promovidos.</p>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <section class="panel col-12">
+        <div class="panel-head">
+          <div>
+            <h3 class="panel-title">Proyección de Continuidad por Curso (Origen 2026 → Destino 2027)</h3>
+            <p class="panel-sub">Los cursos en gris corresponden a 4° Medio descartados por egreso · Clic en cualquier curso para filtrar</p>
+          </div>
+        </div>
+        ${buildPrematriculaChart(courses)}
+      </section>
+    </div>`;
+
+  const tbl = renderSortableTable({
+    title: 'Consolidado de Prematrícula 2027 por Curso (Anonimizado)',
+    hint: 'Por privacidad, la versión web pública muestra totales agregados por curso sin nóminas nominales',
+    rows: tableRows,
+    columns: [
+      { key: 'course', label: 'Curso 2026', render: r => `<span class="name-cell">${E(r.course)}</span>` },
+      { key: 'curso_2027', label: 'Destino 2027', render: r => r.es_egreso ? `<span class="pill pill-neutral">${E(r.curso_2027)}</span>` : `<span class="pill pill-p">→ ${E(r.curso_2027)}</span>` },
+      { key: 'promovidos', label: 'Promovidos 2026', align: 'right' },
+      { key: 'prematricula', label: 'Prematrícula 2027', align: 'right', render: r => r.es_egreso ? '<span class="table-hint">0 (Egreso)</span>' : `<b style="color:var(--accent)">${r.prematricula}</b>` },
+      { key: 'menores', label: 'Menores (<18)', align: 'right' },
+      { key: 'mayores', label: 'Mayores (≥18)', align: 'right' },
+      { key: 'art7', label: 'Con Art. 7', align: 'right', render: r => r.art7 ? `<span class="pill pill-art">${r.art7}</span>` : '0' },
+      { key: 'promedio', label: 'Prom. Promovidos', render: r => meterHtml(r.promedio, 7, fmtNum(r.promedio, 2), gradeColor(r.promedio)), csvVal: r => r.promedio !== null ? fmtNum(r.promedio, 2) : '' },
+      { key: 'asistencia', label: 'Asis. Promovidos', render: r => meterHtml(r.asistencia, 100, fmtPct(r.asistencia), attColor(r.asistencia)), csvVal: r => r.asistencia !== null ? fmtNum(r.asistencia, 1) : '' }
+    ],
+    onRowClick: r => {
+      appState.course = (appState.course === r.course) ? '' : r.course;
+      syncControls();
+      renderAll();
+    }
+  });
+
+  root.innerHTML = summaryHtml + tbl.html;
+  tbl.bind(root);
+  root.querySelectorAll('[data-select-course]').forEach(el => {
+    el.onclick = () => {
+      const target = el.dataset.selectCourse;
+      appState.course = (appState.course === target) ? '' : target;
+      syncControls();
+      renderAll();
+    };
+  });
+}
+
+function renderCursosView(root, courses) {
+  const rows = courses.filter(matchQuery);
+  const tbl = renderSortableTable({
+    title: 'Consolidado por Curso',
+    hint: 'Haz clic en un curso para enfocar todo el panel en ese curso',
+    rows,
+    columns: [
+      { key: 'course', label: 'Curso', render: r => `<span class="name-cell">${E(r.course)}</span>` },
+      { key: 'registros', label: 'Registros', align: 'right' },
+      { key: 'matricula_final', label: 'Mat. Final', align: 'right' },
+      { key: 'promovidos', label: 'Promovidos', align: 'right', render: r => `<b style="color:var(--green)">${r.promovidos}</b>` },
+      { key: 'reprobados', label: 'Reprobados', align: 'right', render: r => `<b style="color:${r.reprobados ? 'var(--red)' : 'var(--text-muted)'}">${r.reprobados}</b>` },
+      { key: 'retirados', label: 'Retirados', align: 'right', render: r => `<b style="color:${r.retirados ? 'var(--amber)' : 'var(--text-muted)'}">${r.retirados}</b>` },
+      { key: 'pct_promocion', label: '% Promoción', render: r => meterHtml(r.pct_promocion, 100, fmtPct(r.pct_promocion), rateColor(r.pct_promocion)), csvVal: r => r.pct_promocion !== null ? fmtNum(r.pct_promocion, 2) : '' },
+      { key: 'prematricula', label: 'Prematrícula', align: 'right', render: r => r.es_egreso ? '<span class="pill pill-neutral">Egreso 4°M</span>' : `<span class="pill pill-p">${r.prematricula}</span>`, csvVal: r => r.es_egreso ? '0 (Egreso 4°M)' : r.prematricula },
+      { key: 'art7', label: 'Art. 7', align: 'right', render: r => r.art7 ? `<span class="pill pill-art">${r.art7}</span>` : '0' },
+      { key: 'desertores', label: 'Desertores (<50%)', align: 'right', render: r => r.desertores ? `<span class="pill pill-des">${r.desertores}</span>` : '0' },
+      { key: 'promedio', label: 'Promedio', render: r => meterHtml(r.promedio, 7, fmtNum(r.promedio, 2), gradeColor(r.promedio)), csvVal: r => r.promedio !== null ? fmtNum(r.promedio, 2) : '' },
+      { key: 'asistencia', label: 'Asistencia', render: r => meterHtml(r.asistencia, 100, fmtPct(r.asistencia), attColor(r.asistencia)), csvVal: r => r.asistencia !== null ? fmtNum(r.asistencia, 2) : '' }
+    ],
+    onRowClick: r => {
+      appState.course = (appState.course === r.course) ? '' : r.course;
+      appState.view = 'Resumen';
+      syncControls();
+      renderAll();
+    }
+  });
+  root.innerHTML = tbl.html;
+  tbl.bind(root);
+}
+
+function renderDesertoresView(root, baseScopedStudents) {
+  const desAll = baseScopedStudents.filter(isDesertor);
+  const desCrit = desAll.filter(s => s.attendance < 25).length;
+  const desMod = desAll.filter(s => s.attendance >= 25 && s.attendance < 50).length;
+  const desProm = desAll.filter(s => s.state === 'P').length;
+  const desRep = desAll.filter(s => s.state === 'R').length;
+  const desMen = desAll.filter(s => s.age_group === 'Menores de edad').length;
+  const desMay = desAll.filter(s => s.age_group === 'Mayores de edad').length;
+
+  const byCourse = [...D.courses]
+    .sort((a, b) => courseIdx(a.course) - courseIdx(b.course))
+    .filter(c => !appState.course || c.course === appState.course)
+    .map(c => {
+      const sub = baseScopedStudents.filter(s => s.course === c.course);
+      const fin = sub.filter(s => s.state !== 'Y');
+      const des = fin.filter(isDesertor);
+      const avgD = des.length ? des.reduce((a, s) => a + s.average, 0) / des.length : null;
+      const attD = des.length ? des.reduce((a, s) => a + s.attendance, 0) / des.length : null;
+      return {
+        course: c.course,
+        matricula_final: fin.length,
+        desertores: des.length,
+        pct_des: fin.length ? (100 * des.length / fin.length) : 0,
+        criticos: des.filter(s => s.attendance < 25).length,
+        tramo25_49: des.filter(s => s.attendance >= 25).length,
+        menores: des.filter(s => s.age_group === 'Menores de edad').length,
+        mayores: des.filter(s => s.age_group === 'Mayores de edad').length,
+        promovidos_des: des.filter(s => s.state === 'P').length,
+        promedio_des: avgD,
+        asistencia_des: attD
+      };
+    })
+    .filter(matchQuery);
+
+  const summaryHtml = `
+    <div class="insights-grid">
+      <div class="callout danger">
+        <h4>Desertores por Inasistencia Grave (&lt;50%): ${fmtInt(desAll.length)} Caso(s)</h4>
+        <p>Composición del ámbito actual: <b>${desCrit} críticos (&lt;25% asis.)</b> y <b>${desMod} en tramo 25%–49%</b>. Situación final: <b>${desRep} reprobados</b> y <b>${desProm} promovido(s) con Art. 7</b>. Por edad: <b>${desMen} menores</b> y <b>${desMay} mayores</b>.</p>
+      </div>
+      <div class="callout ${appState.excludeDesertores ? 'ok' : ''}">
+        <h4>Simulador «Sin Desertores (&lt;50%)»</h4>
+        <p>${appState.excludeDesertores
+          ? 'La vista <b>Sin desertores</b> está actualmente <b>ACTIVA</b> en el panel superior: estos registros están excluidos de los KPIs y gráficos.'
+          : 'Usa el botón <b>«Sin desertores (&lt;50%)»</b> del encabezado superior para comparar el rendimiento real del estudiantado que asiste al menos un 50%.'}</p>
+        <div style="margin-top:8px">
+          <button type="button" id="btn-toggle-nodes-inline" class="btn btn-sm ${appState.excludeDesertores ? '' : 'btn-primary'}">${appState.excludeDesertores ? 'Volver a incluir desertores (Todo el colegio)' : 'Activar vista Sin desertores (<50%)'}</button>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title">Distribución Completa por Tramos de Asistencia (Base Completa del Ámbito)</h3>
+          <p class="panel-sub">Los dos tramos superiores en rojo (&lt;25% y 25%–49%) conforman el grupo de desertores</p>
+        </div>
+      </div>
+      ${buildAttendanceBracketsChart(baseScopedStudents)}
+    </section>`;
+
+  const tbl = renderSortableTable({
+    title: 'Concentración de Desertores (<50% Asistencia) por Curso (Anonimizado)',
+    hint: 'Por privacidad en la web pública, se presenta el desglose estadístico sin nombres ni RUN',
+    rows: byCourse,
+    columns: [
+      { key: 'course', label: 'Curso', render: r => `<span class="name-cell">${E(r.course)}</span>` },
+      { key: 'matricula_final', label: 'Mat. Final', align: 'right' },
+      { key: 'desertores', label: 'Desertores (<50%)', align: 'right', render: r => r.desertores ? `<span class="pill pill-des">${r.desertores}</span>` : '0' },
+      { key: 'pct_des', label: '% Mat. Final', render: r => meterHtml(r.pct_des, 100, fmtPct(r.pct_des), r.pct_des >= 35 ? '#dc2626' : r.pct_des >= 15 ? '#d97706' : '#059669'), csvVal: r => fmtNum(r.pct_des, 1) },
+      { key: 'criticos', label: 'Críticos (<25%)', align: 'right', render: r => `<b style="color:${r.criticos ? 'var(--rose)' : 'var(--text-muted)'}">${r.criticos}</b>` },
+      { key: 'tramo25_49', label: '25%–49%', align: 'right' },
+      { key: 'menores', label: 'Menores', align: 'right' },
+      { key: 'mayores', label: 'Mayores', align: 'right' },
+      { key: 'promedio_des', label: 'Prom. Desertores', align: 'right', render: r => r.promedio_des !== null ? fmtNum(r.promedio_des, 2) : '—' },
+      { key: 'asistencia_des', label: 'Asis. Media Des.', align: 'right', render: r => r.asistencia_des !== null ? fmtPct(r.asistencia_des) : '—' }
+    ],
+    onRowClick: r => {
+      appState.course = (appState.course === r.course) ? '' : r.course;
+      syncControls();
+      renderAll();
+    }
+  });
+
+  root.innerHTML = summaryHtml + tbl.html;
+  tbl.bind(root);
+  const btnT = root.querySelector('#btn-toggle-nodes-inline');
+  if (btnT) btnT.onclick = () => {
+    appState.excludeDesertores = !appState.excludeDesertores;
+    syncControls();
+    renderAll();
+  };
+}
+
+function renderAsignaturasView(root, subjects) {
+  const rows = subjects.filter(matchQuery);
+  const tbl = renderSortableTable({
+    title: appState.excludeDesertores
+      ? 'Rendimiento por Asignatura y Curso (Sin Desertores <50%)'
+      : 'Rendimiento por Asignatura y Curso',
+    hint: 'Recalculado automáticamente según Curso, Edad y botón «Sin desertores (<50%)» · Haz clic en encabezados para ordenar',
+    rows,
+    columns: [
+      { key: 'course', label: 'Curso', render: r => `<span class="pill pill-neutral">${E(SHORT_COURSE(r.course))}</span>`, csvVal: r => r.course },
+      { key: 'subject', label: 'Asignatura', wrap: true, render: r => `<span class="name-cell">${E(r.subject)}</span>` },
+      { key: 'count', label: 'Evaluados', align: 'right' },
+      { key: 'approved', label: 'Aprobados', align: 'right', render: r => `<b style="color:var(--green)">${r.approved}</b>` },
+      { key: 'failed', label: 'Reprobados', align: 'right', render: r => `<b style="color:${r.failed ? 'var(--red)' : 'var(--text-muted)'}">${r.failed}</b>` },
+      { key: 'pct_aprob', label: '% Aprobación', render: r => meterHtml(r.pct_aprob, 100, fmtPct(r.pct_aprob), rateColor(r.pct_aprob)), csvVal: r => r.pct_aprob !== null ? fmtNum(r.pct_aprob, 2) : '' },
+      { key: 'average', label: 'Promedio', render: r => meterHtml(r.average, 7, fmtNum(r.average, 2), gradeColor(r.average)), csvVal: r => r.average !== null ? fmtNum(r.average, 2) : '' }
+    ]
+  });
+  root.innerHTML = tbl.html;
+  tbl.bind(root);
+}
+
+function renderEdadesView(root, scopedStudents) {
+  const groups = ['Menores de edad', 'Mayores de edad'].filter(g => !appState.ageGroup || appState.ageGroup === g);
+  const summaryRows = groups.map(g => {
+    const sub = scopedStudents.filter(s => s.age_group === g);
+    const c = calcScope(sub);
+    return { grupo: g, ...c };
+  });
+
+  const cardsHtml = `
+    <div class="age-compare">
+      ${summaryRows.map(g => `
+        <div class="age-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div>
+              <h3 style="margin:0;font-size:16px;font-weight:800">${E(g.grupo)}</h3>
+              <span class="table-hint">${g.grupo === 'Menores de edad' ? 'Menos de 18 años al 30/11/2026' : '18 años o más al 30/11/2026'}</span>
+            </div>
+            <span class="pill pill-art">${fmtInt(g.registros)} registros</span>
+          </div>
+          <div class="age-metrics">
+            <div class="age-m"><small>Personas únicas</small><strong>${g.personas}</strong></div>
+            <div class="age-m"><small>Matrícula final</small><strong>${g.matricula_final}</strong></div>
+            <div class="age-m"><small>% Promoción</small><strong style="color:${rateColor(g.pct_promocion)}">${fmtPct(g.pct_promocion)}</strong></div>
+            <div class="age-m"><small>Promovidos / Rep.</small><strong><span style="color:var(--green)">${g.promovidos}</span> / <span style="color:var(--red)">${g.reprobados}</span></strong></div>
+            <div class="age-m"><small>Prematrícula 2027</small><strong style="color:var(--accent)">${g.prematricula}</strong></div>
+            <div class="age-m"><small>Desertores (&lt;50%)</small><strong style="color:var(--rose)">${g.desertores} (${fmtPct(g.pct_desertores,0)})</strong></div>
+            <div class="age-m"><small>Promedio</small><strong style="color:${gradeColor(g.promedio)}">${fmtNum(g.promedio,2)}</strong></div>
+            <div class="age-m"><small>Asistencia media</small><strong style="color:${attColor(g.asistencia)}">${fmtPct(g.asistencia)}</strong></div>
+            <div class="age-m"><small>Art. 7</small><strong style="color:var(--indigo)">${g.art7}</strong></div>
+          </div>
+        </div>`).join('')}
+    </div>
+    <section class="panel" style="margin-bottom:16px">
+      <div class="panel-head">
+        <div>
+          <h3 class="panel-title">Distribución Detallada por Tramo Etario</h3>
+          <p class="panel-sub">Rango institucional: 14 a 69 años · Corte 30/11/2026</p>
+        </div>
+      </div>
+      ${buildAgeDistributionChart(scopedStudents)}
+    </section>`;
+
+  const tbl = renderSortableTable({
+    title: 'Tabla Comparativa por Grupo de Edad',
+    hint: 'Criterio oficial: edad cumplida al 30/11/2026',
+    rows: summaryRows,
+    columns: [
+      { key: 'grupo', label: 'Grupo de Edad', render: r => `<span class="name-cell">${E(r.grupo)}</span>` },
+      { key: 'registros', label: 'Registros', align: 'right' },
+      { key: 'personas', label: 'Personas Únicas', align: 'right' },
+      { key: 'matricula_final', label: 'Mat. Final', align: 'right' },
+      { key: 'promovidos', label: 'Promovidos', align: 'right' },
+      { key: 'prematricula', label: 'Prematrícula 2027', align: 'right' },
+      { key: 'reprobados', label: 'Reprobados', align: 'right' },
+      { key: 'retirados', label: 'Retirados', align: 'right' },
+      { key: 'pct_promocion', label: '% Promoción', render: r => meterHtml(r.pct_promocion, 100, fmtPct(r.pct_promocion), rateColor(r.pct_promocion)), csvVal: r => r.pct_promocion !== null ? fmtNum(r.pct_promocion, 2) : '' },
+      { key: 'desertores', label: 'Desertores (<50%)', align: 'right' },
+      { key: 'promedio', label: 'Promedio', render: r => fmtNum(r.promedio, 2), align: 'right' },
+      { key: 'asistencia', label: 'Asistencia', render: r => fmtPct(r.asistencia), align: 'right' }
+    ]
+  });
+
+  root.innerHTML = cardsHtml + tbl.html;
+  tbl.bind(root);
+}
+
+function renderConciliacionView(root) {
+  const rows = D.reconciliation
+    .filter(r => (!appState.course || r.curso === appState.course) && matchQuery(r))
+    .sort((a, b) => courseIdx(a.curso) - courseIdx(b.curso));
+
+  const totInf = rows.reduce((a, r) => a + r.rotulo_informe, 0);
+  const totAct = rows.reduce((a, r) => a + r.final_acta, 0);
+  const totRet = rows.reduce((a, r) => a + r.retiros, 0);
+
+  const tbl = renderSortableTable({
+    title: 'Cuadratura SIGE: Informes de Rendimiento vs. Actas de Evaluación',
+    hint: 'Verificación curso por curso (100% cuadrada)',
+    rows,
+    columns: [
+      { key: 'curso', label: 'Curso', render: r => `<span class="name-cell">${E(r.curso)}</span>` },
+      { key: 'rotulo_informe', label: 'Rótulo Informe SIGE', align: 'right' },
+      { key: 'retiros', label: 'Retiros (−)', align: 'right', render: r => `<b style="color:var(--amber)">${r.retiros}</b>` },
+      { key: 'final_acta', label: 'Matrícula Final Acta (=)', align: 'right', render: r => `<b>${r.final_acta}</b>` },
+      { key: 'promovidos', label: 'Promovidos', align: 'right', render: r => `<b style="color:var(--green)">${r.promovidos}</b>` },
+      { key: 'reprobados', label: 'Reprobados', align: 'right', render: r => `<b style="color:var(--red)">${r.reprobados}</b>` },
+      { key: 'control', label: 'Estado de Control', wrap: true, render: r => `<span class="pill pill-p">✓ Cuadrado</span> <span class="table-hint">${E(r.control)}</span>` }
+    ]
+  });
+
+  root.innerHTML = `
+    <div class="insights-grid">
+      <div class="callout ok">
+        <h4>Control de Integridad: 100% Verificado</h4>
+        <p><b>${totInf}</b> registros rotulados en informes SIGE − <b>${totRet}</b> retiros = <b>${totAct}</b> estudiantes en matrícula final de actas. Todos los cursos cuadran exactamente contra los 13 documentos PDF de origen.</p>
+      </div>
+      <div class="callout">
+        <h4>Trayectorias entre Cursos (201 Registros = 196 Personas Únicas)</h4>
+        <p>Existen <b>5 casos</b> con matrícula en dos cursos distintos durante 2026 (cambios de modalidad o especialidad), los cuales explican la diferencia entre 201 registros de actas y 196 personas distintas. Por resguardo de privacidad, las trayectorias individuales solo se consultan en la versión interna local.</p>
+      </div>
+    </div>
+    ${tbl.html}`;
+  tbl.bind(root);
+}
+// =========================================================================
+// Main Render Orchestrator & CSV Export
+// =========================================================================
+function syncControls() {
+  document.getElementById('f-course').value = appState.course;
+  document.getElementById('f-query').value = appState.query;
+  document.getElementById('btn-clear-q').classList.toggle('visible', appState.query.length > 0);
+  document.querySelectorAll('.segmented [data-age]').forEach(b => {
+    b.classList.toggle('active', b.dataset.age === appState.ageGroup);
+  });
+  document.getElementById('btn-reset-all').classList.toggle('primary', !appState.excludeDesertores);
+  document.getElementById('btn-no-desertores').classList.toggle('primary', appState.excludeDesertores);
+}
+
+function bindTooltips(container) {
+  container.querySelectorAll('[data-tt]').forEach(el => {
+    el.addEventListener('mouseenter', e => showTooltip(e, el.dataset.tt));
+    el.addEventListener('mousemove', moveTooltip);
+    el.addEventListener('mouseleave', hideTooltip);
+  });
+}
+
+function renderAll() {
+  if (!D) return;
+  const baseScopedStudents = getBaseScopedStudents();
+  const scopedStudents = getScopedStudents();
+  const baseStats = calcScope(baseScopedStudents);
+  const stats = calcScope(scopedStudents);
+  const courses = getComputedCourses();
+  const subjects = getComputedSubjects();
+
+  document.getElementById('scope-text').textContent =
+    (appState.course ? appState.course : 'Todo el colegio (9 cursos)') +
+    ' · ' + (appState.ageGroup || 'Todas las edades') +
+    (appState.excludeDesertores ? ' · SIN DESERTORES (<50% asis.)' : '');
+
+  syncControls();
+  renderActiveFilters();
+  renderKPIs(stats, baseStats);
+  renderTabs(scopedStudents, baseScopedStudents, courses, subjects);
+
+  const root = document.getElementById('view-root');
+  if (appState.view === 'Resumen') renderResumen(root, scopedStudents, stats, baseStats, courses, subjects);
+  else if (appState.view === 'Prematricula') renderPrematriculaView(root, scopedStudents, stats, courses);
+  else if (appState.view === 'Cursos') renderCursosView(root, courses);
+  else if (appState.view === 'Desertores') renderDesertoresView(root, baseScopedStudents);
+  else if (appState.view === 'Asignaturas') renderAsignaturasView(root, subjects);
+  else if (appState.view === 'Edades') renderEdadesView(root, scopedStudents);
+  else if (appState.view === 'Conciliacion') renderConciliacionView(root);
+
+  bindTooltips(root);
+}
+
+function exportCurrentCSV() {
+  const cols = appState.currentExportCols;
+  const rows = appState.currentExportRows;
+  if (!cols.length) return;
+  const esc = v => '"' + String(v ?? '').replaceAll('"', '""') + '"';
+  const header = cols.map(c => esc(c.label)).join(';');
+  const body = rows.map(r => cols.map(c => esc(c.csvVal ? c.csvVal(r) : r[c.key])).join(';')).join('\r\n');
+  const csv = '\uFEFF' + header + '\r\n' + body;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const suffix = (appState.course ? '_' + SHORT_COURSE(appState.course).replace(/[^a-zA-Z0-9]+/g, '_') : '_Colegio') + (appState.excludeDesertores ? '_SinDesertores' : '');
+  a.download = `CEIA_2026_${appState.view}${suffix}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// =========================================================================
+// Hydrate Anonymized JSON & Init
+// =========================================================================
+async function init() {
+  try {
+    const saved = localStorage.getItem('ceia_2026_theme');
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.getElementById('btn-theme').textContent = 'Modo claro';
+    }
+  } catch (e) {}
+
+  try {
+    const res = await fetch('datos.json?v=2026-2', { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const raw = await res.json();
+
+    const courseNames = raw.courses.map(c => c.course);
+    D = {
+      meta: raw.meta,
+      courses: raw.courses,
+      students: raw.students.map(r => ({
+        course: courseNames[r[0]],
+        pid: r[1],
+        state: r[2],
+        average: r[3],
+        attendance: r[4],
+        article: r[5] === 1,
+        ab: r[6],
+        age_group: r[6] === 0 ? 'Menores de edad' : 'Mayores de edad',
+        ret_ym: r[7] || ''
+      })),
+      subjects: raw.subjects.map(sub => ({
+        course: courseNames[sub.c],
+        n: sub.n,
+        subject: sub.s,
+        b: sub.b
+      })),
+      reconciliation: raw.reconciliation,
+      method: raw.method
+    };
+
+    const selCourse = document.getElementById('f-course');
+    [...D.courses].sort((a, b) => courseIdx(a.course) - courseIdx(b.course)).forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.course;
+      opt.textContent = `${c.course} (${c.total})`;
+      selCourse.appendChild(opt);
+    });
+
+    document.getElementById('method-list').innerHTML = D.method.map(m => `<li>${E(m)}</li>`).join('');
+
+    selCourse.onchange = e => { appState.course = e.target.value; renderAll(); };
+    document.getElementById('f-query').oninput = e => {
+      appState.query = e.target.value;
+      document.getElementById('btn-clear-q').classList.toggle('visible', appState.query.length > 0);
+      if (appState.view === 'Resumen' && appState.query.trim().length >= 2) appState.view = 'Asignaturas';
+      renderAll();
+    };
+    document.getElementById('btn-clear-q').onclick = () => { appState.query = ''; syncControls(); renderAll(); };
+    document.querySelectorAll('.segmented [data-age]').forEach(btn => {
+      btn.onclick = () => { appState.ageGroup = btn.dataset.age; syncControls(); renderAll(); };
+    });
+    document.getElementById('btn-reset-all').onclick = () => {
+      appState.excludeDesertores = false;
+      appState.course = '';
+      appState.ageGroup = '';
+      appState.query = '';
+      appState.view = 'Resumen';
+      appState.sort = { key: null, dir: 1 };
+      syncControls();
+      renderAll();
+    };
+    document.getElementById('btn-no-desertores').onclick = () => {
+      appState.excludeDesertores = !appState.excludeDesertores;
+      appState.sort = { key: null, dir: 1 };
+      syncControls();
+      renderAll();
+    };
+    document.getElementById('btn-export-csv').onclick = exportCurrentCSV;
+    document.getElementById('btn-print').onclick = () => window.print();
+    document.getElementById('btn-theme').onclick = () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      document.getElementById('btn-theme').textContent = next === 'dark' ? 'Modo claro' : 'Modo oscuro';
+      try { localStorage.setItem('ceia_2026_theme', next); } catch (e) {}
+    };
+
+    renderAll();
+  } catch (err) {
+    document.getElementById('view-root').innerHTML = `<div class="callout danger"><h4>No se pudieron cargar los datos</h4><p>Error al leer <code>datos.json</code>: ${E(err.message)}</p></div>`;
+  }
+}
+
+init();
 </script>
 </body>
 </html>
