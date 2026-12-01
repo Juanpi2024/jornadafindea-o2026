@@ -273,13 +273,14 @@ const NOTA_PARTE = {
   '3 · Del caso a la alerta temprana': `<div class="solicita">
     <p class="sqk">De los datos al acompañamiento</p>
     <p>Conecta el caso que acabas de recorrer con un acuerdo simple y viable desde marzo 2027:
-      qué señal miramos en SAAT, cada cuánto tiempo y cómo activamos el apoyo.</p>,
+      qué señal miramos en SAAT, cada cuánto tiempo y cómo activamos el apoyo.</p>
+  </div>`,
   '1 · Propuesta 2027 para Auxiliares de Servicio': `<div class="solicita">
     <p class="sqk">Módulo en co-diseño para 2027</p>
     <p>Queremos escuchar tu opinión sobre crear en SAAT una <b>Bitácora Visual de Espacios y Resguardo</b>
       (subir fotos con fecha y hora de cómo encuentras o entregas baños, salas, comedor o talleres) para
       <b>blindar tu trabajo</b> y respaldar avisos de mantención.</p>
-  </div>`
+
   </div>`
 };
 
