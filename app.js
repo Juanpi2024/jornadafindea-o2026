@@ -11,6 +11,8 @@ const API_SUG = 'https://igmmdzrumksuuueqtnex.supabase.co/functions/v1/sugerenci
 const MAX_PALABRAS = 2000;
 const VIDEO_PEI = 'LKYhcTNcrFo';   // resumen del PEI en video
 
+const VIDEO_SAAT = 'RDNitR5rfTo';  // video resumen del SAAT
+
 /* Videos de apoyo que viven en el propio sitio. Verticales, cortos: se ven
    bien en el teléfono, que es donde muchos van a entrar. */
 const APOYO = [
@@ -1126,6 +1128,8 @@ function verJornada(j) {
 
   if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
          $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaSaat();
+         activarVideos('#jDosier');
+
 
   }
 
@@ -2514,7 +2518,7 @@ function activarVideos(raiz) {
       const d = document.createElement('div');
       d.className = 'lienzo';
       d.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0"
-        title="Video del PEI" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+        title="${esc(b.getAttribute('aria-label') || 'Video de apoyo')}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
       b.replaceWith(d);
     }, {once:true}));
 }
@@ -2757,8 +2761,27 @@ function vistaPreviaSaat() {
         </span>
       </a>
     </div>
+    
+      <section aria-label="Material de apoyo del SAAT" style="margin:0 0 14px">
+      <h3 class="hCons">Material de apoyo</h3>
+      <p class="muted" style="margin:0 0 10px">Video introductorio para recorrer el sistema SAAT antes o durante la jornada del miércoles 2 de diciembre.</p>
+      <div class="materiales" style="grid-template-columns:minmax(260px,380px)">
+        <div class="mini">
+          <button class="lienzo tapa" type="button" data-yt="${VIDEO_SAAT}"
+                  aria-label="Reproducir Video resumen del SAAT">
+            <img src="https://i.ytimg.com/vi/${VIDEO_SAAT}/hqdefault.jpg" alt="" loading="lazy">
+            <span class="play" aria-hidden="true">\u25b6</span><span class="dur">YouTube</span>
+          </button>
+          <span class="miniPie">
+            <b>Video resumen del SAAT</b>
+            <small>Recorrido en video por el sistema SAAT como apoyo para los talleres del miércoles 2 de diciembre · <a href="https://youtu.be/${VIDEO_SAAT}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></small>
+          </span>
+        </div>
+      </div>
+    </section>
+
     <div class="info" style="margin:0 0 10px">
-      <b>Recuerda:</b> SAAT funciona únicamente dentro de la red interna del establecimiento
+<b>Recuerda:</b> SAAT funciona únicamente dentro de la red interna del establecimiento
       (<code>http://192.168.100.3:8080/</code>). En este taller buscamos recoger tu experiencia real:
       <b>¿lo usas?, ¿te sirve?, ¿qué le falta? y ¿qué contribución le harías para 2027?</b>
     </div>
