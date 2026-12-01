@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluación Diagnóstica en EPJA · UTP · CEIA Parral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="diagnostico.css">
+</head>
+<body>
+  <div class="franja" aria-hidden="true"></div>
+
+  <nav class="salida" aria-label="Navegación Evaluación Diagnóstica">
+    <div class="salida-izq">
+      <a class="volverApp" href="../index.html#dia-diagnostico-dia-1">← Volver a la jornada</a>
+      <div class="nav-links">
+        <a href="#presentacion">1. Presentación (9 láminas)</a>
+        <a href="#practica">2. Quiz de apropiación</a>
+        <a href="#ruta">3. Ruta en 4 pasos</a>
+        <a href="#tabla-spec">4. Tabla de Especificaciones</a>
+      </div>
+    </div>
+    <div class="salida-der">
+      <button type="button" class="btn-print" onclick="window.print()">🖨️ Imprimir / PDF</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="caja">
+      <p class="eyebrow">Unidad Técnico-Pedagógica (UTP) · CEIA Juanita Zúñiga Fuentes · Parral · SLEP Los Álamos</p>
+      <h1>La Evaluación Diagnóstica en EPJA</h1>
+      <p class="lead">
+        Criterios técnicos, normativos y diseño para <strong>Formación General (HC)</strong> y
+        <strong>Formación Diferenciada Técnico-Profesional (Atención de Párvulos y Electricidad)</strong>.
+      </p>
+      <div class="hero-badges">
+        <span class="pill destacada">📑 9 láminas técnicas UTP</span>
+        <span class="pill">🎯 4 casos de apropiación docente</span>
+        <span class="pill">🛠️ Ruta en 4 pasos (HC y TP)</span>
+        <span class="pill">📋 Constructor de Tabla de Especificaciones</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- SECCIÓN 1: PRESENTACIÓN INTERACTIVA DE 9 DIAPOSITIVAS -->
+    <section class="card" id="presentacion">
+      <p class="sec-tag">Parte 1 · Material Técnico UTP</p>
+      <h2>Presentación interactiva: 9 láminas clave</h2>
+      <p class="muted">
+        Recorre las 9 diapositivas con los botones o con las flechas del teclado (← / →). También puedes desplegar todas a la vez para leer o imprimir.
+      </p>
+
+      <div class="deck-bar">
+        <div class="deck-dots" id="deckDots" aria-label="Ir a diapositiva"></div>
+        <div class="deck-ctrl">
+          <button type="button" class="btn" id="btnPrev">← Anterior</button>
+          <span id="deckPos" style="font-size:13.5px;font-weight:700;color:var(--diag-osc)">1 / 9</span>
+          <button type="button" class="btn pri" id="btnNext">Siguiente →</button>
+          <button type="button" class="btn" id="btnToggleTodas">Ver todas juntas</button>
+        </div>
+      </div>
+
+      <div class="slide-stage" id="deckStage">
+        <!-- Diapositiva 1 -->
+        <article class="slide slide-portada activa" data-slide="1">
+          <span class="slide-num">Diapositiva 1 · Portada</span>
+          <h3 style="color:#fff;font-size:clamp(24px,4vw,34px);margin:6px 0 10px">
+            La Evaluación Diagnóstica en EPJA:<br>Criterios Técnicos, Normativos y Diseño
+          </h3>
+          <p style="font-size:17px;color:#DCE9F8;margin:0 0 22px;max-width:680px">
+            Orientaciones para Formación General y Formación Diferenciada Técnico-Profesional
+          </p>
+          <p style="font-size:13.5px;color:#FFF799;font-weight:700;margin:0">
+            Unidad Técnico-Pedagógica (UTP) — CEIA Juanita Zúñiga Fuentes | SLEP Los Álamos
+          </p>
+        </article>
+
+        <!-- Diapositiva 2 -->
+        <article class="slide" data-slide="2">
+          <span class="slide-num">Diapositiva 2 de 9</span>
+          <h3>¿Qué es y cuál es su sentido en EPJA?</h3>
+          <p class="idea-fuerza">
+            Una instancia evaluativa de propósito formativo que levanta evidencia sobre aprendizajes previos y disposición hacia el aprendizaje al iniciar un nuevo proceso, unidad o módulo.
+          </p>
+          <div class="grid-3">
+            <div class="sub-card">
+              <h4>🎯 Finalidad pedagógica</h4>
+              <p>Revisar la enseñanza y ajustar estrategias para dar continuidad a la trayectoria educativa proyectándola hacia las metas del nuevo periodo.</p>
+            </div>
+            <div class="sub-card">
+              <h4>🧭 Carácter no calificado</h4>
+              <p>Se sugiere utilizar <strong>escalas conceptuales o simbólicas</strong> en lugar de notas numéricas para reforzar su sentido formativo.</p>
+            </div>
+            <div class="sub-card">
+              <h4>⚖️ Respaldo normativo EPJA</h4>
+              <p>Regulada por el <strong>Decreto Exento N° 2169/2007</strong> (conductas de entrada, prerrequisitos y necesidades de apoyo) y articulada con el <strong>DS N° 10/2022</strong> y <strong>Decreto N° 136</strong> (reconocimiento de aprendizajes previos y trayectorias vitales/laborales).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Diapositiva 3 -->
+        <article class="slide" data-slide="3">
+          <span class="slide-num">Diapositiva 3 de 9</span>
+          <h3>¿Cuándo se utiliza la Evaluación Diagnóstica?</h3>
+          <p class="idea-fuerza">
+            Su pertinencia no se limita exclusivamente al inicio del año escolar; acompaña toda la trayectoria de aprendizaje.
+          </p>
+          <div class="grid-2">
+            <div class="sub-card">
+              <h4>📅 Inicio de año escolar</h4>
+              <p>Para levantar el estado base de <strong>aprendizajes nucleares del nivel anterior</strong> y detectar brechas prioritarias antes de avanzar.</p>
+            </div>
+            <div class="sub-card">
+              <h4>🔄 Inicio de cada unidad, trimestre, semestre o módulo</h4>
+              <p>Cada vez que se requiera explorar qué saben, recuerdan o asocian los estudiantes respecto a nuevas temáticas o competencias técnicas.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Diapositiva 4 -->
+        <article class="slide" data-slide="4">
+          <span class="slide-num">Diapositiva 4 de 9</span>
+          <h3>Estructura Recomendada (Formación General)</h3>
+          <p class="idea-fuerza">
+            Evaluar los aprendizajes nucleares imprescindibles del nivel anterior, evitando medir contenidos nuevos no abordados.
+          </p>
+          <div class="prop-bar" aria-label="Proporción sugerida">
+            <span style="width:75%;background:#14496A">70–80 % Nucleares previos</span>
+            <span style="width:17.5%;background:#0F8A5F">15–20 % Transv.</span>
+            <span style="width:7.5%;background:#C77A00">5–10 %</span>
+          </div>
+          <div class="tabla-wrap">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Dimensión a evaluar</th>
+                  <th>Proporción sugerida</th>
+                  <th>Propósito pedagógico</th>
+                  <th>Nivel Taxonómico (Bloom)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Aprendizajes Nucleares del nivel anterior (Prerrequisitos)</strong></td>
+                  <td><span class="tag-pct">70 % – 80 %</span></td>
+                  <td>Verificar el dominio de los 3 a 5 Objetivos de Aprendizaje (OA) imprescindibles del nivel previo sin los cuales no se puede avanzar.</td>
+                  <td>Recordar, Comprender y Aplicar.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Habilidades Transversales de la asignatura</strong></td>
+                  <td><span class="tag-pct">15 % – 20 %</span></td>
+                  <td>Medir destrezas disciplinares aplicadas (comprensión lectora, resolución de problemas, análisis de fuentes o método científico) en contextos cercanos.</td>
+                  <td>Analizar y Evaluar (nivel inicial).</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Exploración de ideas previas (Anclaje)</strong></td>
+                  <td><span class="tag-pct">5 % – 10 %</span></td>
+                  <td>Detectar nociones intuitivas o concepciones erróneas sobre la primera unidad del año en curso, sin exigir dominio técnico.</td>
+                  <td>Comprender (nivel intuitivo).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Diapositiva 5 -->
+        <article class="slide" data-slide="5">
+          <span class="slide-num">Diapositiva 5 de 9 · Especialidades CEIA Parral</span>
+          <h3>Los 4 Pilares del Diagnóstico en Módulos TP (sin módulos previos)</h3>
+          <p class="idea-fuerza">
+            Cuando no existe continuidad de módulos técnicos anteriores, se diagnostican prerrequisitos instrumentales, saberes de experiencia y competencias transversales (OAG).
+          </p>
+          <div class="tabla-wrap">
+            <table class="tabla">
+              <thead>
+                <tr>
+                  <th>Dimensión</th>
+                  <th>Qué mide exactamente</th>
+                  <th>Ejemplo en Atención de Párvulos</th>
+                  <th>Ejemplo en Electricidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Prerrequisitos de Formación General</strong></td>
+                  <td>Habilidades instrumentales básicas de Lenguaje, Matemática o Ciencias indispensables para operar en el taller.</td>
+                  <td>Comprensión lectora literal e inferencial de instrucciones breves, protocolos de higiene o cuentos infantiles.</td>
+                  <td>Operatoria básica (decimales, fracciones, regla de tres), conversión de unidades (mm, cm, m) y despeje simple de fórmulas.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Saberes Previos y Experiencia Laboral / Cotidiana</strong></td>
+                  <td>Conocimientos adquiridos por experiencia de vida, crianza, oficios informales o sentido común técnico (clave en EPJA).</td>
+                  <td>Nociones básicas sobre cuidado, alimentación, juego seguro o detección de riesgos domésticos con niños.</td>
+                  <td>Identificación de herramientas manuales básicas, tipos de enchufes/cables domésticos o normas elementales de seguridad eléctrica en el hogar.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Habilidades Blandas y Actitudinales (OAG)</strong></td>
+                  <td>Disposición al trabajo colaborativo, seguimiento de protocolos de seguridad, empatía y resolución de conflictos.</td>
+                  <td>Análisis de un caso breve sobre empatía, paciencia o manejo de una rabieta infantil.</td>
+                  <td>Actitud frente a normas de prevención de riesgos (uso de EPP) y trabajo en equipo ante una falla.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Alfabetización Digital (TICs)</strong></td>
+                  <td>Manejo básico de herramientas digitales necesarias para buscar información, registrar datos o usar software del rubro.</td>
+                  <td>Uso básico de procesador de textos, búsqueda de recursos educativos o comunicación digital formal.</td>
+                  <td>Lectura de fichas técnicas digitales, uso de calculadora científica o búsqueda de normativas (ej. pliegos SEC).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Diapositiva 6 -->
+        <article class="slide" data-slide="6">
+          <span class="slide-num">Diapositiva 6 de 9</span>
+          <h3>Instrumentos y Estrategias Diversificadas</h3>
+          <p class="idea-fuerza">
+            Seleccionar instrumentos variados, contextualizados y pertinentes a los OA y al perfil adulto.
+          </p>
+          <div class="grid-3">
+            <div class="sub-card">
+              <h4>👀 Interacción y monitoreo en aula</h4>
+              <p>Observación directa, diarios de campo, listas de cotejo, escalas de apreciación o de actitudes.</p>
+            </div>
+            <div class="sub-card">
+              <h4>✍️ Pruebas escritas acotadas</h4>
+              <p>Para conocimientos específicos de carácter estratégico y habilidades instrumentales (<strong>20 a 30 ítems</strong>).</p>
+            </div>
+            <div class="sub-card">
+              <h4>🧩 Problemas, casos o proyectos</h4>
+              <p>Escenarios situados del puesto de trabajo o vida cotidiana evaluados con rúbricas o escalas (<strong>40 % sugerido en TP</strong>).</p>
+            </div>
+            <div class="sub-card">
+              <h4>🛠️ Ensayos y tareas prácticas</h4>
+              <p>Ejercicios orales, técnicos, físicos o artísticos mediante listas de chequeo o rúbricas.</p>
+            </div>
+            <div class="sub-card">
+              <h4>💬 Pauta de saberes previos</h4>
+              <p>Encuesta o entrevista breve sobre oficios y trayectoria laboral previa (<strong>20 % sugerido en módulos TP</strong>).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Diapositiva 7 -->
+        <article class="slide" data-slide="7">
+          <span class="slide-num">Diapositiva 7 de 9</span>
+          <h3>Diseño Técnico y Accesibilidad (DUA en EPJA)</h3>
+          <p class="idea-fuerza">
+            Todo instrumento diagnóstico debe ser trazable mediante una Tabla de Especificaciones y accesible para todas las trayectorias educativas.
+          </p>
+          <div class="grid-2">
+            <div class="sub-card">
+              <h4>📐 Tabla de Especificaciones</h4>
+              <p>Vincula obligatoriamente cada ítem con:</p>
+              <ul>
+                <li><strong>OA previo o OAG</strong> de referencia.</li>
+                <li><strong>Indicador de evaluación</strong> y habilidad observable.</li>
+                <li><strong>Nivel cognitivo</strong> (Taxonomía de Bloom).</li>
+                <li><strong>Puntaje</strong> asignado.</li>
+              </ul>
+            </div>
+            <div class="sub-card">
+              <h4>♿ Diversificación y Accesibilidad (Ley N° 20.370 Art. 24 y Ley N° 20.422)</h4>
+              <ul>
+                <li>Instrucciones directas, lenguaje claro y tipografía legible.</li>
+                <li>Apoyos visuales (esquemas, imágenes de herramientas o casos situados).</li>
+                <li><strong>Pertinencia etaria y laboral</strong> (evitar materiales infantilizados).</li>
+                <li>Adecuaciones de acceso para NEE (tiempos flexibles, lectura mediada o formatos alternativos).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Diapositiva 8 -->
+        <article class="slide" data-slide="8">
+          <span class="slide-num">Diapositiva 8 de 9</span>
+          <h3>¿A qué procesos aporta? (De los datos a la acción)</h3>
+          <p class="idea-fuerza">
+            El diagnóstico solo cobra sentido cuando orienta la toma de decisiones en el aula y en la gestión institucional.
+          </p>
+          <div class="grid-2">
+            <div class="sub-card">
+              <h4>🏫 A nivel de Aula (Docentes)</h4>
+              <ul>
+                <li><strong>Ajustar planificación de enseñanza y evaluación:</strong> reorganizar trayectorias, estrategias formativas/sumativas, fases de nivelación (<strong>Unidad Cero si el logro es &lt; 60 %</strong>) o agrupamientos flexibles.</li>
+                <li><strong>Retroalimentación efectiva:</strong> entregar devoluciones claras a los estudiantes sobre su punto de partida y metas.</li>
+              </ul>
+            </div>
+            <div class="sub-card">
+              <h4>🏛️ A nivel Institucional (UTP y Comunidad)</h4>
+              <ul>
+                <li><strong>Deliberación docente y acompañamiento:</strong> definir apoyos colectivos por nivel/ciclo y ajustar Planes de Acompañamiento Individual para estudiantes con brechas o riesgo de repitencia.</li>
+                <li><strong>Gestión Pedagógica (PME):</strong> levantar insumos para el Plan de Mejoramiento Educativo, metas institucionales y socialización de trayectorias.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Diapositiva 9 -->
+        <article class="slide" data-slide="9">
+          <span class="slide-num">Diapositiva 9 de 9 · Referencias</span>
+          <h3>Referencias Normativas y Técnico-Pedagógicas</h3>
+          <div class="grid-2">
+            <div class="sub-card">
+              <h4>📜 Normativa EPJA y Currículum</h4>
+              <ul>
+                <li><strong>Decreto Exento N° 2169/2007:</strong> Reglamento de Evaluación y Promoción para Educación Básica y Media de Adultos (MINEDUC).</li>
+                <li><strong>DS N° 10/2022 y Decreto N° 136/2024–2025:</strong> Bases Curriculares EPJA (OAG y reconocimiento de aprendizajes previos).</li>
+                <li><strong>DS N° 257/2009:</strong> Marco Curricular EPJA.</li>
+              </ul>
+            </div>
+            <div class="sub-card">
+              <h4>📘 Orientaciones Evaluativas e Inclusión</h4>
+              <ul>
+                <li><strong>Cartilla N° 1 Evaluación Diagnóstica:</strong> <em>5 Preguntas clave para abordar el proceso</em> (UCE – MINEDUC, abril 2025) y Marco Técnico DIA (Agencia de Calidad).</li>
+                <li><strong>Ley N° 20.370 (Art. 24) y Ley N° 20.422:</strong> Diseño Universal y Accesibilidad.</li>
+                <li><strong>Taxonomía de Bloom revisada</strong> (Anderson &amp; Krathwohl, 2001).</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: ACTIVIDAD DE APROPIACIÓN (QUIZ DOCENTE — 4 CASOS) -->
+    <section class="card" id="practica">
+      <p class="sec-tag">Parte 2 · Actividad de Apropiación</p>
+      <h2>Quiz Docente: Identificando la habilidad a observar</h2>
+      <p class="muted">
+        Practica con los 4 casos oficiales de UTP (Formación General Humanista, Electricidad, Atención de Párvulos y Matemática). Recibirás retroalimentación inmediata según la Pauta de Corrección UTP.
+      </p>
+
+      <div id="quizCasos"></div>
+    </section>
+
+    <!-- SECCIÓN 3: RUTA DE ELABORACIÓN EN 4 PASOS -->
+    <section class="card" id="ruta">
+      <p class="sec-tag">Parte 3 · Actividad Formativa</p>
+      <h2>Ruta de Elaboración en 4 Pasos (HC y TP)</h2>
+      <p class="muted">
+        Diseña un instrumento diagnóstico trazable donde las <strong>habilidades</strong> sean el eje central que quedará consignado en el <strong>Libro de Clases</strong>.
+      </p>
+
+      <div class="tabla-wrap">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Paso</th>
+              <th>Acción Pedagógica</th>
+              <th>Enfoque en Formación General (HC)</th>
+              <th>Enfoque en Especialidades TP (Párvulos / Electricidad)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Seleccionar núcleo base</strong><br><small>(Diap. 4 y 5)</small></td>
+              <td>Definir entre 3 y 5 referentes previos imprescindibles (70–80 % del instrumento).</td>
+              <td>Seleccionar 3 a 5 OA nucleares del nivel anterior (Decreto 257 / Decreto 10) que actúan como prerrequisitos.</td>
+              <td>Cruzar prerrequisitos instrumentales (Lenguaje/Matemática aplicada) con saberes previos y OAG (Decreto 10/2022).</td>
+            </tr>
+            <tr>
+              <td><strong>2. Definir y redactar Habilidades</strong><br><small>(Para el Libro de Clases)</small></td>
+              <td>Traducir cada OA o competencia en habilidades observables (Taxonomía de Bloom) que se registrarán en el libro de clases.</td>
+              <td>Formular indicadores centrados en la habilidad (ej. <em>Inferir información implícita</em>, <em>Resolver problemas con ecuaciones lineales</em>, <em>Analizar fuentes históricas</em>).</td>
+              <td>Formular habilidades transversales y técnicas iniciales (ej. <em>Interpretar protocolos de seguridad</em>, <em>Aplicar conversión de unidades</em>, <em>Resolver contingencias de cuidado infantil</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>3. Diseñar ítems y situaciones</strong><br><small>(20–30 pts.)</small></td>
+              <td>Combinar formatos (V/F, alternativas, términos pareados, completación, desarrollo) asegurando DUA/NEE y pertinencia etaria.</td>
+              <td>70–80 % prerrequisitos + 15–20 % habilidades disciplinares + 5–10 % anclaje inicial (selección múltiple contextualizada + desarrollo breve).</td>
+              <td>40 % ejercicios instrumentales aplicados + 40 % estudio de casos del puesto de trabajo (rúbrica) + 20 % pauta de saberes previos.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Tabla de Especificaciones y Registro</strong></td>
+              <td>Garantizar coherencia entre lo evaluado, la tabulación y el registro administrativo.</td>
+              <td>Consignar: OA previo + Habilidad + Indicador + Ítem, dejando declarada la habilidad exacta para transcribir al Libro de Clases.</td>
+              <td>Consignar: Competencia/OAG + Habilidad + Indicador + Ítem, registrando en el Libro de Clases las habilidades diagnosticadas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="info">
+        <strong>Producto esperado de la jornada:</strong> Cada docente entrega a UTP el diagnóstico creado junto con la <b>Tabla de Especificaciones Diagnóstica</b> con el listado de habilidades priorizadas listas para su aplicación y posterior registro en el Libro de Clases.
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONSTRUCTOR INTERACTIVO DE TABLA DE ESPECIFICACIONES -->
+    <section class="card" id="tabla-spec">
+      <p class="sec-tag">Parte 4 · Herramienta de trabajo imprimible</p>
+      <h2>Borrador de Tabla de Especificaciones Diagnóstica</h2>
+      <p class="muted">
+        Completa tu borrador directamente aquí (se guarda en este navegador) y presiona <strong>Imprimir / Guardar PDF</strong> para entregarlo a UTP junto a tu instrumento.
+      </p>
+
+      <div class="spec-meta">
+        <label>Docente<input type="text" class="in-txt" id="spDocente" placeholder="Tu nombre"></label>
+        <label>Asignatura o Módulo TP<input type="text" class="in-txt" id="spAsig" placeholder="Ej. Matemática / Atención de Párvulos"></label>
+        <label>Nivel / Curso<input type="text" class="in-txt" id="spCurso" placeholder="Ej. 1° y 2° Medio HC / 3° TP"></label>
+        <label>Modalidad
+          <select class="in-sel" id="spMod">
+            <option>Formación General (HC)</option>
+            <option>TP Atención de Párvulos</option>
+            <option>TP Electricidad</option>
+            <option>Apoyo PIE / UTP</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tabla-wrap">
+        <table class="tabla spec-table">
+          <thead>
+            <tr>
+              <th style="width:18%">OA previo / OAG</th>
+              <th style="width:26%">Habilidad (Libro de Clases)</th>
+              <th style="width:26%">Indicador de evaluación</th>
+              <th style="width:16%">Nivel Bloom</th>
+              <th style="width:14%">Ítems / Pts.</th>
+            </tr>
+          </thead>
+          <tbody id="specBody"></tbody>
+        </table>
+      </div>
+
+      <div class="deck-ctrl no-print" style="margin-top:12px">
+        <button type="button" class="btn" id="btnAddRow">+ Agregar fila</button>
+        <button type="button" class="btn pri" onclick="window.print()">🖨️ Imprimir / Guardar PDF para UTP</button>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div>
+        <h2>¿Listo/a para responder tu dosier del día?</h2>
+        <p>
+          Vuelve a la jornada del Martes 15 de diciembre para completar el análisis interactivo de habilidades y dejar registradas tus prioridades diagnósticas y plan de acción ante resultados &lt; 60 %.
+        </p>
+      </div>
+      <a class="btn-cta" href="../index.html#dia-diagnostico-dia-1">Ir al taller de Diagnóstico →</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    APP CEIA 2027 · Evaluación Diagnóstica en EPJA · Unidad Técnico-Pedagógica (UTP) · CEIA Juanita Zúñiga Fuentes · Parral
+  </footer>
+
+  <script src="diagnostico.js"></script>
+</body>
+</html>
