@@ -791,8 +791,65 @@ footer.pie {
   color: var(--tinta3);
 }
 
+/* Prototipo Bitácora Visual Auxiliares 2027 */
+.rol-box {
+  background: #F6FAFD;
+  border: 1px solid var(--borde);
+  border-radius: 13px;
+  padding: 18px;
+}
+.rol-box h3 { margin: 0 0 6px; color: var(--tinta); }
+.rol-list {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+  color: var(--tinta2);
+}
+.aux-evidencia {
+  background: var(--saat-card);
+  border: 1px solid #2B5298;
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.25fr;
+  gap: 14px;
+  align-items: center;
+}
+.aux-foto-sim {
+  background: linear-gradient(135deg, #0A1D3E, #123659);
+  border: 1px dashed #60A5FA;
+  border-radius: 10px;
+  padding: 18px 12px;
+  text-align: center;
+}
+.aux-foto-ico { font-size: 36px; display: block; margin-bottom: 6px; }
+.aux-sello {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #34D399;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+}
+.aux-sello.alerta {
+  background: rgba(245, 158, 11, 0.2);
+  color: #FDE047;
+  border-color: rgba(245, 158, 11, 0.5);
+}
+.aux-sello.falla {
+  background: rgba(239, 68, 68, 0.2);
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
 @media (max-width: 780px) {
-  .login-grid, .dos-col, .perfil-grid { grid-template-columns: 1fr; }
+  .login-grid, .dos-col, .perfil-grid, .aux-evidencia { grid-template-columns: 1fr; }
   .card { padding: 18px; }
   .saat-body { padding: 14px; }
 }
