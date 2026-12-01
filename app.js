@@ -257,7 +257,8 @@ const NOTA_PARTE = {
     <p class="sqk">Las mismas preguntas para los seis perfiles</p>
     <p>Este bloque no evalúa a nadie ni revisa si cumpliste tus funciones. Busca <b>dibujar el mapa</b>:
       qué te toca a ti, qué le pasas a otro y dónde ese camino no está claro.
-      Lo responden las seis funciones del establecimiento, dirección incluida.</p>,
+      Lo responden las seis funciones del establecimiento, dirección incluida.</p>
+    </div>`,
   '1 · Uso real y utilidad de SAAT': `<div class="solicita">
     <p class="sqk">Diagnóstico honesto de uso</p>
     <p>El <b>Sistema de Alerta y Acompañamiento Temprano (SAAT)</b> es una plataforma propia del CEIA
@@ -273,7 +274,6 @@ const NOTA_PARTE = {
     <p class="sqk">De los datos al acompañamiento</p>
     <p>Conecta el caso que acabas de recorrer con un acuerdo simple y viable desde marzo 2027:
       qué señal miramos en SAAT, cada cuánto tiempo y cómo activamos el apoyo.</p>
-  </div>`
   </div>`
 };
 
