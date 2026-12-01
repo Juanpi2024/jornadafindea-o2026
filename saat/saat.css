@@ -299,6 +299,20 @@ main.contenedor {
   box-shadow: 0 4px 12px rgba(14, 110, 117, 0.25);
 }
 
+.tab-btn.tab-demo { border-color: #C79400; background: #FFFBEB; color: #5C3D00; }
+.tab-btn.tab-demo:hover { background: #FEF3C7; border-color: #A16207; }
+.tab-btn.tab-demo.activo { background: #B45309; border-color: #92400E; color: #fff; }
+.aux-demo-banner {
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  border-left: 4px solid #FACC15;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: #FEF9C3;
+}
+
 /* Recreación fiel de pantallas SAAT (contenedor oscuro) */
 .saat-frame {
   background: var(--saat-bg);
