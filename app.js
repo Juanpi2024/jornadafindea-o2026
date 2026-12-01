@@ -1126,10 +1126,10 @@ function verJornada(j) {
     $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaEvaluacion();
   }
 
-  if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
-         $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaSaat();
-         activarVideos('#jDosier');
-
+    if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
+    const rolSaat = saatSubRol(app.datos && app.datos.nombre, pf && pf.id);
+    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaSaat({ rolSaat, perfilId: pf && pf.id });
+    activarVideos('#jDosier');
 
   }
 
@@ -2682,7 +2682,7 @@ const CASOS_SAAT_EXTRA = {
     titulo: 'Bitácora visual de resguardo: baños, salas y comedor entre turnos',
     ficha: 'Caso ficticio pensado para auxiliares de servicio. Recorre un día normal entre jornada mañana, tarde y noche para evaluar si un módulo de fotos con fecha y hora en SAAT serviría para blindar tu trabajo y agilizar mantención.',
     imagen: 'saat/caso-banner.svg', imagenAlt: 'Sistema SAAT — Propuesta Bitácora Visual Auxiliares',
-    fuenteTxt: 'Ver prototipo visual para Auxiliares', fuenteUrl: 'saat/index.html#perfiles',
+        fuenteTxt: 'Abrir Apéndice en evaluación (Auxiliares) ↗', fuenteUrl: 'saat/index.html?apendice=auxiliares',
     resultado: 'Este caso busca co-diseñar con los auxiliares un posible módulo SAAT 2027 de Bitácora Visual de Espacios y Resguardo: simple, rápido y útil para respaldar su trabajo diario y canalizar mantención.',
     hitos: [
       { cuando: '07:45 · Entrega inicial', nivel: 'bien', que: 'Al comenzar la jornada, dejas los baños y el comedor impecables antes del ingreso de estudiantes. Hoy ese trabajo no deja ningún registro visual: solo se nota cuando algo falla.', datos: [{ k: 'Dependencias listas', v: 'Baños, salas y comedor', pct: 100 }, { k: 'Respaldo actual', v: 'Ninguno (solo palabra)', pct: 10 }], quien: 'Con un módulo de Bitácora Visual en SAAT bastaría 1 foto rápida con fecha y hora automática para dejar constancia de cómo se entregó el espacio.', oportunidad: '¿Te daría tranquilidad poder dejar una foto de respaldo al entregar o cerrar tu turno?' },
@@ -2725,12 +2725,27 @@ function casoSaatDe(nombre) {
   return CASOS_SAAT_EXTRA[rol] || null;
 }
 
-function vistaPreviaSaat() {
+function vistaPreviaSaat(opc) {
+  const rolSaat = opc && opc.rolSaat;
+  const perfilId = opc && opc.perfilId;
+  const esAux = rolSaat === 'aux';
+  const esDir = !esAux && perfilId === 'direccion';
+  const urlGuia = esAux ? 'saat/index.html?apendice=auxiliares' : 'saat/index.html';
+  const avisoAux = esAux
+    ? `<div class="info" style="margin:0 0 12px;border-color:#F59E0B;background:#FFFBEB">
+        <b>Apéndice al SAAT en evaluación (Auxiliares de Servicio):</b> Al igual que el SAAT ha ido incorporando módulos administrativos, reglamentos y planificadores, preparamos una propuesta en demo para que tu equipo la evalúe, valide y opine si resulta útil para respaldar su trabajo diario.<br>
+        <a class="btn" style="margin-top:8px;display:inline-flex" href="saat/index.html?apendice=auxiliares" target="_blank" rel="noopener">Abrir Guía SAAT + Apéndice en evaluación (Auxiliares) ↗</a>
+      </div>`
+    : '';
+  const linkDir = esDir
+    ? `\n      <a href="saat/index.html?apendice=auxiliares" target="_blank" rel="noopener">Revisar apéndice en evaluación: Propuesta Auxiliares ↗</a>`
+    : '';
   return `<p class="muted">Conoce el <b>Sistema de Alerta y Acompañamiento Temprano (SAAT)</b>, desarrollado por el
       CEIA a través del ingeniero informático <b>Daniel Scarlazzetta</b>. Recorre la guía visual interactiva con
       ejemplos ficticios antes de responder el taller y el caso.</p>
+        ${avisoAux}
     <div class="materiales destacada" style="margin-bottom:14px">
-      <a class="mini" href="saat/index.html" target="_blank" rel="noopener" aria-label="Abrir guía visual interactiva de SAAT para docentes">
+      <a class="mini" href="${urlGuia}" target="_blank" rel="noopener" aria-label="Abrir guía visual interactiva de SAAT">
         <span class="lienzo">
           <span class="lam" style="background:linear-gradient(135deg,#071936 0%,#0C2D57 52%,#0E6E75 100%)">
             <span class="lamTag">Sistema SAAT v1.0 · Manual docente visual</span>
@@ -2786,7 +2801,7 @@ function vistaPreviaSaat() {
       <b>¿lo usas?, ¿te sirve?, ¿qué le falta? y ¿qué contribución le harías para 2027?</b>
     </div>
     <div class="rice-part-links">
-      <a href="saat/index.html#perfiles" target="_blank" rel="noopener">Guía por función y Auxiliares</a>
+            <a href="${esAux ? 'saat/index.html?apendice=auxiliares' : 'saat/index.html#perfiles'}" target="_blank" rel="noopener">Guía por función</a>${linkDir}
       <a href="saat/index.html#acceso" target="_blank" rel="noopener">Acceso y clave</a>
       <a href="saat/index.html#modulos" target="_blank" rel="noopener">Explorar los 6 módulos</a>
       
