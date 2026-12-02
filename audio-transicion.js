@@ -31,15 +31,15 @@
   const start = document.createElement('button');
   start.type = 'button'; start.id = 'iniciarAudio';
   start.className = 'primary';
-  start.style.cssText = 'background:#176f6e;color:white;font:inherit;font-weight:bold;border:0;border-radius:8px;padding:14px 20px;cursor:pointer';
+  start.style.cssText = 'background:#015EA9;color:#FFFFFF;font:inherit;font-weight:700;border:0;border-radius:999px;padding:13px 22px;cursor:pointer;box-shadow:0 8px 20px -10px rgba(1,94,169,.85)';
   start.textContent = '▶ Iniciar presentación con audio';
   const note = document.createElement('span');
   note.textContent = 'Haz clic una vez. Las láminas y el audio continuarán automáticamente.';
-  note.style.cssText = 'font-size:14px;line-height:1.5';
+  note.style.cssText = 'font-size:14px;line-height:1.5;color:#2D4A66';
   const direct = document.createElement('a');
   direct.id = 'audioDirecto'; direct.target = '_blank'; direct.rel = 'noopener';
   direct.textContent = 'Abrir audio de esta lámina ↗';
-  direct.style.cssText = 'font-size:14px;color:#176f6e;text-decoration:underline';
+  direct.style.cssText = 'font-size:14px;font-weight:600;color:#015EA9;text-decoration:underline;text-underline-offset:2px';
   function updateDirect() { direct.href = media.currentSrc || media.src; }
   startBox.append(start, note, direct); media.before(startBox); updateDirect();
   media.addEventListener('loadstart', updateDirect);

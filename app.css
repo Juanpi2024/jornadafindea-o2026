@@ -787,3 +787,304 @@ a.dia.jor.trancada:hover{border-color:var(--azul);background:#C3DCF1}
 .vf.bloq .vfops label{opacity:.5;cursor:default}
 .vf.bloq .vfops label:has(input:checked){opacity:1;font-weight:600}
 .vf.bloq .vfr::after{content:" · respuesta registrada, no se puede cambiar";color:var(--tinta3);font-weight:400}
+
+
+/* ====================================================================
+   REDISEÑO VISUAL PRO · CEIA PARRAL (01-dic-2026)
+   Más redondeado, mejor contraste WCAG AA/AAA, elevación suave
+   y tres estados automáticos de color según el avance de días.
+   ==================================================================== */
+:root{
+  --azul:#015EA9;
+  --azul-osc:#01457D;
+  --azul-hover:#016CC2;
+  --azul-suave:#EBF4FC;
+  --azul-borde:rgba(1,94,169,.24);
+  --amarillo:#FFF00F;
+  --oro:#B88200;
+  --fondo:#F2F6FA;
+  --panel:#FFFFFF;
+  --superficie:#F7FAFD;
+  --borde:#D8E4F0;
+  --borde-fuerte:#BDD0E4;
+  --borde-suave:rgba(13,37,61,.08);
+  --tinta:#0D253D;
+  --tinta2:#2D4A66;
+  --tinta3:#48627A;
+  --verde:#0E8259;
+  --verde-tx:#096144;
+  --verde-suave:#E8F6F0;
+  --ambar:#C47600;
+  --ambar-tx:#804B00;
+  --ambar-suave:#FFF6E5;
+  --rojo:#C62828;
+  --rojo-tx:#9B1C1C;
+  --rojo-suave:#FDECEC;
+  --r-xl:24px;
+  --r-lg:18px;
+  --r-md:14px;
+  --r-pill:999px;
+  --sombra-card:0 1px 2px rgba(13,37,61,.04),0 14px 32px -18px rgba(13,37,61,.12);
+  --sombra-hover:0 4px 12px rgba(13,37,61,.06),0 16px 34px -14px rgba(1,94,169,.18);
+  --sombra-flota:0 18px 46px -10px rgba(13,37,61,.24),0 4px 12px rgba(13,37,61,.08);
+}
+
+body{
+  background:var(--fondo);
+  color:var(--tinta);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  background:
+    radial-gradient(960px 580px at 8% -6%,rgba(1,94,169,.08),transparent 62%),
+    radial-gradient(760px 500px at 95% 2%,rgba(255,240,15,.11),transparent 58%);
+}
+main{max-width:1080px;padding:24px 18px 80px}
+h1,h2,h3{color:var(--tinta)}
+h1{letter-spacing:-.025em;font-weight:800}
+
+/* Cabecera */
+header.top{
+  border-bottom:1px solid var(--borde-suave);
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 rgba(13,37,61,.04),0 10px 28px -18px rgba(13,37,61,.14);
+}
+header.top::before{
+  height:4px;
+  background:linear-gradient(90deg,var(--azul) 0 68%,var(--amarillo) 68% 100%);
+}
+header.top .in{max-width:1080px;padding:13px 18px}
+.marca{background:none;-webkit-text-fill-color:var(--tinta);color:var(--tinta)}
+.marca .logo{border-radius:8px}
+.marca small{font-size:12px;color:var(--tinta3)}
+
+/* Tarjetas */
+.card{
+  border:1px solid var(--borde-suave);
+  border-radius:var(--r-xl);
+  padding:24px;
+  margin-bottom:18px;
+  box-shadow:var(--sombra-card);
+}
+.card>h2{padding-left:14px}
+.card>h2::before,.subt::before{width:4px}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;color:var(--azul)}
+.lead{color:var(--tinta2);font-size:15.5px}
+.muted{color:var(--tinta3)}
+
+/* Inputs y botones con contraste sólido */
+input.in,textarea.in,select.in{
+  padding:13px 16px;border-radius:var(--r-md);border:1.5px solid var(--borde);
+  transition:border-color .15s,box-shadow .15s;
+}
+input.in:hover,textarea.in:hover,select.in:hover{border-color:var(--borde-fuerte)}
+input.in:focus,textarea.in:focus,select.in:focus{border-color:var(--azul);box-shadow:0 0 0 4px rgba(1,94,169,.14)}
+
+.btn{
+  padding:11px 22px;border-radius:var(--r-pill);
+  border:1.5px solid var(--borde-fuerte);background:#FFFFFF;color:var(--tinta);
+  box-shadow:0 1px 2px rgba(13,37,61,.05);
+}
+.btn:hover{
+  background:var(--azul-suave);border-color:var(--azul);color:var(--azul-osc);
+  box-shadow:0 4px 12px -4px rgba(1,94,169,.22);
+}
+.btn.pri{
+  background:var(--azul);border-color:var(--azul);color:#FFFFFF;font-weight:700;
+  box-shadow:0 8px 20px -10px rgba(1,94,169,.85);
+}
+.btn.pri:hover{
+  background:var(--azul-hover);border-color:var(--azul-hover);color:#FFFFFF;
+  box-shadow:0 12px 24px -10px rgba(1,94,169,.95);
+}
+.btn.sm{min-height:38px;padding:7px 16px;font-size:13px}
+
+/* Alertas y bloques editoriales */
+.err{background:var(--rojo-suave);border:1px solid rgba(198,40,40,.35);border-left:4px solid var(--rojo);color:var(--rojo-tx);border-radius:var(--r-md);padding:12px 16px}
+.aviso{background:var(--ambar-suave);border:1px solid rgba(196,118,0,.32);border-left:4px solid var(--oro);color:#593800;border-radius:var(--r-md);padding:13px 16px}
+.aviso b{color:#6E4300}
+.info{background:var(--azul-suave);border:1px solid var(--azul-borde);border-left:4px solid var(--azul);color:var(--tinta);border-radius:var(--r-md);padding:13px 16px}
+.mcObj,.mcCrit,.mcFin,.presenAviso{border-left-width:4px;border-radius:var(--r-md);padding:14px 18px}
+.mcObj{background:var(--superficie);border:1px solid #DCE7F2;border-left:4px solid var(--azul)}
+.mcCrit{background:var(--ambar-suave);border:1px solid rgba(196,118,0,.28);border-left:4px solid var(--ambar)}
+.mcFin{background:var(--verde-suave);border:1px solid rgba(14,130,89,.28);border-left:4px solid var(--verde)}
+
+/* Estadística, tutorial, buzón, fichas y ronda */
+.estad{border-radius:var(--r-xl);border:1px solid var(--azul-borde);background:linear-gradient(115deg,#EAF4FC 0%,#F5FBF8 100%);box-shadow:var(--sombra-card)}
+.estad:hover{transform:translateY(-2px);box-shadow:var(--sombra-hover)}
+.estad .estadIco{border-radius:16px;border-color:var(--borde-suave)}
+.estad .estadGo{border-radius:var(--r-pill);padding:9px 18px;border:1.5px solid var(--azul-borde);background:#FFFFFF}
+.tutorial .lienzo{border-radius:var(--r-lg)}
+.buzonIco{border-radius:50%;background:var(--azul-suave)}
+.sug{border-radius:var(--r-md);border-color:var(--borde)}
+.fichaCaso{border-radius:var(--r-xl);border-color:var(--borde);box-shadow:var(--sombra-card)}
+.fcReto{border-radius:var(--r-md);background:var(--ambar-suave)}
+.ronda{border-radius:var(--r-lg);background:var(--azul-suave);border:1.5px solid var(--azul)}
+.vf{border-radius:var(--r-md);padding:15px 17px}
+.vf.bien{background:var(--verde-suave);border-color:rgba(14,130,89,.45)}
+.vf.mal{background:var(--ambar-suave);border-color:rgba(196,118,0,.45)}
+
+/* Miniaturas con contraste corregido (texto blanco sobre gradiente azul) */
+.mini{border-radius:var(--r-lg);border:1px solid var(--borde);background:#FFFFFF;box-shadow:0 2px 8px -4px rgba(13,37,61,.09)}
+.mini:hover{border-color:var(--azul);transform:translateY(-3px);box-shadow:var(--sombra-hover)}
+.mini .lienzo{background:linear-gradient(135deg,#01457D 0%,#015EA9 58%,#0D7A67 100%)}
+.lamTag{color:rgba(255,255,255,.84);font-size:10.5px}
+.lamTit{color:#FFFFFF;text-shadow:0 2px 12px rgba(9,28,48,.28)}
+.lamSub{color:rgba(255,255,255,.92);border-left:3px solid var(--amarillo);padding-left:10px}
+.mini .dur{border-radius:var(--r-pill);padding:3px 9px}
+.miniPie{background:#FFFFFF;border-top:1px solid #EAF0F6;padding:13px 16px 15px}
+.miniPie b{color:var(--tinta)}
+.rice-cover{border-radius:16px;border-top:5px solid var(--azul)}
+.rice-cover-tag{color:var(--azul)}
+.rice-cover-play{background:var(--azul)}
+.rice-part-links a{border-radius:var(--r-pill);padding:8px 15px;background:#FFFFFF;border:1.5px solid var(--borde-fuerte);color:var(--azul-osc)}
+.rice-part-links a:hover{background:var(--azul-suave);border-color:var(--azul)}
+
+/* Nómina más redondeada y legible */
+.nomina{gap:10px}
+.fn{padding:12px 14px;border-radius:var(--r-md);border:1.5px solid #E1EBF4;min-height:60px;box-shadow:0 1px 2px rgba(13,37,61,.03)}
+.fn:hover,.fn:focus-visible{border-color:var(--azul);background:var(--azul-suave);transform:translateY(-1px)}
+.fn .ini{width:36px;height:36px;border-radius:50%;font-size:12.5px;background:#E4EFFA;color:var(--azul-osc)}
+.fn.ok .ini{background:#D5F1E5;color:var(--verde-tx)}
+.fn .n b{font-size:13.5px;font-weight:700;color:var(--tinta)}
+.fn .n small{font-size:11.5px;color:var(--tinta3)}
+.fn .mk{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--verde-suave);font-size:14px}
+.fn:not(.ok) .mk{background:var(--superficie);color:var(--tinta3)}
+
+/* Preguntas, perfil y tutor */
+fieldset.q{border:1.5px solid #DCE7F2;border-radius:var(--r-lg);background:var(--superficie);padding:18px 20px}
+fieldset.q legend{padding:4px 12px;font-size:11px;color:var(--azul-osc);background:var(--azul-suave);border-color:var(--azul-borde)}
+.enun .qn{width:28px;height:28px;border-radius:50%;color:#FFFFFF}
+.escala label span,.ops label span,.ops.multi label.mx,.opc{border-radius:var(--r-md);border-width:1.5px;background:#FFFFFF}
+.ops label span:hover,.escala label span:hover{border-color:var(--azul);background:var(--azul-suave)}
+.escala input:checked+span{color:#FFFFFF}
+.perfil{border-radius:var(--r-lg);background:linear-gradient(105deg,#EBF4FC 0%,#F6FAFE 68%,#FFFBE0 100%);border-color:var(--azul-borde)}
+.pfIco{border-radius:14px}
+.solicita,.trancado,.cierrePreg,.oport,.revela{border-radius:var(--r-lg)}
+.tarjeta{border-radius:var(--r-xl);box-shadow:var(--sombra-card);border-color:var(--borde-suave)}
+.panelTutor{border-radius:var(--r-xl);box-shadow:var(--sombra-flota)}
+.globo{border-radius:var(--r-lg);box-shadow:var(--sombra-flota)}
+.toast{border-radius:var(--r-pill);background:var(--tinta);color:#FFFFFF}
+.barra{height:9px;border-radius:var(--r-pill);background:#DCE8F4}
+.barra i{background:linear-gradient(90deg,var(--azul),var(--verde));border-radius:var(--r-pill)}
+.kpis>div{border-radius:var(--r-lg);background:var(--superficie);border-color:#E2ECF5}
+.tw{border-radius:var(--r-md);border:1px solid var(--borde-suave)}
+th{background:var(--superficie);color:var(--tinta2)}
+
+/* Calendario: redondeo moderno + 3 colores automáticos por avance de días */
+.sem,.dias{gap:8px}
+.sem span{font-size:11.5px;color:var(--tinta3)}
+.dia{border-radius:var(--r-md);min-height:68px;padding:8px 9px;border-width:1.5px}
+.dia.jor,.dia.porprogramar{padding-top:24px}
+.dia .sigla{border-radius:var(--r-pill);padding:3.5px 8px;font-size:9.5px}
+.dia.siglaLarga .sigla{font-size:8.5px;padding:3px 6px}
+a.dia .eti{font-size:11px;color:var(--tinta2)}
+
+/* 1 · Ejecutadas (días anteriores a hoy) en calendario */
+.dia.jor.fase-ejecutada:not(.presen){
+  background:var(--verde-suave);border-color:rgba(14,130,89,.45);
+  box-shadow:0 3px 10px -4px rgba(14,130,89,.24);
+}
+.dia.jor.fase-ejecutada:not(.presen) .num,
+.dia.jor.fase-ejecutada:not(.presen) .eti{color:var(--verde-tx)}
+a.dia.jor.fase-ejecutada:not(.presen):hover{background:#DCF2E7;border-color:var(--verde)}
+
+/* 2 · Día en curso (hoy) en calendario */
+.dia.jor.fase-hoy:not(.presen){
+  background:linear-gradient(180deg,#E3F1FE,#D3E9FB);
+  border:2px solid var(--azul);
+  box-shadow:0 0 0 2px rgba(1,94,169,.18),0 10px 22px -10px rgba(1,94,169,.58);
+}
+.dia.jor.fase-hoy:not(.presen) .num,
+.dia.jor.fase-hoy:not(.presen) .eti{color:var(--azul-osc)}
+
+/* 3 · Próximas (días que vienen) en calendario */
+.dia.jor.fase-proxima:not(.presen):not(.lista){
+  background:#FFFFFF;border-color:#D2DFEC;box-shadow:0 2px 6px rgba(13,37,61,.05);
+}
+.dia.jor.fase-proxima:not(.presen):not(.lista) .num{color:var(--tinta2)}
+.dia.jor.fase-proxima:not(.presen):not(.lista) .eti{color:var(--tinta3)}
+a.dia.jor.fase-proxima:not(.presen):not(.lista):hover{border-color:var(--azul);background:var(--superficie)}
+
+/* Lista de jornadas debajo del calendario: 3 colores automáticos por avance */
+.jorLeyenda{
+  display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;
+  margin:4px 4px 12px;font-size:12.5px;font-weight:600;color:var(--tinta2);
+}
+.jorLeyenda span{display:inline-flex;align-items:center;gap:7px}
+.jorLeyenda .dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.jorLeyenda .dot.ejecutada{background:var(--verde)}
+.jorLeyenda .dot.hoy{background:var(--azul)}
+.jorLeyenda .dot.proxima{background:#9EB4CA}
+
+.jorItem{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:100%;padding:16px 20px;margin-bottom:10px;
+  border-radius:var(--r-lg);border:1.5px solid var(--borde);border-left-width:5px;
+  background:#FFFFFF;color:var(--tinta);text-decoration:none;text-align:left;
+  box-shadow:0 2px 6px rgba(13,37,61,.04);
+  transition:transform .14s,box-shadow .15s,border-color .15s,background .15s;
+}
+.jorItem:hover{transform:translateY(-2px);box-shadow:var(--sombra-hover)}
+.jorItem:active{transform:translateY(0)}
+.jorBody{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.jorTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.jorTop b{font-size:15.5px;font-weight:750;color:var(--tinta);line-height:1.3}
+.jorMeta{font-size:13.5px;color:var(--tinta3);line-height:1.4}
+.jorBadge{
+  font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 10px;border-radius:var(--r-pill);white-space:nowrap;
+}
+.jorArr{
+  flex:0 0 auto;width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;transition:transform .14s,background .14s;
+}
+.jorItem:hover .jorArr{transform:translateX(3px)}
+
+/* 1 · Ejecutadas (fecha < hoy) → Verde esmeralda suave */
+.jorItem.jor-ejecutada{
+  background:linear-gradient(100deg,#EAF7F1 0%,#F4FBF7 100%);
+  border-color:rgba(14,130,89,.34);border-left-color:var(--verde);
+}
+.jorItem.jor-ejecutada:hover{border-color:var(--verde);background:#E0F4EA}
+.jorItem.jor-ejecutada .jorTop b{color:#084D36}
+.jorItem.jor-ejecutada .jorMeta{color:#1E634B}
+.jorItem.jor-ejecutada .jorBadge{background:#D1EFE1;color:var(--verde-tx)}
+.jorItem.jor-ejecutada .jorArr{background:#D8F1E5;color:var(--verde-tx)}
+
+/* 2 · Día en curso (fecha === hoy) → Azul CEIA protagonista */
+.jorItem.jor-hoy{
+  background:linear-gradient(100deg,#E2F1FE 0%,#F0F7FF 100%);
+  border-color:var(--azul);border-left-color:var(--azul);
+  box-shadow:0 0 0 2px rgba(1,94,169,.14),0 12px 26px -14px rgba(1,94,169,.48);
+}
+.jorItem.jor-hoy:hover{background:#D9ECFD;box-shadow:0 0 0 2px rgba(1,94,169,.22),0 16px 32px -14px rgba(1,94,169,.58)}
+.jorItem.jor-hoy .jorTop b{color:var(--azul-osc)}
+.jorItem.jor-hoy .jorMeta{color:#1D4E78;font-weight:500}
+.jorItem.jor-hoy .jorBadge{background:var(--azul);color:#FFFFFF}
+.jorItem.jor-hoy .jorArr{background:var(--azul);color:#FFFFFF}
+
+/* 3 · Próximas (fecha > hoy) → Blanco neutro limpio */
+.jorItem.jor-proxima{
+  background:#FFFFFF;
+  border-color:#DCE6F0;border-left-color:#9EB4CA;
+}
+.jorItem.jor-proxima:hover{border-color:var(--borde-fuerte);border-left-color:var(--azul);background:var(--superficie)}
+.jorItem.jor-proxima .jorTop b{color:var(--tinta2)}
+.jorItem.jor-proxima .jorMeta{color:var(--tinta3)}
+.jorItem.jor-proxima .jorBadge{background:#EEF3F8;color:var(--tinta3)}
+.jorItem.jor-proxima .jorArr{background:var(--superficie);color:var(--tinta3)}
+
+@media(max-width:560px){
+  main{padding:16px 12px 72px}
+  .card{padding:18px 16px;border-radius:20px}
+  .sem,.dias{gap:4px}
+  .dia{min-height:58px;padding:6px 5px;border-radius:11px}
+  .dia.jor,.dia.porprogramar{padding-top:20px}
+  .jorItem{padding:14px 15px;gap:12px}
+  .jorTop b{font-size:14.5px}
+  .jorArr{width:30px;height:30px;font-size:14px}
+}

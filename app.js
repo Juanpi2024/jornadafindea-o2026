@@ -735,6 +735,7 @@ function verCalendario() {
     }
 
     const st = estadoJornada(j);
+    const fase = j.fecha < hoy ? 'ejecutada' : j.fecha === hoy ? 'hoy' : 'proxima';
     // Quien tiene acceso permanente ve la llave, no el candado: si no, la
     // casilla le diría "cerrada" sobre algo que sí puede abrir.
     const libre = accesoLibre(j) && st !== 'abierta' && st !== 'lista';
@@ -751,7 +752,7 @@ function verCalendario() {
       resto = j.titulo.split('·').slice(1).join('·').trim() || j.subtitulo || '';
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
      if (j.id === 'saat-dia-1') resto = '';
-   return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
+   return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} fase-${fase} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
       ${num}<span class="sigla">${esc(sigla)}</span>${resto ? `<span class="eti">${esc(recorta(resto, 18))}</span>` : ''}</a>`;
@@ -813,11 +814,26 @@ function verCalendario() {
       desde ya, aunque la actividad todavía no abra.</p>`;
   }
 
-  $('#listaJornadas').innerHTML = js.map(j => {
+  const leyendaLista = `<div class="jorLeyenda" aria-label="Estados de las jornadas">
+    <span><i class="dot ejecutada"></i>Ejecutadas</span>
+    <span><i class="dot hoy"></i>Día en curso</span>
+    <span><i class="dot proxima"></i>Próximas</span>
+  </div>`;
+
+  $('#listaJornadas').innerHTML = leyendaLista + js.map(j => {
     const st = estadoJornada(j); const e = ETIQ[st];
-    return `<a class="btn" style="width:100%;justify-content:space-between;text-align:left;margin-bottom:8px" href="#dia-${esc(j.id)}">
-      <span><b>${esc(j.titulo)}</b><br><small class="muted">${fdateLarga(j.fecha)} · ${j.minutos} min · ${e.t}</small></span>
-      <span>→</span></a>`;
+    const libre = accesoLibre(j) && st !== 'abierta' && st !== 'lista';
+    const fase = j.fecha < hoy ? 'ejecutada' : j.fecha === hoy ? 'hoy' : 'proxima';
+    const badge = fase === 'hoy' ? 'En curso · Hoy'
+                : fase === 'ejecutada' ? 'Ejecutada'
+                : 'Próxima';
+    const estTxt = libre ? '🔑 Abierta para ti' : e.t;
+    return `<a class="jorItem jor-${fase}${st==='lista'?' jor-respondida':''}" href="#dia-${esc(j.id)}">
+      <span class="jorBody">
+        <span class="jorTop"><b>${esc(j.titulo)}</b><span class="jorBadge">${badge}</span></span>
+        <small class="jorMeta">${fdateLarga(j.fecha)} · ${j.minutos} min · ${estTxt}</small>
+      </span>
+      <span class="jorArr" aria-hidden="true">→</span></a>`;
   }).join('');
 }
 
