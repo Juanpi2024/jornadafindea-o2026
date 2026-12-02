@@ -641,8 +641,33 @@ const ACCESO = [
   {nombre: 'Sepúlveda Fuentes Ingrid Johanna', jornadas: ['rice-dia-1', 'rice-dia-2']}
 ];
 
+/* Acceso semanal: docentes que no trabajan todos los días en el CEIA pueden
+   entrar y responder cualquier jornada ya abierta de la semana en curso
+   (lunes a domingo) mientras dure esa semana. */
+const ACCESO_SEMANAL = [
+  'Sepúlveda Maureira Guillermo Agustín',
+  'Poblete Órdenes Yessica Beatriz',
+  'Saavedra Bascuñán Verónica Cecilia',
+  'López Arancibia Claudia Andrea'
+];
+
+function lunesDeSemana(iso) {
+  if (!iso) return '';
+  const d = new Date(iso + 'T12:00:00');
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function accesoSemanal(j) {
+  const yo = nrm(app.yo && app.yo.nombre);
+  if (!yo || !j || !app.cfg || !app.cfg.hoy) return false;
+  if (!ACCESO_SEMANAL.some(nombre => nrm(nombre) === yo)) return false;
+  return lunesDeSemana(j.fecha) === lunesDeSemana(app.cfg.hoy) && j.fecha <= app.cfg.hoy;
+}
+
 /** ¿Esta persona tiene abierta esta jornada aunque no sea su día? */
 function accesoLibre(j) {
+  if (accesoSemanal(j)) return true;
   const yo = nrm(app.yo && app.yo.nombre);
   if (!yo || !j) return false;
   const e = ACCESO.find(x => nrm(x.nombre) === yo);
@@ -738,11 +763,13 @@ function verCalendario() {
     const fase = j.fecha < hoy ? 'ejecutada' : j.fecha === hoy ? 'hoy' : 'proxima';
     // Quien tiene acceso permanente ve la llave, no el candado: si no, la
     // casilla le diría "cerrada" sobre algo que sí puede abrir.
+    const sem = accesoSemanal(j) && st !== 'abierta' && st !== 'lista';
     const libre = accesoLibre(j) && st !== 'abierta' && st !== 'lista';
     const tono = st === 'lista' ? 'lista' : st === 'abierta' ? 'abierta'
                : libre ? 'abierta' : 'trancada';
     const candado = st === 'lista' ? '✓' : st === 'abierta' ? '🔓' : libre ? '🔑' : '🔒';
     const tit = st === 'abierta' ? 'Abierta hoy' : st === 'lista' ? 'Ya respondida'
+              : sem ? 'Abierta esta semana para ti · actividad del ' + fdateLarga(j.fecha)
               : libre ? 'Abierta para ti · la actividad es el ' + fdateLarga(j.fecha)
               : st === 'porvenir' ? 'Se abre el ' + fdateLarga(j.fecha) : 'Cerrada: la actividad era el ' + fdateLarga(j.fecha);
     // La sigla identifica el tema de la jornada en la casilla: PEI, RICE…
@@ -822,12 +849,14 @@ function verCalendario() {
 
   $('#listaJornadas').innerHTML = leyendaLista + js.map(j => {
     const st = estadoJornada(j); const e = ETIQ[st];
+    const sem = accesoSemanal(j) && st !== 'abierta' && st !== 'lista';
     const libre = accesoLibre(j) && st !== 'abierta' && st !== 'lista';
     const fase = j.fecha < hoy ? 'ejecutada' : j.fecha === hoy ? 'hoy' : 'proxima';
     const badge = fase === 'hoy' ? 'En curso · Hoy'
+                : sem ? 'Abierta esta semana'
                 : fase === 'ejecutada' ? 'Ejecutada'
                 : 'Próxima';
-    const estTxt = libre ? '🔑 Abierta para ti' : e.t;
+    const estTxt = sem ? '🔑 Abierta esta semana' : libre ? '🔑 Abierta para ti' : e.t;
     return `<a class="jorItem jor-${fase}${st==='lista'?' jor-respondida':''}" href="#dia-${esc(j.id)}">
       <span class="jorBody">
         <span class="jorTop"><b>${esc(j.titulo)}</b><span class="jorBadge">${badge}</span></span>
@@ -1008,7 +1037,10 @@ function verDia(j) {
   const muestra = MODO_REVISION && st !== 'abierta' && st !== 'lista'
     ? `<div class="aviso" style="margin-bottom:12px"><b>Modo revisión.</b> El ${esc(fdateLarga(j.fecha))}
         esta jornada estará ${st === 'porvenir' ? 'todavía cerrada' : 'ya cerrada'} con candado.
-        Ahora la puedes abrir igual para revisarla.</div>` : '';
+        Ahora la puedes abrir igual para revisarla.</div>`
+    : (accesoSemanal(j) && st === 'cerrada'
+        ? `<div class="info" style="margin-bottom:12px"><b>Acceso semanal habilitado.</b> Puedes abrir y responder las jornadas de esta semana en los días y horarios en que trabajas en el CEIA.</div>`
+        : '');
 
   $('#diaBoton').innerHTML = muestra + (puede
     ? ((app.yo && app.datos)
@@ -1337,7 +1369,10 @@ async function enviar(j) {
     });
     const yo = (app.datos.nomina||[]).find(f => f.nombre === app.datos.nombre);
     if (yo && !yo.hechas.includes(j.id)) yo.hechas.push(j.id);
-    toast(r.fueraDePlazo ? '✓ Enviado. Quedó marcado fuera de plazo, pero tu participación cuenta.'
+    toast(r.fueraDePlazo
+      ? (accesoSemanal(j)
+          ? '✓ Enviado. Registrado dentro de tu jornada semanal habilitada.'
+          : '✓ Enviado. Quedó marcado fuera de plazo, pero tu participación cuenta.')
                          : '✓ Enviado. ¡Gracias!');
     location.hash = '';
   } catch (ex) {
