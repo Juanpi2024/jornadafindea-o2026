@@ -641,14 +641,16 @@ const ACCESO = [
   {nombre: 'Sepúlveda Fuentes Ingrid Johanna', jornadas: ['rice-dia-1', 'rice-dia-2']}
 ];
 
-/* Acceso semanal: docentes que no trabajan todos los días en el CEIA pueden
-   entrar y responder cualquier jornada ya abierta de la semana en curso
-   (lunes a domingo) mientras dure esa semana. */
+/* Acceso semanal: funcionarios que no trabajan todos los días o cumplen turnos
+   especiales en el CEIA pueden entrar y responder cualquier jornada ya abierta
+   de la semana en curso (lunes a domingo) mientras dure esa semana. */
 const ACCESO_SEMANAL = [
   'Sepúlveda Maureira Guillermo Agustín',
   'Poblete Órdenes Yessica Beatriz',
   'Saavedra Bascuñán Verónica Cecilia',
-  'López Arancibia Claudia Andrea'
+  'López Arancibia Claudia Andrea',
+  'Monjes Agurto Elizabeth Andrea',
+  'Contreras Flores Samuel'
 ];
 
 function lunesDeSemana(iso) {
