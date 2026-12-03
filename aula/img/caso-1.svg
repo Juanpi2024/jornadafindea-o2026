@@ -1,25 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Pizarra con la ruta de la clase repartida en cuatro tramos y un reloj marcando el corte antes del timbre">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Pizarra con la ruta de un bloque de 90 minutos repartida para reservar 10 minutos de cierre antes del timbre">
   <rect width="640" height="360" fill="#EAF2FA"/>
   <path d="M0 274h640v86H0z" fill="#DCE7F2"/>
   <!-- pizarra -->
-  <rect x="40" y="44" width="340" height="212" rx="6" fill="#FBFDFF" stroke="#015EA9" stroke-width="3"/>
-  <rect x="40" y="246" width="340" height="10" rx="3" fill="#CFE2F3"/>
-  <text x="64" y="80" font-family="Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#0F2C47">Ruta de la clase</text>
-  <rect x="64" y="96" width="46" height="18" rx="5" fill="#015EA9"/>
-  <text x="122" y="110" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#3B5A76">12&#8242; activación</text>
-  <rect x="64" y="128" width="96" height="18" rx="5" fill="#0F8A5F"/>
-  <text x="172" y="142" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#3B5A76">25&#8242; trabajo</text>
-  <rect x="64" y="160" width="96" height="18" rx="5" fill="#0F8A5F"/>
-  <text x="172" y="174" font-family="Segoe UI,Arial,sans-serif" font-size="14" fill="#3B5A76">25&#8242; trabajo</text>
-  <rect x="64" y="192" width="40" height="18" rx="5" fill="#C77A00"/>
-  <text x="116" y="206" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#8F5A00">10&#8242; cierre blindado</text>
-  <text x="64" y="232" font-family="Segoe UI,Arial,sans-serif" font-size="13" fill="#4E6275">la ruta queda a la vista junto al objetivo</text>
-  <!-- reloj: corte 12 minutos antes -->
-  <circle cx="504" cy="140" r="76" fill="#FBFDFF" stroke="#015EA9" stroke-width="4"/>
-  <path d="M504 140v-52M504 140l34 20" stroke="#0F2C47" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="504" cy="140" r="5" fill="#0F2C47"/>
-  <path d="M504 68v10M576 140h-10M504 212v-10M432 140h10" stroke="#015EA9" stroke-width="4" stroke-linecap="round"/>
-  <path d="M504 140 L504 64 A76 76 0 0 1 572 126 Z" fill="#C77A00" opacity=".22"/>
-  <text x="504" y="246" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#8F5A00">corte 12&#8242; antes del timbre</text>
-  <text x="64" y="312" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#4E6275">Ciclo 2026 &#183; la ruta quedó a la vista en 4 de 10 clases</text>
+  <rect x="36" y="42" width="352" height="214" rx="10" fill="#FBFDFF" stroke="#015EA9" stroke-width="3"/>
+  <rect x="36" y="246" width="352" height="10" rx="4" fill="#CFE2F3"/>
+  <text x="58" y="78" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#0D253D">Ruta del bloque (90&#8242; = 2 &#215; 45&#8242;)</text>
+  <rect x="58" y="96" width="54" height="18" rx="6" fill="#015EA9"/>
+  <text x="122" y="110" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#2D4A66">15&#8242; inicio y activación</text>
+  <rect x="58" y="128" width="108" height="18" rx="6" fill="#0E8259"/>
+  <text x="176" y="142" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#2D4A66">30&#8242; desarrollo guiado</text>
+  <rect x="58" y="160" width="122" height="18" rx="6" fill="#0E8259"/>
+  <text x="190" y="174" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" fill="#2D4A66">35&#8242; práctica / trabajo</text>
+  <rect x="58" y="192" width="44" height="18" rx="6" fill="#C47600"/>
+  <text x="112" y="206" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#804B00">10&#8242; cierre asegurado</text>
+  <text x="58" y="232" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" fill="#48627A">planificar 80&#8242; de clase para no llegar sin cierre al timbre</text>
+  <!-- reloj: 10 minutos reservados para el cierre -->
+  <circle cx="512" cy="140" r="76" fill="#FBFDFF" stroke="#015EA9" stroke-width="4"/>
+  <path d="M512 140v-52M512 140l36 18" stroke="#0D253D" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="512" cy="140" r="5" fill="#0D253D"/>
+  <path d="M512 68v10M584 140h-10M512 212v-10M440 140h10" stroke="#015EA9" stroke-width="4" stroke-linecap="round"/>
+  <path d="M512 140 L512 64 A76 76 0 0 1 576 118 Z" fill="#C47600" opacity=".24"/>
+  <text x="512" y="242" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" font-weight="700" fill="#804B00">reservar 10&#8242; de cierre</text>
+  <text x="512" y="260" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12.5" fill="#48627A">antes del timbre normal</text>
+  <text x="36" y="314" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15.5" fill="#2D4A66">Ciclo 2026 &#183; en el 60% de las clases faltó margen para cerrar antes del timbre</text>
 </svg>
