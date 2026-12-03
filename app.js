@@ -293,6 +293,14 @@ const NOTA_PARTE = {
     <p class="sqk">Producto esperado de la jornada</p>
     <p>Cada docente diseña su instrumento diagnóstico junto con la <b>Tabla de Especificaciones Diagnóstica</b>
       (con las habilidades priorizadas que quedarán registradas en el Libro de Clases) para entregar a UTP.</p>
+  </div>`,
+  'Taller · Tres preguntas para acordar': `<div class="solicita">
+    <p class="sqk">Construcción colectiva · sin respuestas predefinidas</p>
+    <p>Cada pregunta nace de un nudo crítico observado en el ciclo 2026. <b>No hay soluciones prearmadas ni respuestas impuestas</b>: el objetivo es que cada equipo proponga acuerdos reales, contextualizados a sus cursos y jornadas, para instalar en 2027.</p>
+  </div>`,
+  'Reflexión final · Preguntas abiertas del año': `<div class="solicita">
+    <p class="sqk">Cierre de año · mirada personal desde el aula</p>
+    <p>Responde brevemente desde tu experiencia real durante 2026. Estos aportes orientan la planificación y los apoyos del próximo año.</p>
   </div>`
 };
 
@@ -979,12 +987,12 @@ function verDia(j) {
       <div class="materiales destacada">
         <a class="mini" href="aula/consolidado/Consolidado_Aula_2026_presentacion.pdf" target="_blank" rel="noopener">
           <span class="lienzo"><span class="lam">
-            <span class="lamTag">Presentación · 20 láminas</span>
+            <span class="lamTag">Presentación · 16 láminas</span>
             <span class="lamTit">Consolidado técnico<br>pedagógico 2026</span>
             <span class="lamSub">Dimensión 1 · Gestión del Tiempo</span>
           </span><span class="play" aria-hidden="true">\u2315</span></span>
           <span class="miniPie"><b>La presentación del consejo</b>
-            <small>Resultados, análisis, tres estrategias y el taller completo</small></span>
+            <small>Resultados, análisis y tres estrategias (el taller y la reflexión están en tu dosier)</small></span>
         </a>
         <a class="mini" href="aula/consolidado/Consolidado_Aula_2026_informe.pdf" target="_blank" rel="noopener">
           <span class="lienzo"><span class="lam">
@@ -1117,7 +1125,9 @@ function verJornada(j) {
     ? Object.assign({}, completa, { preguntas: filtrarPreguntasSaat(completa.preguntas) })
     : completa.id === 'evaluacion-dia-1'
       ? Object.assign({}, completa, { preguntas: adaptarPreguntasEvaluacion(completa.preguntas) })
-      : completa;
+      : completa.id === 'aula-dia-1'
+        ? Object.assign({}, completa, { preguntas: adaptarPreguntasAula(completa.preguntas) })
+        : completa;
   app.jornada = j;
   vista('vJornada');
   const reg = hechas(j.id);
@@ -1663,7 +1673,9 @@ el inicio y desarrollo en menos tiempo (por ejemplo 75–80 minutos dentro de un
 minutos por material faltante, errores de impresión o interrupciones (disciplinarias o externas). Las propuestas
 son: planificación cronométrica con reserva de 10 minutos de cierre dentro de los 90 minutos, pauta cero de 24
 horas con check-list de seguridad de 3 minutos, estaciones flexibles con tarjetas de extensión, y control en
-terreno de condiciones e interrupciones disciplinarias y externas.`,
+terreno de condiciones e interrupciones disciplinarias y externas. IMPORTANTE: en las tres preguntas del taller
+y en la reflexión final NO impongas respuestas predefinidas ni soluciones cerradas; acompaña al participante para
+que formule sus propios acuerdos desde su realidad.`,
 };
 
 const CITA_EXACTA = `CÓMO CITAR: cada extracto trae su ubicación en el título. Cuando des un dato del documento,
@@ -2917,6 +2929,80 @@ function vistaPreviaDiagnostico() {
       <a href="diagnostico/index.html#ruta" target="_blank" rel="noopener">Ruta en 4 pasos</a>
       <a href="diagnostico/index.html#tabla-spec" target="_blank" rel="noopener">Tabla de Especificaciones</a>
     </div>`;
+}
+
+function adaptarPreguntasAula(ps) {
+  const pfId = (app.datos && app.datos.perfil && app.datos.perfil.id) || '';
+  // Primera línea y soporte mantienen su ronda de condiciones e interrupciones en terreno.
+  if (pfId === 'linea' || pfId === 'soporte') return ps || [];
+
+  const tallerYReflexion = [
+    {
+      id: 'aula_t1', tipo: 'texto', parte: 'Taller · Tres preguntas para acordar', informe: 'acciones', opcional: false,
+      enunciado: 'Pregunta 1 · Del reloj del docente al cierre metacognitivo (MBE 8 y 9 · 1.1.3 y 3.3.3): En más de la mitad de las clases no se alcanza a terminar la actividad o la revisión individual antes del cierre al concluir los 90 minutos. ¿Qué ajustes concretos en nuestra estructura de 90 minutos podemos acordar como comunidad para blindar los últimos 10 minutos de cada sesión y garantizar un cierre metacognitivo efectivo?',
+      ayuda: 'No hay una respuesta predefinida. Propón ajustes concretos que se puedan instalar en marzo (cómo dosificar el desarrollo dentro de los 90 min, qué actividad de cierre usar y desde cuándo).',
+      pistas: ['Piensa en cómo distribuir tus 90 minutos (2 × 45 min) para que el cierre no dependa del tiempo que sobre.', 'Señala un acuerdo realista que funcione en tu asignatura o especialidad.']
+    },
+    {
+      id: 'aula_t2', tipo: 'texto', parte: 'Taller · Tres preguntas para acordar', informe: 'acciones', opcional: false,
+      enunciado: 'Pregunta 2 · La seguridad como competencia de empleabilidad (MBE 10 · 1.1.4): El indicador 1.1.4 obtuvo el promedio más bajo del ciclo (2,0) por omisión de instrucciones preventivas o falta de uso de elementos de protección personal en talleres y laboratorios. ¿Cómo podemos transformar las normas de seguridad e higiene para que dejen de ser una advertencia aislada del docente y se conviertan en una rutina autónoma fiscalizada por los propios estudiantes?',
+      ayuda: 'Propón una rutina concreta y sostenible en talleres, laboratorios o salas prácticas (Electricidad, Atención de Párvulos, Ciencias y Formación General).',
+      pistas: ['Piensa en qué acción breve podrían verificar los propios estudiantes antes de iniciar el trabajo práctico.', 'Indica quién apoyaría su implementación y qué se necesita tener en la sala.']
+    },
+    {
+      id: 'aula_t3', tipo: 'texto', parte: 'Taller · Tres preguntas para acordar', informe: 'acciones', opcional: false,
+      enunciado: 'Pregunta 3 · Inclusión efectiva y heterogeneidad de ritmos (MBE 1 y 7 · Decreto 83): La asincronía de ritmos —estudiantes que terminan 20 minutos antes frente a otros con fatiga, desgano, ingreso tardío o NEE— genera tiempos muertos, ansiedad o aislamiento. ¿Qué estrategias de diversificación de recursos y roles colaborativos podemos institucionalizar entre docentes titulares y especialistas PIE para que el 100% del curso participe con altas expectativas sin bajar el rigor curricular?',
+      ayuda: 'Propón acuerdos concretos sobre recursos diversificados, tareas para quienes terminan antes y coordinación con PIE.',
+      pistas: ['Piensa en qué recurso o tarea adicional evita tiempos muertos sin sobrecargar al docente.', 'Describe cómo articular el rol del docente titular y la especialista PIE dentro de la sala.']
+    },
+    {
+      id: 'aula_r1', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: 'fortalezas', opcional: false,
+      enunciado: '¿Qué estrategias tuvieron mayor impacto este año?',
+      ayuda: 'Nombra una o más estrategias que realmente funcionaron con tus cursos.'
+    },
+    {
+      id: 'aula_r2', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: 'areasMejora', opcional: false,
+      enunciado: '¿Cuáles fueron menos efectivas?',
+      ayuda: 'Señala qué práctica o actividad no dio el resultado esperado y por qué.'
+    },
+    {
+      id: 'aula_r3', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: 'acciones', opcional: false,
+      enunciado: '¿Cuál se debe mantener para 2027?',
+      ayuda: 'Indica qué estrategia o rutina vale la pena sostener o consolidar el próximo año.'
+    },
+    {
+      id: 'aula_r4', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: 'areasMejora', opcional: false,
+      enunciado: '¿Qué desafío observaste durante el año (convivencia, asistencia, evaluación, participación, etc.)?',
+      ayuda: 'Describe el desafío más visible en tus cursos o jornadas durante 2026.'
+    },
+    {
+      id: 'aula_r5', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: null, opcional: false,
+      enunciado: '¿Cómo manejaste el aula en alguna situación conflictiva?',
+      ayuda: 'Comparte brevemente una estrategia o criterio que usaste, sin identificar estudiantes.'
+    },
+    {
+      id: 'aula_r6', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: 'fortalezas', opcional: false,
+      enunciado: '¿Qué tipo de evaluación formativa utilizaste?',
+      ayuda: 'Ej.: preguntas de cierre, retroalimentación en el puesto, guías comentadas, rúbricas, listas de cotejo.'
+    },
+    {
+      id: 'aula_r7', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: null, opcional: false,
+      enunciado: '¿Cómo organizaste y priorizaste tus clases?',
+      ayuda: 'Explica qué criterio usaste para priorizar objetivos y distribuir tus bloques.'
+    },
+    {
+      id: 'aula_r8', tipo: 'texto', parte: 'Reflexión final · Preguntas abiertas del año', informe: null, opcional: true,
+      enunciado: '¿Tuviste que interactuar con apoderados? ¿En qué caso?',
+      ayuda: 'Opcional: puedes dejarla en blanco si solo trabajaste con estudiantes mayores de edad y no correspondió.'
+    }
+  ];
+
+  const base = (ps || []).filter(p => !String(p.id || '').startsWith('aula_t') && !String(p.id || '').startsWith('aula_r'));
+  const idxConf = base.findIndex(p => p.tipo === 'confirmacion');
+  if (idxConf >= 0) {
+    return base.slice(0, idxConf).concat(tallerYReflexion, base.slice(idxConf));
+  }
+  return base.concat(tallerYReflexion);
 }
 
 function pistaEvaluacion(nombre, perfilId) {
