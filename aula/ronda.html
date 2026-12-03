@@ -3,56 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ronda de condiciones · 15 de diciembre de 2026</title>
+<title>Ronda de condiciones · 16 de diciembre de 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{ --azul:#015EA9; --azul-osc:#014A86; --amarillo:#FFF00F;
-         --tinta:#0F2C47; --tinta2:#3B5A76; --tinta3:#4E6275;
-         --borde:#C3D6E8; --suave:#EAF2FA; --verde:#0F8A5F; --ambar:#8F5A00; }
+  :root{ --azul:#015EA9; --azul-osc:#01457D; --amarillo:#FFF00F;
+         --tinta:#0D253D; --tinta2:#2D4A66; --tinta3:#48627A;
+         --borde:#D8E4F0; --suave:#F2F6FA; --azul-suave:#EBF4FC; --verde:#0E8259; --ambar:#804B00; }
   *{box-sizing:border-box}
-  body{margin:0;background:#DDE8F3;color:var(--tinta);
-       font:16px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
-  .hoja{max-width:820px;margin:24px auto;background:#fff;padding:0 0 34px;
-        box-shadow:0 2px 10px rgba(1,94,169,.12)}
-  header{background:var(--azul);color:#fff;padding:22px 34px 18px;border-bottom:6px solid var(--amarillo)}
-  header p{margin:0;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
-  header h1{margin:6px 0 2px;font-size:27px;line-height:1.15}
+  body{margin:0;background:var(--suave);color:var(--tinta);
+       font:16px/1.55 Inter,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .hoja{max-width:840px;margin:24px auto;background:#fff;padding:0 0 34px;border-radius:22px;overflow:hidden;
+        border:1px solid rgba(13,37,61,.08);box-shadow:0 14px 34px -18px rgba(13,37,61,.16)}
+  header{background:var(--azul);color:#fff;padding:24px 34px 20px;border-bottom:5px solid var(--amarillo)}
+  header p{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.92;font-weight:700}
+  header h1{margin:6px 0 4px;font-size:28px;line-height:1.15;letter-spacing:-.02em}
   header .sub{font-size:15px;opacity:.95;margin-top:4px}
   .cuerpo{padding:0 34px}
   .quien{display:flex;gap:18px;flex-wrap:wrap;margin:22px 0 4px;
-         border:1px solid var(--borde);border-radius:8px;padding:14px 16px;background:var(--suave)}
+         border:1px solid var(--borde);border-radius:16px;padding:15px 18px;background:var(--azul-suave)}
   .quien div{flex:1 1 180px}
-  .quien span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta3)}
-  .quien b{display:block;border-bottom:1px solid var(--borde);min-height:26px;margin-top:4px;font-weight:400}
+  .quien span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta3);font-weight:700}
+  .quien b{display:block;border-bottom:1.5px solid #BDD0E4;min-height:26px;margin-top:4px;font-weight:400}
   .intro{margin:18px 0 6px;color:var(--tinta2)}
-  h2{margin:30px 0 4px;font-size:19px;color:var(--azul-osc);
-     border-left:5px solid var(--amarillo);padding-left:11px}
+  h2{margin:30px 0 6px;font-size:19px;color:var(--azul-osc);
+     border-left:4px solid var(--azul);padding-left:12px}
   h2 small{display:block;font-weight:400;font-size:14px;color:var(--tinta3);margin-top:3px}
-  .it{border-bottom:1px solid var(--borde);padding:13px 0}
+  .it{border-bottom:1px solid #E5EEF6;padding:14px 0}
   .it:last-child{border-bottom:0}
-  .pr{font-weight:600}
+  .pr{font-weight:700;color:var(--tinta)}
   .pq{font-size:14px;color:var(--tinta3);margin-top:2px}
-  .resp{margin-top:9px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-  .caja{width:19px;height:19px;border:2px solid var(--azul);border-radius:4px;flex:none}
-  .raya{flex:1 1 180px;border-bottom:1px solid var(--tinta3);min-height:25px}
+  .resp{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .caja{width:19px;height:19px;border:2px solid var(--azul);border-radius:5px;flex:none;margin-top:1px}
+  .raya{flex:1 1 180px;border-bottom:1.5px solid #9EB4CA;min-height:25px}
   .cuenta{font-size:15px;color:var(--tinta2);white-space:nowrap}
-  .cuenta i{display:inline-block;width:46px;border-bottom:1px solid var(--tinta3);
+  .cuenta i{display:inline-block;width:46px;border-bottom:1.5px solid #9EB4CA;
             margin:0 5px;font-style:normal}
-  ul.marcar{list-style:none;margin:8px 0 0;padding:0;
-            display:grid;grid-template-columns:1fr 1fr;gap:7px 20px}
-  ul.marcar li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.35}
-  .cierre{margin-top:28px;border:2px solid var(--azul);border-radius:8px;padding:16px 18px}
-  .cierre h3{margin:0 0 4px;font-size:16px;color:var(--azul-osc)}
+  ul.marcar{list-style:none;margin:10px 0 0;padding:0;
+            display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+  ul.marcar li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.4;color:var(--tinta)}
+  .cierre{margin-top:28px;border:1.5px solid var(--azul);border-radius:18px;padding:18px 20px;background:#F8FBFE}
+  .cierre h3{margin:0 0 4px;font-size:16.5px;color:var(--azul-osc)}
   .cierre p{margin:0 0 10px;font-size:14px;color:var(--tinta2)}
-  .firma{display:flex;gap:26px;margin-top:26px;flex-wrap:wrap}
-  .firma div{flex:1 1 200px;border-top:1px solid var(--tinta3);padding-top:5px;
-             font-size:12px;color:var(--tinta3)}
+  .firma{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}
+  .firma div{flex:1 1 200px;border-top:1.5px solid #9EB4CA;padding-top:6px;
+             font-size:12.5px;color:var(--tinta3)}
   footer{margin:26px 34px 0;padding-top:12px;border-top:1px solid var(--borde);
          font-size:12.5px;color:var(--tinta3);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-  .volver{display:inline-block;margin:18px auto 0;max-width:820px;padding:0 34px;font-size:14px}
-  .volver a{color:var(--azul)}
+  .volver{display:block;margin:18px auto 28px;max-width:840px;padding:0 12px;font-size:14px}
+  .volver a{display:inline-flex;align-items:center;gap:6px;color:var(--azul);font-weight:700;text-decoration:none;
+            background:#fff;border:1px solid var(--borde);border-radius:999px;padding:8px 16px}
+  .volver a:hover{background:var(--azul-suave);border-color:var(--azul)}
+  @media (max-width:620px){
+    .hoja{margin:12px;border-radius:18px}
+    header,.cuerpo{padding-left:18px;padding-right:18px}
+    ul.marcar{grid-template-columns:1fr}
+  }
   @media print{
     body{background:#fff}
-    .hoja{box-shadow:none;margin:0;max-width:none}
+    .hoja{box-shadow:none;margin:0;max-width:none;border:0;border-radius:0}
     .volver{display:none}
     h2{break-after:avoid} .it,.cierre{break-inside:avoid}
   }
@@ -61,9 +71,9 @@
 <body>
 <div class="hoja">
   <header>
-    <p>CEIA Juanita Zúñiga Fuentes · Parral · Jornada del 15 de diciembre de 2026</p>
+    <p>CEIA Juanita Zúñiga Fuentes · Parral · Jornada del 16 de diciembre de 2026</p>
     <h1>Ronda de condiciones</h1>
-    <div class="sub">Primera línea y soporte · recorrido por salas, talleres, bodega y fotocopiadora</div>
+    <div class="sub">Primera línea y soporte · recorrido por salas, talleres, bodega, fotocopiadora e interrupciones</div>
   </header>
 
   <div class="cuerpo">
@@ -73,9 +83,9 @@
       <div><span>Hora de inicio</span><b></b></div>
     </div>
 
-    <p class="intro">El consolidado del ciclo 2026 midió lo que pasa dentro de la sala. Esta hoja levanta lo
-      que pasa fuera, que es de donde salieron cuatro de cada diez pérdidas de tiempo de clase. Sin estos
-      números, las tres propuestas de la jornada no se pueden ni aprobar ni descartar.</p>
+    <p class="intro">El consolidado del ciclo 2026 midió lo que pasa dentro de la sala en bloques de 90 minutos
+      (dos horas pedagógicas de 45 minutos). Esta hoja levanta las condiciones externas y las interrupciones que
+      quitan minutos efectivos de clase. Sin estos números, las propuestas de la jornada quedan solo en intención.</p>
 
     <h2>1 · Los medios de la sala
       <small>Decide si el temporizador proyectado y la disposición en U son posibles o no.</small></h2>
@@ -147,23 +157,32 @@
       </ul>
     </div>
 
-    <h2>4 · El timbre
-      <small>El acuerdo más barato de la jornada, y el único que no depende de ningún docente.</small></h2>
+    <h2>4 · Interrupciones durante la clase
+      <small>De índole disciplinaria o externa: cada interrupción recorta minutos del bloque de 90 minutos y deja sin margen el cierre.</small></h2>
 
     <div class="it">
-      <div class="pr">¿Se puede dar un aviso de corte doce minutos antes del timbre?</div>
+      <div class="pr">Marca las interrupciones más frecuentes en los bloques de clase</div>
+      <div class="pq">Distingue situaciones disciplinarias/convivencia de interrupciones externas u operativas.</div>
       <ul class="marcar">
-        <li><span class="caja"></span> Sí, con el mismo sistema</li>
-        <li><span class="caja"></span> Sí, programándolo o configurándolo</li>
-        <li><span class="caja"></span> Sí, pero hay que tocarlo a mano</li>
-        <li><span class="caja"></span> No con el sistema de hoy</li>
+        <li><span class="caja"></span> <b>Disciplinaria:</b> conflictos, desregulación o llamados a Inspectoría/Convivencia</li>
+        <li><span class="caja"></span> <b>Disciplinaria:</b> ingresos tardíos o salidas reiteradas del aula</li>
+        <li><span class="caja"></span> <b>Externa:</b> recados, citaciones o retiros en la puerta de la sala</li>
+        <li><span class="caja"></span> <b>Externa:</b> entregas o búsqueda de material, llaves o equipos</li>
+        <li><span class="caja"></span> <b>Externa:</b> ruidos, tránsito de pasillo o visitas sin coordinar</li>
+        <li><span class="caja"></span> <b>Otra interrupción frecuente</b> (especificar abajo)</li>
       </ul>
-      <div class="resp"><span class="cuenta">Con qué:</span><span class="raya"></span></div>
+      <div class="resp"><span class="cuenta">Cuál / en qué jornada:</span><span class="raya"></span></div>
+    </div>
+
+    <div class="it">
+      <div class="pr">¿Cómo podemos filtrar o coordinar mejor estas interrupciones desde marzo?</div>
+      <div class="pq">Ej.: agrupar recados externos en cambios de hora, definir un protocolo rápido de apoyo disciplinario en pasillo.</div>
+      <div class="resp"><span class="cuenta">Propuesta:</span><span class="raya"></span></div>
     </div>
 
     <div class="cierre">
       <h3>Lo que llevamos al plenario</h3>
-      <p>Dos cosas, no más. La primera condición que hay que arreglar antes de marzo, con nombre y cantidad,
+      <p>Dos cosas, no más. La primera condición o fuente de interrupción que hay que ordenar antes de marzo, con nombre y cantidad,
         y un compromiso que la primera línea y soporte puedan sostener todo el año.</p>
       <div class="resp"><span class="cuenta">Hay que arreglar:</span><span class="raya"></span></div>
       <div class="resp"><span class="cuenta">Nos comprometemos a:</span><span class="raya"></span></div>
