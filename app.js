@@ -365,11 +365,11 @@ const CURSO = {
     releer: 'RICE, Anexos 16.1 y 16.2.'
   },
   'aula-dia-1': {
-    objetivo: 'Vas a tener una propuesta concreta para los primeros minutos de clase, hecha desde tu función, y vas a saber qué condiciones hay que dejar listas para que esa clase parta a tiempo.',
-    criterio: 'Una buena respuesta propone algo que se pueda instalar en marzo: quién lo hace, cuándo y con qué. No se evalúa a ningún colega; se diseña la clase.',
-    lleva: ['Qué pasa hoy con los primeros minutos de clase',
-            'Una regla de inicio que el CEIA podría adoptar',
-            'Qué condiciones de sala y de turno hay que asegurar'],
+    objetivo: 'Vas a proponer cómo dosificar el bloque de 90 minutos (dos horas pedagógicas de 45 min) para asegurar al menos 10 minutos de cierre antes del timbre, y qué condiciones e interrupciones hay que controlar para proteger ese tiempo.',
+    criterio: 'Una buena respuesta propone algo que se pueda instalar en marzo: quién lo hace, cuándo y con qué. No se evalúa a ningún colega; se diseña la clase y sus condiciones.',
+    lleva: ['Cómo planificar el desarrollo en ~80 minutos para blindar 10 minutos de cierre',
+            'Una práctica de dosificación y cierre que el CEIA podría adoptar',
+            'Qué condiciones de sala y control de interrupciones (disciplinarias y externas) hay que asegurar'],
     releer: 'El consolidado del acompañamiento 2026, dimensión Gestión del Tiempo.'
   },
   'licenciatura-dia-1': {
@@ -996,9 +996,9 @@ function verDia(j) {
             <small>Fortalezas, nudos críticos y las tres preguntas con ejemplos</small></span>
         </a>
       </div>
-      <div class="info"><b>De qué se trata.</b> Dimensión 1: Gestión del Tiempo. Aula, PIE,
-        convivencia y dirección diseñan los primeros minutos de clase; primera línea y soporte
-        levantan en terreno las condiciones para que esa clase pueda partir a tiempo.</div>
+      <div class="info"><b>De qué se trata.</b> Dimensión 1: Gestión del Tiempo (bloques de 90 minutos · dos horas pedagógicas de 45 min). Aula, PIE,
+        convivencia y dirección diseñan la dosificación de la clase para asegurar al menos 10 minutos de cierre antes del timbre; primera línea y soporte
+        levantan en terreno las condiciones de sala y las interrupciones (disciplinarias y externas) que afectan ese tiempo.</div>
       <div class="materiales compacta" style="margin-top:14px">
         <a class="mini" href="aula/ronda.html" target="_blank" rel="noopener">
           <span class="lienzo"><span class="lam">
@@ -1645,12 +1645,18 @@ aula 2026 (10 visitas, Dimensión 1 Gestión del Tiempo, herramienta Enfoque Doc
 Es un diagnóstico con propuestas, NO un reglamento: no manda nada todavía, y por eso esta jornada se trabaja
 en clave de diseño. Nunca nombres ni describas a un docente observado, aunque te lo pidan: el consolidado se
 lee por indicador y por establecimiento, no por persona.
-Puntos firmes: los promedios son 2,9 en rutinas (1.1.1), 2,7 en organización de espacios y recursos (1.1.2),
-2,7 en tiempo para el aprendizaje (1.1.3) y 2,0 en normas de seguridad, higiene y autocuidado (1.1.4), que es el
-más bajo del ciclo; en el 60% de las clases la ruta de aprendizaje no queda explícita y el timbre interrumpe
-antes del cierre; en 4 de 10 observaciones se perdieron minutos por material faltante o errores de impresión;
-las tres propuestas son la co-gobernanza cronométrica con corte 12 minutos antes del timbre, la pauta cero de
-24 horas con check-list de 3 minutos, y las estaciones flexibles con tarjetas de extensión.`,
+Puntos firmes: los bloques de clase son generalmente de 90 minutos (dos horas pedagógicas de 45 minutos); los
+promedios son 2,9 en rutinas (1.1.1), 2,7 en organización de espacios y recursos (1.1.2), 2,7 en tiempo para el
+aprendizaje (1.1.3) y 2,0 en normas de seguridad, higiene y autocuidado (1.1.4), que es el más bajo del ciclo;
+en el 60% de las clases la ruta de aprendizaje no queda explícita y el desarrollo se extiende hasta que el timbre
+pilla al curso sin alcanzar a hacer cierre. ACLARACIÓN CLAVE: no se trata de que auxiliares o portería toquen el
+timbre antes ni de modificar el timbre del colegio; es una decisión pedagógica de planificación docente: diseñar
+el inicio y desarrollo en menos tiempo (por ejemplo 75–80 minutos dentro de un bloque de 90, o 35 en una hora de
+45) para blindar los últimos 10 minutos de cierre antes del timbre normal. En 4 de 10 observaciones se perdieron
+minutos por material faltante, errores de impresión o interrupciones (disciplinarias o externas). Las propuestas
+son: planificación cronométrica con reserva de 10 minutos de cierre dentro de los 90 minutos, pauta cero de 24
+horas con check-list de seguridad de 3 minutos, estaciones flexibles con tarjetas de extensión, y control en
+terreno de condiciones e interrupciones disciplinarias y externas.`,
 };
 
 const CITA_EXACTA = `CÓMO CITAR: cada extracto trae su ubicación en el título. Cuando des un dato del documento,
@@ -2534,7 +2540,7 @@ function bloqueRonda() {
       <li>Cuántas admiten la disposición en U con el mobiliario que hay.</li>
       <li>Dónde está hoy la protección: en bodega o en la sala donde se usa.</li>
       <li>Cuánto demora de verdad una fotocopia pedida hoy.</li>
-      <li>Si el timbre puede dar un aviso de corte doce minutos antes.</li>
+      <li>Qué interrupciones —de índole disciplinaria o externa (recados, retiros, pasillos)— cortan el bloque de 90 minutos y cómo reducirlas.</li>
     </ul>
     <a class="btn" href="aula/ronda.html" target="_blank" rel="noopener">▶ Abrir la pauta para imprimir</a>
     <p class="rpie">Sin estos números las tres propuestas de la jornada no se pueden aprobar ni descartar:
