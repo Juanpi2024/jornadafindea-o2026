@@ -1115,13 +1115,20 @@ function verJornada(j) {
   if (!completa || !completa.preguntas) { volverNomina(); return; }
   j = completa.id === 'saat-dia-1'
     ? Object.assign({}, completa, { preguntas: filtrarPreguntasSaat(completa.preguntas) })
-    : completa;
+    : completa.id === 'evaluacion-dia-1'
+      ? Object.assign({}, completa, { preguntas: adaptarPreguntasEvaluacion(completa.preguntas) })
+      : completa;
   app.jornada = j;
   vista('vJornada');
   const reg = hechas(j.id);
   const prev = (reg && itemsAObjeto(reg.items)) || ls.get(LS_BORR + j.id, {});
   const cajaMatrices = $('#jMatrices'); if (cajaMatrices) cajaMatrices.hidden = false;
-  const caso = (j.id === 'saat-dia-1' ? casoSaatDe(app.datos && app.datos.nombre) : null) || casoDe(j.id);
+  const pistaEval = j.id === 'evaluacion-dia-1'
+    ? pistaEvaluacion(app.datos && app.datos.nombre, app.datos && app.datos.perfil && app.datos.perfil.id)
+    : 'estandar';
+  const caso = (j.id === 'saat-dia-1' ? casoSaatDe(app.datos && app.datos.nombre) : null)
+    || (j.id === 'evaluacion-dia-1' && pistaEval === 'soporte' ? CASO_EVAL_SOPORTE : null)
+    || casoDe(j.id);
   const usaCaso = !!caso;   // el caso se muestra si la persona lo tiene asignado, no por las preguntas de opinión
   if (j.id === 'evaluacion-dia-1') sim = null;
 
@@ -1173,7 +1180,7 @@ function verJornada(j) {
   }
 
   if (j.id === 'evaluacion-dia-1') {
-    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaEvaluacion();
+    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaEvaluacion(pistaEval);
   }
 
     if (j.id === 'saat-dia-1' || j.sigla === 'SAAT') {
@@ -2912,10 +2919,188 @@ function vistaPreviaDiagnostico() {
     </div>`;
 }
 
-function vistaPreviaEvaluacion() {
+function pistaEvaluacion(nombre, perfilId) {
+  const n = nrm(nombre);
+  const esAux = n.includes('vallejos') || n.includes('monjes')
+    || (n.includes('contreras') && n.includes('samuel'))
+    || n.includes('hernandez guerrero');
+  if (perfilId === 'soporte' || esAux) return 'soporte';
+  if (perfilId === 'convivencia') return 'convivencia';
+  if (perfilId === 'linea') return 'linea';
+  return 'estandar';
+}
+
+const CASO_EVAL_SOPORTE = {
+  id: 'eval-soporte-logistica', numero: 4, eje: 'momento a momento', tema: 'aula',
+  imagen: 'aula/img/caso-4.svg', imagenAlt: 'Condiciones logísticas que protegen el bloque de evaluaciones',
+  titulo: 'Día de pruebas y taller: fotocopias de último minuto, salas y recursos',
+  ficha: 'Caso ficticio pensado para auxiliares de servicio y soporte técnico/administrativo. Recorre un día normal de evaluaciones en las tres jornadas del CEIA para ordenar el apoyo logístico sin depender de avisos de pasillo.',
+  resultado: 'Un buen día de evaluación no depende solo de la prueba: necesita fotocopias a tiempo, salas e iluminación listas entre turnos, talleres habilitados y un canal formal único para pedir apoyo con anticipación.',
+  hitos: [
+    { cuando: '08:15 · Fotocopias de último minuto', nivel: 'grave',
+      que: 'Quince minutos antes del inicio de clases llegan dos pedidos urgentes de 35 pruebas cada uno para imprimir y corchetear. La máquina se atasca o falta tóner y el curso entra tarde a la evaluación.',
+      datos: [{ k: 'Anticipación real', v: '15 min (sin aviso previo)', pct: 15 }, { k: 'Impacto en el bloque', v: 'Retraso al inicio de prueba', pct: 80 }],
+      quien: 'Cuando no hay un plazo mínimo de entrega ni un canal formal de solicitud, la urgencia recae en quien atiende la máquina o el soporte y siempre falta tiempo.',
+      oportunidad: 'Definir un plazo claro de anticipación (ej. 24 a 48 horas) y un canal único permite revisar papel, tóner e impresiones sin carreras de último minuto.' },
+    { cuando: '14:00 · Cambio de turno y estado de la sala', nivel: 'alerta',
+      que: 'Al iniciar la jornada de la tarde, una sala donde se aplicará evaluación tiene mesas desordenadas, un tubo de luz parpadeando y el cable del proyector faltante. Nadie avisó al cierre de la mañana.',
+      datos: [{ k: 'Condición de sala', v: 'Mobiliario + proyector pendientes', pct: 45 }, { k: 'Traspaso de turno', v: 'Sin reporte escrito', pct: 20 }],
+      quien: 'Sin un aviso simple al cierre de cada jornada, las fallas se descubren recién cuando el curso ya está sentado esperando la prueba.',
+      oportunidad: 'Acordar una revisión breve o aviso directo de fallas entre turnos evita interrumpir evaluaciones y protege el trabajo de auxiliares y soporte.' },
+    { cuando: '19:15 · Evaluación práctica en taller o laboratorio', nivel: 'alerta',
+      que: 'En jornada vespertina se aplica una evaluación práctica que requiere llave de bodega, alargadores o equipos encendidos. El pedido se hizo de palabra en el pasillo el día anterior y el turno de noche no recibió el recado.',
+      datos: [{ k: 'Canal utilizado', v: 'De palabra en el pasillo', pct: 20 }, { k: 'Coordinación entre turnos', v: 'Sin respaldo escrito', pct: 25 }],
+      quien: 'En un CEIA con tres jornadas, lo que se pide de palabra se pierde al cambiar el turno. Un registro simple visible para todos evita malentendidos.',
+      oportunidad: 'Establecer una forma única de pedir espacios, llaves o apoyo técnico deja claro quién prepara qué y para qué horario.' },
+    { cuando: '22:30 · Resguardo de materiales y cierre', nivel: 'bien',
+      que: 'Terminada la jornada, quedan guías impresas, pruebas sobrantes y equipos de apoyo en distintas salas sin un punto fijo de resguardo ni claridad sobre quién los retira a la mañana siguiente.',
+      datos: [{ k: 'Resguardo de material', v: 'Sin punto fijo acordado', pct: 35 }, { k: 'Orden para el día siguiente', v: 'Mejorable con rutina simple', pct: 85 }],
+      quien: 'Definir un lugar seguro y un protocolo claro de entrega/retiro protege tanto el material evaluativo como la responsabilidad de auxiliares y soporte.',
+      oportunidad: 'Usa la matriz de abajo para proponer las reglas concretas que harían mucho más ordenado tu trabajo en días de evaluación desde marzo.' }
+  ]
+};
+
+function adaptarPreguntasEvaluacion(ps) {
+  const pista = pistaEvaluacion(app.datos && app.datos.nombre, app.datos && app.datos.perfil && app.datos.perfil.id);
+  if (pista === 'estandar') return ps || [];
+
+  const clon = (p, cambios) => Object.assign({}, p, cambios);
+
+  if (pista === 'soporte') {
+    const mapa = {
+      p1: {
+        parte: '1 · Condiciones y logística de evaluaciones',
+        enunciado: 'Pensando en los días de pruebas o evaluaciones prácticas en el CEIA, ¿qué condición material o logística falla con más frecuencia y complica tu trabajo?',
+        ayuda: 'No se te piden artículos de calificaciones. Piensa en fotocopias/impresión, estado de salas, mesas, iluminación, proyectores, llaves, talleres o pedidos de última hora.',
+        pistas: ['Menciona una situación real que se repita en tu jornada.', 'Puede ser sobre fotocopias, salas, equipos, talleres o cambios de turno.']
+      },
+      c1: {
+        parte: '2 · Análisis del caso logístico',
+        enunciado: 'En el caso que revisaste, ¿cuál es el primer punto que debemos ordenar para que los días de evaluación funcionen bien?',
+        ayuda: 'Elige el cuello de botella principal desde tu experiencia en auxiliares, informática o soporte.',
+        opciones: [
+          'El plazo y canal para pedir fotocopias e impresiones',
+          'La preparación y entrega de salas entre jornadas',
+          'La revisión previa de proyectores, iluminación y equipos',
+          'El resguardo y acceso a llaves, bodega y materiales de taller',
+          'Definir a quién avisar si falla algo durante una evaluación'
+        ]
+      },
+      c2: {
+        parte: '2 · Análisis del caso logístico',
+        enunciado: '¿Qué condición concreta hace más diferencia para que ese punto funcione sin contratiempos?',
+        ayuda: 'Elige la condición operativa que más ayudaría a evitar urgencias de último minuto.',
+        opciones: [
+          'Un plazo mínimo de anticipación respetado por todos',
+          'Un canal único de solicitud (sin pedidos de pasillo)',
+          'Un responsable claro en cada jornada (mañana, tarde y vespertina)',
+          'Stock y revisión previa de papel, tóner, llaves y equipos',
+          'Un registro breve de fallas y entregas entre turnos'
+        ]
+      },
+      c3: {
+        parte: '2 · Análisis del caso logístico',
+        enunciado: 'Hoy, cuando llega una solicitud urgente para una evaluación, está claro qué me toca hacer y a quién recurrir.',
+        ayuda: 'Valora desde tu función diaria si el conducto actual está claro o depende de improvisar.'
+      },
+      c4: {
+        parte: '2 · Análisis del caso logístico',
+        enunciado: 'Hoy contamos con un canal o registro formal que respalde los pedidos de apoyo y las fallas detectadas en días de prueba.',
+        ayuda: 'Piensa si queda constancia escrita entre turnos o si todo depende de avisos verbales.'
+      },
+      c5: {
+        parte: '2 · Análisis del caso logístico',
+        enunciado: 'De estas mejoras prácticas, ¿cuál tendría mayor efecto positivo en tu trabajo desde marzo?',
+        ayuda: 'Elige la medida más realizable y útil para el CEIA.',
+        opciones: [
+          'Fijar anticipación mínima para fotocopias y preparación de salas',
+          'Crear un canal único de solicitudes visible entre los tres turnos',
+          'Hacer un check-list rápido de salas, proyectores e insumos antes de evaluaciones',
+          'Definir un punto fijo de resguardo y entrega de materiales y llaves',
+          'Establecer un contacto rápido por jornada para resolver fallas en el momento'
+        ]
+      },
+      c6: {
+        parte: '2 · Análisis del caso logístico',
+        enunciado: 'Propón una regla concreta de coordinación para días de evaluación que el CEIA debería cumplir desde marzo.',
+        ayuda: 'Indica cómo se pide el apoyo (canal), con cuánta anticipación, quién lo recibe en cada jornada y cómo se confirma que quedó listo.',
+        pistas: ['Ej.: toda solicitud de copias o sala se pide por un solo canal con X horas de anticipación.', 'Precisa qué ocurre en los cambios de turno mañana/tarde/noche.']
+      },
+      p7: {
+        enunciado: 'Si la regla de coordinación que propusiste se cumpliera, ¿qué cambiaría para los estudiantes y para tu trabajo diario?',
+        ayuda: 'Describe un beneficio concreto para los cursos (menos retrasos/interrupciones) y otro para tu jornada.'
+      },
+      p8: {
+        enunciado: 'Mi compromiso personal para apoyar la logística de las evaluaciones el próximo año es…',
+        ayuda: 'Nombra una acción concreta que dependa de ti y puedas sostener en tu turno.'
+      },
+      p9: {
+        enunciado: 'Declaro que participé en esta jornada de coordinación y soporte logístico para las evaluaciones 2027 y que estas son mis respuestas.'
+      }
+    };
+    return (ps || []).map(p => mapa[p.id] ? clon(p, mapa[p.id]) : p);
+  }
+
+  if (pista === 'convivencia') {
+    const mapa = {
+      p1: {
+        enunciado: 'Desde Convivencia y Dupla Psicosocial, ¿qué procedimiento de derivación o acompañamiento del Reglamento de Evaluación (Arts. 6.5, 4.5, 7 o Anexo 1) necesita quedar más claro?',
+        ayuda: 'Enfócate en los artículos donde tu equipo interviene: desregulación/rechazo a evaluarse (Art. 6.5), evaluación especial (Art. 4.5), cierre anticipado (Anexo 1) o informe de asistencia <80% (Art. 7).'
+      },
+      c6: {
+        enunciado: 'Propón la ruta o ficha única de derivación por riesgo evaluativo / cierre anticipado que el CEIA debería aplicar desde marzo.',
+        ayuda: 'Indica qué datos mínimos debe entregar el docente al derivar (Art. 6.5, 4.5 o Anexo 1), a quién llega en cada jornada, en qué plazo se responde y cómo se devuelve el seguimiento a UTP y Dirección.'
+      },
+      p8: {
+        enunciado: 'Mi compromiso personal desde Convivencia/Dupla para acompañar las situaciones de evaluación el próximo año es…'
+      }
+    };
+    return (ps || []).map(p => mapa[p.id] ? clon(p, mapa[p.id]) : p);
+  }
+
+  if (pista === 'linea') {
+    const mapa = {
+      p1: {
+        enunciado: 'Desde Primera Línea (Inspectoría, Paradocentes, Portería), ¿qué regla sobre justificaciones, asistencia o avisos en días de evaluación (Arts. 6.4, 6.5, 6.6 y Anexo 1) necesita quedar más clara entre turnos?',
+        ayuda: 'No se pide evaluar teoría pedagógica. Piensa en licencias/justificaciones (plazo de 5 días hábiles), salidas de sala por frustración y traspaso entre mañana, tarde y vespertina.'
+      },
+      c6: {
+        enunciado: 'Propón el flujo concreto de justificaciones, licencias y avisos entre las tres jornadas que el CEIA debería cumplir desde marzo.',
+        ayuda: 'Precisa dónde se recibe el respaldo (Art. 6.4/6.6), cómo queda registrado para no perderse en el cambio de turno, a quién se avisa (profesor jefe / UTP / Convivencia) y en qué plazo.'
+      },
+      p8: {
+        enunciado: 'Mi compromiso personal desde Primera Línea para apoyar los registros y avisos de evaluación el próximo año es…'
+      }
+    };
+    return (ps || []).map(p => mapa[p.id] ? clon(p, mapa[p.id]) : p);
+  }
+
+  return ps || [];
+}
+
+function vistaPreviaEvaluacion(pista) {
+  const notaPista = pista === 'soporte'
+    ? `<div class="info" style="margin:0 0 14px">
+        <b>Tu pista de hoy · Soporte logístico para evaluaciones 2027.</b>
+        No necesitas estudiar ni redactar artículos sobre calificaciones o escalas de notas. Tu trabajo hoy es revisar el <b>caso logístico de abajo</b> (fotocopias, preparación de salas/talleres, equipos y resguardo) y proponer acuerdos concretos para terminar con los pedidos de último minuto. La presentación del reglamento queda solo como consulta opcional.
+      </div>`
+    : pista === 'convivencia'
+      ? `<div class="info" style="margin:0 0 14px">
+          <b>Tu foco de hoy · 3 artículos donde Convivencia y Dupla son clave.</b>
+          Enfócate especialmente en las <b>láminas 4, 8 y 12</b> y en estos artículos: <b>Art. 6.5</b> (desregulación y rechazo a evaluarse), <b>Art. 4.5 y Anexo 1</b> (evaluación especial y cierre anticipado) y <b>Art. 7</b> (informe psicosocial por asistencia menor al 80%). La meta es acordar una ruta clara de derivación y seguimiento con UTP y docentes.
+        </div>`
+      : pista === 'linea'
+        ? `<div class="info" style="margin:0 0 14px">
+            <b>Tu foco de hoy · Justificaciones, turnos y avisos oportunos.</b>
+            No corresponde evaluar ni calificar; tu rol es clave en las <b>láminas 3, 4, 8 y 12</b>: recepción de justificaciones médicas/laborales en plazo de 5 días hábiles (<b>Arts. 6.4 y 6.6</b>), aviso inmediato si un estudiante abandona una prueba desregulado (<b>Art. 6.5</b>) y entrega oportuna de asistencia para cierres anticipados (<b>Anexo 1</b>).
+          </div>`
+        : '';
+
   // Igual que en el PEI y el RICE: el dosier entrega el material y el caso
   // que le toca a esa función. Los otros casos no se ofrecen para mirar.
-  return `<p class="muted">Revisa la presentación y desarrolla la matriz de tu dosier. Las afirmaciones de verdadero o falso quedan como práctica: no se califican ni se envían.</p>
+  return `${notaPista}<p class="muted">${pista === 'soporte'
+    ? 'Material general del reglamento (consulta opcional si deseas conocer el contexto de la jornada):'
+    : 'Revisa la presentación y desarrolla la matriz de tu dosier. Las afirmaciones de verdadero o falso quedan como práctica: no se califican ni se envían.'}</p>
     <a class="mini" style="display:block;max-width:720px;margin-bottom:14px" href="evaluacion/index.html" target="_blank" rel="noopener" aria-label="Abrir presentación narrada del Reglamento de Evaluación">
       <span class="lienzo"><img style="display:block;width:100%;height:100%;object-fit:contain" src="evaluacion/slide-01.webp" alt="Reglamento de Evaluación y Promoción 2027–2030" loading="lazy"><span class="play" aria-hidden="true">▶</span><span class="dur">8:27</span></span>
       <span class="miniPie"><b>Reglamento de Evaluación y Promoción</b><small>13 láminas con audio en español · MiniMax</small></span>
@@ -2945,6 +3130,13 @@ function apoyoCasoEvaluacion() {
 
 function ayudaEvaluacion(modo,p,borrador,respuestas) {
   if(modo==='explicar')return p.ayuda||p.enunciado;
+  const pista=pistaEvaluacion(app.datos&&app.datos.nombre,app.datos&&app.datos.perfil&&app.datos.perfil.id);
+  if(pista==='soporte'){
+    if(modo==='revisar')return (borrador?'Pauta para revisar tu borrador:\n':'Escribe primero una propuesta y luego contrástala con esta pauta:\n')+'- Precisa el canal único de pedido (sin pasillo).\n- Indica cuánta anticipación mínima se necesita para fotocopias, salas o equipos.\n- Señala cómo se traspasa el aviso entre mañana, tarde y vespertina.';
+    if(p.tipo==='confirmacion')return 'Marca la declaración cuando hayas revisado y completado tus respuestas.';
+    if(modo==='pista')return (p.pistas||[])[0]||p.ayuda||'Responde desde tu experiencia diaria en auxiliares, informática o soporte.';
+    return 'Tu pista está centrada en condiciones materiales y logística para días de evaluación: fotocopias con anticipación, estado de salas/proyectores entre turnos, acceso a talleres y resguardo de materiales. No necesitas citar artículos de calificaciones.';
+  }
   const caso=apoyoCasoEvaluacion();
   if(!caso)return p.ayuda||p.enunciado;
   if(modo==='revisar')return (borrador?'Pauta para contrastar tu borrador:\n':'Escribe primero una propuesta. Después contrástala con esta pauta:\n')+'- Relaciona tu respuesta con el caso y tu función.\n- En la regla propuesta, identifica el artículo, los pasos, los actores y los registros.\n- En el compromiso, distingue lo que depende de ti y el efecto esperado.\n\n'+caso.article+' · página '+caso.page;
