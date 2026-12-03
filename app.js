@@ -627,17 +627,17 @@ const esFinDeSemana = (f) => [0,6].includes(new Date(f + 'T12:00:00').getDay());
 const MODO_REVISION = false;
 
 /* Acceso permanente al material de su área, cualquier día.
-   No es un permiso de seguridad: el servidor sigue aceptando respuestas solo
-   dentro de la fecha de cada jornada. Es para poder LEER antes y revisar.
-   - Dirección y quien administra: todo, para ir dando los vistos buenos.
-   - Jefe de UTP: lo curricular.
+   No es un permiso de seguridad: el servidor sigue aceptando respuestas desde
+   la fecha de apertura de cada jornada. Es para poder revisar y responder sin
+   bloqueo de cierre.
+   - Dirección, Jefe de UTP y quien administra: todo.
    - Encargada de convivencia: el reglamento interno, para proponer cambios. */
 const CURRICULAR = ['evaluacion-dia-1', 'aula-dia-1', 'diagnostico-dia-1',
                     'horaria-dia-1', 'experiencia-dia-1', 'planificacion-dia-1'];
 const ACCESO = [
   {nombre: 'Araya Chandía Juan José',         jornadas: '*'},
   {nombre: 'Ramírez Yáñez Juan Pablo',        jornadas: '*'},
-  {nombre: 'Palma Contreras Pablo Rodrigo',   jornadas: CURRICULAR},
+  {nombre: 'Palma Contreras Pablo Rodrigo',   jornadas: '*'},
   {nombre: 'Sepúlveda Fuentes Ingrid Johanna', jornadas: ['rice-dia-1', 'rice-dia-2']}
 ];
 
