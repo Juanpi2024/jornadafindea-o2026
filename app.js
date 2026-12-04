@@ -1032,9 +1032,14 @@ function verDia(j) {
      
   if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación Diagnóstica EPJA</h2>' + vistaPreviaDiagnostico();
+     
   }
 
-  
+     
+if (j.id === 'experiencia-dia-1' || j.sigla === 'EXPERIENCIA') {
+    $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Experiencias de Aprendizaje EPJA</h2>' + vistaPreviaExperiencia();
+  }
+
   activarVideos('#diaMaterial');
 
   $('#buscaNomina').value = '';
@@ -1203,10 +1208,12 @@ function verJornada(j) {
      
   if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
     $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaDiagnostico();
+     
+  }if (j.id === 'experiencia-dia-1' || j.sigla === 'EXPERIENCIA') {
+    $('#jDosier').innerHTML = banda + `<h2${pf?' style="margin-top:18px"':''}>Dosier del día</h2>` + vistaPreviaExperiencia();
   }
 
-
-  // Estadística 2026: insumo de todas las jornadas, arriba del dosier.
+  
   $('#jDosier').insertAdjacentHTML('afterbegin', tarjetaEstadistica());
 
   // El caso, mes a mes
@@ -2931,6 +2938,53 @@ function vistaPreviaDiagnostico() {
     </div>`;
 }
 
+
+/** Vista previa del material de Jueves 17 · Experiencias de Aprendizaje Efectivas en EPJA. */
+function vistaPreviaExperiencia() {
+  return `
+    <div class="info" style="margin:0 0 12px">
+      <b>Taller Online Asincrónico (90 min) · Estándar Nivel Destacado (Portafolio EPJA 2026):</b> recorre la presentación en 3 módulos, revisa los 2 ejemplos modelo (TP Electricidad y Ciencias Naturales), elabora tu experiencia en la plantilla de 90 minutos y descarga el material en <b>.pptx</b> o <b>PDF</b>.
+    </div>
+    <div class="materiales destacada" style="margin-bottom:14px">
+      <a class="mini" href="experiencias/index.html#presentacion" target="_blank" rel="noopener">
+        <span class="lienzo">
+          <span class="lam" style="background:linear-gradient(135deg,#0C1A33 0%,#12284B 55%,#1E3A5F 100%);color:#FFF">
+            <span class="lamTag">3 Módulos · 12 Diapositivas</span>
+            <span class="lamTit">Experiencias de Aprendizaje<br>Efectivas en EPJA</span>
+            <span class="lamSub">Portafolio 2026 (Nivel Destacado) + Acompañamiento en Aula</span>
+          </span>
+          <span class="play" aria-hidden="true">↗</span>
+          <span class="dur">90 min</span>
+        </span>
+        <span class="miniPie">
+          <b>Presentación Interactiva + 2 Modelos</b>
+          <small>Módulos 1, 2 y 3 (TP Electricidad y Ciencias Naturales) con descarga en .pptx y PDF</small>
+        </span>
+      </a>
+      <a class="mini" href="experiencias/index.html#plantilla" target="_blank" rel="noopener">
+        <span class="lienzo">
+          <span class="lam" style="background:linear-gradient(135deg,#12284B 0%,#1D4ED8 60%,#0284C7 100%);color:#FFF">
+            <span class="lamTag">Producto de la jornada</span>
+            <span class="lamTit">Plantilla 90 min<br>y Descargas (.pptx / .pdf)</span>
+            <span class="lamSub">Autoverificación nivel Destacado + exportación directa a PDF</span>
+          </span>
+          <span class="play" aria-hidden="true">✎</span>
+          <span class="dur">Descargable</span>
+        </span>
+        <span class="miniPie">
+          <b>Constructor de Experiencia + Descargas</b>
+          <small>Completa tu matriz de 90 min o descarga directo la presentación (.pptx) y el documento PDF</small>
+        </span>
+      </a>
+    </div>
+    <div class="rice-part-links">
+      <a href="experiencias/index.html#presentacion" target="_blank" rel="noopener">Ver 3 Módulos (12 láminas)</a>
+      <a href="experiencias/index.html#modelos" target="_blank" rel="noopener">2 Ejemplos Modelo (TP + HC)</a>
+      <a href="experiencias/index.html#plantilla" target="_blank" rel="noopener">Plantilla 90 min</a>
+      <a href="experiencias/index.html?descargar=pptx" target="_blank" rel="noopener">⬇ Descargar PPT (.pptx)</a>
+      <a href="experiencias/index.html?descargar=pdf" target="_blank" rel="noopener">⬇ Descargar Documento PDF</a>
+    </div>`;
+}   
 function adaptarPreguntasAula(ps) {
   const pfId = (app.datos && app.datos.perfil && app.datos.perfil.id) || '';
   // Primera línea y soporte mantienen su ronda de condiciones e interrupciones en terreno.
