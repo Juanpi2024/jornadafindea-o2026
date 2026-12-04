@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Experiencias de Aprendizaje en EPJA · Presentación 3 Módulos · CEIA Parral</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="experiencias.css">
+</head>
+<body>
+  <div class="franja" aria-hidden="true"></div>
+
+  <header class="salida">
+    <div class="salida-inner">
+      <a class="volverApp" href="../index.html#dia-experiencia-dia-1">← Volver a la jornada (17 dic)</a>
+      <nav class="nav-links" aria-label="Secciones de la guía">
+        <a href="#presentacion">Presentación (3 Módulos)</a>
+        <a href="#modelos">2 Ejemplos Modelo</a>
+        <a href="#plantilla">Plantilla 90 min</a>
+      </nav>
+      <div class="top-actions">
+        <button id="btnDescargarPptx" type="button" class="btn pptx" title="Generar y descargar presentación PowerPoint (.pptx) de 12 diapositivas">⬇ PPT (.pptx)</button>
+        <button id="btnDescargarPdf" type="button" class="btn pri" title="Descargar documento completo de los 3 módulos y 2 modelos en PDF">⬇ Documento PDF</button>
+        <button id="btnImprimir" type="button" class="btn" title="Imprimir o guardar vista actual">🖨 Imprimir</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="caja">
+      <div class="eyebrow">Jueves 17 de diciembre · Taller Online Asincrónico · UTP CEIA Juanita Zúñiga Fuentes</div>
+      <h1>Diseño de Experiencias de Aprendizaje Efectivas en EPJA</h1>
+      <p class="lead">Presentación interactiva en <strong>3 módulos</strong> (90 minutos de trabajo autónomo) alineada con el nivel <strong>Destacado</strong> del Portafolio Docente EPJA 2026 y las estrategias del Ciclo de Acompañamiento en Aula 2026. El Módulo 3 presenta <strong>2 ejemplos modelo completos</strong> (TP Electricidad y Ciencias Naturales) para elaborar tu propia experiencia.</p>
+      <div class="hero-badges">
+        <span class="pill destacada">★ Estándar Nivel Destacado · Portafolio 2026</span>
+        <span class="pill">3 Módulos · 12 Diapositivas</span>
+        <span class="pill">2 Ejemplos Modelo (TP + HC)</span>
+        <span class="pill">Descargable en PowerPoint (.pptx)</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="contenedor">
+
+    <!-- ================================================================ -->
+    <!-- SECCIÓN 1: PRESENTACIÓN INTERACTIVA EN 3 MÓDULOS (12 DIAPOSITIVAS) -->
+    <!-- ================================================================ -->
+    <section id="presentacion" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Presentación Interactiva · Formato PPT 16:9</div>
+          <h2>Recorrido en 3 Módulos (12 Diapositivas)</h2>
+          <p>Navega por módulo, usa las flechas del teclado (← →), proyecta en pantalla completa o descarga el archivo <strong>.pptx</strong> para PowerPoint.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button id="btnPantallaCompleta" type="button" class="btn sm">⛶ Pantalla completa</button>
+          <button id="btnDescargarPptx2" type="button" class="btn pptx sm">⬇ Descargar .pptx</button>
+          <button id="btnDescargarPdf2" type="button" class="btn pri sm">⬇ Descargar PDF</button>
+        </div>
+      </div>
+
+      <div class="mod-switcher" role="tablist" aria-label="Módulos de la presentación">
+        <button type="button" class="mod-btn active" data-goto-slide="0">Portada <span class="mod-tag">1</span></button>
+        <button type="button" class="mod-btn" data-goto-slide="1">Módulo 1 · Diagnóstico y Portafolio <span class="mod-tag">2–4</span></button>
+        <button type="button" class="mod-btn" data-goto-slide="4">Módulo 2 · Escritura Objetiva <span class="mod-tag">5–6</span></button>
+        <button type="button" class="mod-btn" data-goto-slide="6">Módulo 3 · Producto y 2 Modelos <span class="mod-tag">7–12</span></button>
+      </div>
+
+      <div class="deck-bar">
+        <div id="deckDots" class="deck-dots" aria-label="Ir a diapositiva"></div>
+        <div class="deck-nav">
+          <button id="btnPrev" type="button" class="btn sm">← Anterior</button>
+          <span id="slideCounter" class="slide-counter">1 / 12</span>
+          <button id="btnNext" type="button" class="btn pri sm">Siguiente →</button>
+        </div>
+      </div>
+
+      <div id="slideStage" class="slide-stage">
+        <div class="slide-progress"><div id="slideProgressFill" class="slide-progress-fill" style="width:8.33%"></div></div>
+
+        <!-- SLIDE 1: PORTADA -->
+        <article class="slide slide-portada active" data-mod="0">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 1 · Portada</span>
+            <span class="pill">CEIA Juanita Zúñiga Fuentes · Parral</span>
+          </div>
+          <h3>Diseño de Experiencias de Aprendizaje Efectivas en EPJA</h3>
+          <p class="slide-lead"><strong>Modalidad:</strong> Online asincrónica (Plataforma institucional) · <strong>Duración estimada:</strong> 90 minutos de trabajo autónomo distribuido en 3 módulos.<br><strong>Producto final:</strong> Una Experiencia de Aprendizaje (90 min) bajo estándares de nivel <strong>Destacado</strong> del Portafolio Docente EPJA 2026 e integrando el Ciclo de Acompañamiento en Aula 2026.</p>
+
+          <div class="portada-mods">
+            <div class="portada-mod">
+              <div class="pm-k">Módulo 1 · Estación 1</div>
+              <h4>Diagnóstico y Estándares Portafolio 2026</h4>
+              <p>Cruce entre los 4 nudos críticos del Acompañamiento en Aula 2026 y las rúbricas de nivel Destacado (Tareas 1.1, 1.2 y Módulo 2).</p>
+            </div>
+            <div class="portada-mod">
+              <div class="pm-k">Módulo 2 · Estación 2 (25 min)</div>
+              <h4>Escritura Objetiva · Enfoque Docente</h4>
+              <p>Las 5 reglas de oro de redacción observable: sujeto = estudiantes, verbos medibles, recursos, ruta temporal 90 min y preguntas literales.</p>
+            </div>
+            <div class="portada-mod">
+              <div class="pm-k">Módulo 3 · Estación 3 (Producto Final)</div>
+              <h4>Creación + 2 Ejemplos Modelo</h4>
+              <p>Plantilla asincrónica y <strong>2 modelos completos</strong> de experiencia (TP Electricidad 3° NM y Ciencias Naturales 1° NM TP).</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: MÓDULO 1 - DATOS INTERNOS -->
+        <article class="slide" data-mod="1">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 2 · Módulo 1</span>
+            <span class="slide-mod-badge">Estación 1: Diagnóstico Institucional</span>
+          </div>
+          <h3>¿Qué nos dicen nuestros datos internos? (Acompañamiento 2026)</h3>
+          <p class="slide-lead">Destacamos por un <strong>clima socioafectivo acogedor</strong> y una <strong>co-docencia PIE activa</strong>. Sin embargo, los registros de aula evidencian <strong>4 nudos críticos</strong> que toda planificación debe resolver de origen:</p>
+
+          <div class="grid-4">
+            <div class="sub-card warn">
+              <h4>1. Ruta invisible y cierres inconclusos <span class="badge amber">60% clases</span></h4>
+              <p>Bloques planos extensos (46–70 min) donde el timbre sorprende al curso sin alcanzar el cierre metacognitivo (Enfoque Docente <strong>1.1.1 y 1.1.3</strong>).</p>
+            </div>
+            <div class="sub-card danger">
+              <h4>2. Seguridad, higiene y autocuidado <span class="badge red">Prom. 2,0 · Más bajo</span></h4>
+              <p>Omisión de instrucciones preventivas o falta de EPP al inicio de actividades prácticas en talleres y laboratorios (Indicador <strong>1.1.4</strong>).</p>
+            </div>
+            <div class="sub-card info">
+              <h4>3. Previsión logística <span class="badge blue">Indicador 1.1.2</span></h4>
+              <p>Pérdida de minutos lectivos por salidas a buscar materiales faltantes o errores de impresión en el aula.</p>
+            </div>
+            <div class="sub-card purple">
+              <h4>4. Asincronía de ritmos <span class="badge purple">Indicador 1.1.3</span></h4>
+              <p>Estudiantes que terminan 20 minutos antes (inactividad o uso evasivo del celular) frente a pares con fatiga, ingreso tardío o NEE.</p>
+            </div>
+          </div>
+
+          <div class="idea-fuerza">
+            <strong>Idea fuerza:</strong> Planificar con estándares Destacado no es burocracia: resuelve anticipadamente la seguridad, la logística, los tiempos y la diversidad de ritmos en nuestras aulas EPJA.
+          </div>
+        </article>
+
+        <!-- SLIDE 3: MÓDULO 1 - RÚBRICAS PORTAFOLIO (MÓDULO 1) -->
+        <article class="slide" data-mod="1">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 3 · Módulo 1</span>
+            <span class="slide-mod-badge">Portafolio EPJA 2026 · Nivel Destacado (1/2)</span>
+          </div>
+          <h3>¿Qué exige el Portafolio EPJA 2026? · Tarea 1 (Módulo 1)</h3>
+          <p class="slide-lead">Crucemos los indicadores clave de planificación con las estrategias institucionales del CEIA:</p>
+
+          <div class="tbl-wrap">
+            <table class="rubrica">
+              <thead>
+                <tr>
+                  <th>Indicador Portafolio 2026</th>
+                  <th>Criterio para Nivel DESTACADO</th>
+                  <th>Vinculación con Propuestas CEIA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Formulación de objetivos de aprendizaje <br><span class="badge blue">Tarea 1.1</span></td>
+                  <td>Plantea objetivos que indican <strong>habilidades, conocimientos y actitudes</strong> que los estudiantes deben desarrollar (nunca acciones del docente ni meras actividades).</td>
+                  <td>Explicitar habilidad cognitiva/técnica, contenido disciplinar (<strong>Decreto 10/2022 o 257/2009</strong>) y actitud (autocuidado, rigor, colaboración).</td>
+                </tr>
+                <tr>
+                  <td>Relación entre actividades y objetivos <br><span class="badge blue">Tarea 1.1</span></td>
+                  <td>Todas las actividades abordan los objetivos y viceversa; incluye al menos una <strong>actividad contextualizada</strong> que transfiere lo aprendido a situaciones reales.</td>
+                  <td>Incorporar un <strong>Desafío de Transferencia Laboral</strong> o problema real del entorno de Parral y el mundo del trabajo.</td>
+                </tr>
+                <tr>
+                  <td>Fundamentación de la planificación <br><span class="badge blue">Tarea 1.2</span></td>
+                  <td>Vincula variadas oportunidades (medios, tiempos, espacios) con al menos <strong>dos características</strong> de los estudiantes, explica cómo promueve el respeto a la diversidad y reflexiona sobre su práctica inclusiva.</td>
+                  <td>Justificar estaciones flexibles, apoyos visuales / <strong>macrotipo</strong>, co-docencia PIE y respeto a trayectorias educativas interrumpidas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- SLIDE 4: MÓDULO 1 - RÚBRICAS PORTAFOLIO (MÓDULO 2) -->
+        <article class="slide" data-mod="1">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 4 · Módulo 1</span>
+            <span class="slide-mod-badge">Portafolio EPJA 2026 · Nivel Destacado (2/2)</span>
+          </div>
+          <h3>¿Qué exige el Portafolio EPJA 2026? · Tarea 4 (Módulo 2)</h3>
+          <p class="slide-lead">En la ejecución en aula se evalúa gestión efectiva del tiempo, construcción activa, pensamiento profundo y equidad:</p>
+
+          <div class="tbl-wrap">
+            <table class="rubrica">
+              <thead>
+                <tr>
+                  <th>Indicador Portafolio 2026</th>
+                  <th>Criterio para Nivel DESTACADO</th>
+                  <th>Vinculación con Propuestas CEIA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Contribución de actividades y Ambiente de Aula <br><span class="badge green">Módulo 2</span></td>
+                  <td>El tiempo es adecuado para todas las actividades (no sobra ni falta tiempo), monitorea objetivos actitudinales/transversales y los estudiantes <strong>construyen o descubren</strong> los aprendizajes.</td>
+                  <td>Aplicar <strong>Co-gobernanza cronométrica</strong> (alarma 10 min antes del timbre) y <strong>Check-list autónomo de seguridad</strong> (3 min previos).</td>
+                </tr>
+                <tr>
+                  <td>Aprendizaje profundo y Equidad de género <br><span class="badge purple">Módulo 2</span></td>
+                  <td>Promueve que los estudiantes <strong>evalúen o cuestionen</strong> la información, sus ideas o estrategias metacognitivas, y cuestionen <strong>sesgos o estereotipos de género</strong> en actividades o interacciones.</td>
+                  <td>Asignar <strong>roles rotativos</strong> (Inspector/a de Seguridad, Gestor/a de Tiempo) desnaturalizando estereotipos en TP (Electricidad / Párvulos) y HC.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="idea-fuerza">
+            <strong>Clave de articulación:</strong> Las dos estrategias insignia del CEIA —<em>Check-list de seguridad de 3 min</em> y <em>Cierre blindado con alarma 10 min antes</em>— responden simultáneamente al Acompañamiento 2026 y al Módulo 2 del Portafolio.
+          </div>
+        </article>
+
+        <!-- SLIDE 5: MÓDULO 2 - REGLAS 1 Y 2 -->
+        <article class="slide" data-mod="2">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 5 · Módulo 2</span>
+            <span class="slide-mod-badge">Estación 2: Escritura Objetiva (25 min) · 1/2</span>
+          </div>
+          <h3>5 Reglas de Oro de Redacción Objetiva (Reglas 1 y 2)</h3>
+          <p class="slide-lead">Para cumplir con Enfoque Docente y las notas aclaratorias de las rúbricas (ej. Nota 2 de Estrategia de Monitoreo):</p>
+
+          <div class="grid-2">
+            <div class="sub-card info">
+              <h4>Regla 1 · Sujeto = Los y las estudiantes</h4>
+              <p>Describe qué hacen, producen, analizan o ejecutan los estudiantes, no solo lo que explica el docente.</p>
+              <div style="margin-top:10px;padding:9px 11px;border-radius:8px;background:#FDECEC;border:1px solid #F5C2C2;font-size:12.8px;color:#8B1A1A">
+                <strong>✗ Evitar:</strong> «El profesor explica las normas de seguridad y luego pasa una guía sobre circuitos.»
+              </div>
+              <div style="margin-top:8px;padding:9px 11px;border-radius:8px;background:#E8F7F1;border:1px solid #AEE0CD;font-size:12.8px;color:#0B5C40">
+                <strong>✓ Aplicar:</strong> «Los y las estudiantes, organizados en tríadas heterogéneas, aplican una lista de cotejo durante 3 minutos para verificar el uso de lentes de seguridad y aislación de herramientas antes de energizar el tablero.»
+              </div>
+            </div>
+
+            <div class="sub-card ok">
+              <h4>Regla 2 · Verbos de acción observables y específicos</h4>
+              <p>Sustituye verbos genéricos e imposibles de verificar en aula por conductas concretas y observables:</p>
+              <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.8px">
+                <div style="background:#fff;border:1px solid #F5C2C2;border-radius:8px;padding:9px">
+                  <strong style="color:#C62828">✗ Genéricos (evitar)</strong>
+                  <ul style="margin-top:4px;padding-left:16px">
+                    <li>comprenden</li>
+                    <li>trabajan</li>
+                    <li>participan</li>
+                    <li>revisan</li>
+                  </ul>
+                </div>
+                <div style="background:#fff;border:1px solid #AEE0CD;border-radius:8px;padding:9px">
+                  <strong style="color:#0F8A5F">✓ Observables (aplicar)</strong>
+                  <ul style="margin-top:4px;padding-left:16px">
+                    <li>clasifican / comparan</li>
+                    <li>infieren / diseñan</li>
+                    <li>ensamblan / rotulan</li>
+                    <li>argumentan por escrito</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 6: MÓDULO 2 - REGLAS 3, 4 Y 5 -->
+        <article class="slide" data-mod="2">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 6 · Módulo 2</span>
+            <span class="slide-mod-badge">Estación 2: Escritura Objetiva (25 min) · 2/2</span>
+          </div>
+          <h3>5 Reglas de Oro de Redacción Objetiva (Reglas 3, 4 y 5)</h3>
+
+          <div class="grid-3">
+            <div class="sub-card info">
+              <h4>Regla 3 · Recursos y formato explícitos</h4>
+              <p>Detalla con qué material interactúa el estudiante y qué producto concreto genera:</p>
+              <ul>
+                <li>Matriz comparativa de doble entrada.</li>
+                <li>Diagrama unifilar codificado por color.</li>
+                <li>Guía en <strong>macrotipo con pictogramas</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="sub-card warn">
+              <h4>Regla 4 · Segmentación temporal (90 min)</h4>
+              <p>Indica la duración exacta de cada momento con cortes visibles y el <strong>blindaje de los últimos 10–12 minutos</strong> para el cierre metacognitivo.</p>
+            </div>
+
+            <div class="sub-card purple">
+              <h4>Regla 5 · Preguntas literales entre comillas</h4>
+              <p>Escribe las preguntas exactas que formularás para activar <strong>pensamiento profundo</strong> (análisis, creatividad, metacognición) o <strong>cuestionar sesgos de género</strong>.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <div style="font-size:12px;font-weight:800;color:var(--tinta2);text-transform:uppercase;letter-spacing:.04em">Arquitectura sugerida de Ruta de Aprendizaje (90 minutos):</div>
+            <div class="timeline-90">
+              <div class="tl-seg" style="width:16.7%;background:#0F2C47">Inicio + Check-list 3' <small>0–15 min</small></div>
+              <div class="tl-seg" style="width:33.3%;background:#015EA9">Desarrollo · Bloque 1 <small>15–45 min (30')</small></div>
+              <div class="tl-seg" style="width:36.7%;background:#1F6B8F">Desarrollo · Bloque 2 + Transferencia <small>45–78/80 min</small></div>
+              <div class="tl-seg" style="width:13.3%;background:#0F8A5F">Cierre Blindado <small>Últ. 10–12'</small></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 7: MÓDULO 3 - PRESENTACIÓN DEL PRODUCTO Y LOS 2 MODELOS -->
+        <article class="slide" data-mod="3">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 7 · Módulo 3</span>
+            <span class="slide-mod-badge">Estación 3: Construcción del Producto Final</span>
+          </div>
+          <h3>Módulo 3: Plantilla de Entrega + 2 Ejemplos Modelo</h3>
+          <p class="slide-lead">Completa la <strong>Matriz de Diseño de Experiencia de Aprendizaje (90 minutos)</strong> para una clase de tu asignatura o módulo TP, resolviendo los 4 nudos críticos y los criterios Destacado.</p>
+
+          <div class="sub-card info" style="margin-bottom:14px">
+            <h4>Estructura obligatoria de la Plantilla Asincrónica</h4>
+            <div class="grid-3" style="margin-top:8px">
+              <div><strong>1. Identificación:</strong> Docente / Equipo Co-docencia (PIE) + Nivel y Modalidad (Decreto 10/2022 o 257/2009).</div>
+              <div><strong>2. Objetivo de Aprendizaje:</strong> <code>[Verbo habilidad] + [Contenido conceptual/procedimental] + [Actitud transversal]</code>.</div>
+              <div><strong>3. Descripción Objetiva (90 min):</strong> Inicio con seguridad, Desarrollo en 2 bloques + Transferencia + PIE, y Cierre blindado.</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-card ok">
+              <h4>⚡ Modelo 1 · Módulo Técnico-Profesional <span class="badge green">Slides 8 y 9</span></h4>
+              <p><strong>3° Nivel Medio TP · Electricidad</strong> (Decreto 257/2009) · Co-docencia con educadora diferencial PIE. Diagrama unifilar de alumbrado domiciliario (RIC N° 02 y simbología SEC).</p>
+            </div>
+            <div class="sub-card purple">
+              <h4>🧬 Modelo 2 · Formación General / Ciencias <span class="badge purple">Slides 10 y 11</span></h4>
+              <p><strong>1° Nivel Medio TP · Ciencias Naturales</strong> (Decreto 10/2022) · Aula/laboratorio con apoyo PIE. Construcción de modelo tridimensional de célula eucarionte.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 8: MODELO 1 - PARTE A -->
+        <article class="slide" data-mod="3">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 8 · Módulo 3 · Modelo 1 (A)</span>
+            <span class="slide-mod-badge">⚡ TP Electricidad · 3° Nivel Medio</span>
+          </div>
+          <h3>Ejemplo Modelo 1: Electricidad (Contexto, OA e Inicio 0–15 min)</h3>
+
+          <div class="sub-card info" style="margin-bottom:12px">
+            <h4>Objetivo de Aprendizaje (Habilidad + Conocimiento + Actitud) · Decreto 257/2009 + PIE</h4>
+            <p>«<strong>Elaborar</strong> un diagrama unifilar de alumbrado domiciliario aplicando la normativa eléctrica vigente (RIC N° 02 y simbología SEC), <strong>demostrando rigor técnico, respeto por las normas de seguridad e higiene y colaboración entre pares</strong> en el taller.»</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-card danger">
+              <h4>Previsión logística + Seguridad (0–15 min)</h4>
+              <ul>
+                <li>Kits dispuestos previamente en cada estación: simbología SEC plastificada, guías estándar y <strong>macrotipo codificado por color</strong>, ruta en 3 bloques visible en pizarra.</li>
+                <li>Tríadas heterogéneas designan rotativamente <strong>Gestor/a de Tiempo</strong> e <strong>Inspector/a de Seguridad e Higiene</strong>.</li>
+                <li><strong>3 minutos</strong> de lista de cotejo preventiva autónoma (vías de evacuación, aislación de herramientas, orden).</li>
+              </ul>
+            </div>
+            <div class="sub-card purple">
+              <h4>Activación contextualizada y Equidad de género</h4>
+              <p>Proyección de fotografía real de una instalación eléctrica defectuosa de la comuna + caso técnico de una <strong>maestra instaladora eléctrica autorizada por la SEC</strong>.</p>
+              <div class="cita">«¿Qué riesgos eléctricos identifican en esta imagen a partir de sus experiencias cotidianas o laborales y qué ocurriría si no aplicamos la normativa SEC?»</div>
+              <div class="cita">«¿Por qué históricamente se ha asociado el rubro eléctrico solo a los hombres y qué competencias técnicas reales determinan un buen desempeño en este oficio?»</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 9: MODELO 1 - PARTE B -->
+        <article class="slide" data-mod="3">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 9 · Módulo 3 · Modelo 1 (B)</span>
+            <span class="slide-mod-badge">⚡ TP Electricidad · Desarrollo y Cierre</span>
+          </div>
+          <h3>Ejemplo Modelo 1: Electricidad (Desarrollo 15–75' y Cierre 80–90')</h3>
+
+          <div class="grid-3">
+            <div class="sub-card info">
+              <h4>Desarrollo · Bloque 1 <span class="badge blue">30 min</span></h4>
+              <p>Analizan plano de vivienda básica (2 dormitorios, baño, cocina, estar), comparan recintos y clasifican centros de alumbrado e interruptores con simbología SEC por color y micro-tutorial.</p>
+              <div class="cita">«Si ingresas por esta puerta en la oscuridad, ¿desde qué punto necesitas accionar la luminaria y qué símbolo corresponde según la tabla?»</div>
+            </div>
+
+            <div class="sub-card warn">
+              <h4>Desarrollo · Bloque 2 <span class="badge amber">30 min</span></h4>
+              <p>Tras señal del Gestor/a de Tiempo, trazan el diagrama unifilar definitivo (canalizaciones, cajas de derivación, tablero general).</p>
+              <ul>
+                <li><strong>Transferencia Laboral (rápidos):</strong> redactan lista de materiales y calculan conductores para presupuesto real a cliente.</li>
+                <li><strong>Apoyo PIE:</strong> acompañamiento focalizado a estudiantes con NEE o ingreso tardío.</li>
+              </ul>
+            </div>
+
+            <div class="sub-card ok">
+              <h4>Cierre Blindado <span class="badge green">80–90 min</span></h4>
+              <p>Alarma 10 min antes detiene el taller. <strong>Ticket de Salida</strong> individual: (1) identificar 3 errores normativos en mini-diagrama y (2) pregunta metacognitiva:</p>
+              <div class="cita">«¿Qué estrategia o apoyo visual (código de colores, simbología o trabajo con mi par) te permitió resolver el trazado de hoy y qué paso aún te genera dificultad?»</div>
+              <p style="margin-top:6px">Plenario breve (2 equipos) + verificación de entrega ordenada por Inspectores.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 10: MODELO 2 - PARTE A -->
+        <article class="slide" data-mod="3">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 10 · Módulo 3 · Modelo 2 (A)</span>
+            <span class="slide-mod-badge">🧬 Ciencias Naturales · 1° Nivel Medio TP</span>
+          </div>
+          <h3>Ejemplo Modelo 2: Ciencias Naturales (OA e Inicio 0–13 min)</h3>
+
+          <div class="sub-card info" style="margin-bottom:12px">
+            <h4>Objetivo de Aprendizaje (Habilidad + Conocimiento + Actitud) · Decreto 10/2022 + PIE</h4>
+            <p>«<strong>Explicar</strong> la función de las principales estructuras de la célula eucarionte mediante la construcción de un modelo tridimensional, <strong>aplicando normas de seguridad en el uso de herramientas y colaborando activamente con sus pares</strong>.»</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-card danger">
+              <h4>Inicio y Habilitación · Pauta Cero (0–13 min)</h4>
+              <ul>
+                <li>Tríadas heterogéneas reciben kits pre-revisados (<strong>Pauta Cero</strong>): materiales reciclados, etiquetas, guías en <strong>macrotipo con pictogramas de organelos</strong> y ruta visible.</li>
+                <li>Designación rotativa de <strong>Gestor/a de Tiempo</strong> e <strong>Inspector/a de Seguridad</strong>.</li>
+                <li><strong>3 minutos</strong> de lista de cotejo preventiva (corta cartones, pistolas de silicona fría/caliente, despeje de mesa).</li>
+              </ul>
+            </div>
+            <div class="sub-card purple">
+              <h4>Activación y Equidad de género (Adriana Hoffmann)</h4>
+              <p>Observación de células animales/vegetales + proyección de la biografía breve de la bióloga chilena <strong>Adriana Hoffmann</strong>.</p>
+              <div class="cita">«¿Qué funciones vitales creen que ocurren dentro de una célula para que nuestro cuerpo se mantenga vivo?»</div>
+              <div class="cita">«¿Por qué durante décadas se invisibilizó el aporte de las mujeres en las ciencias naturales y qué habilidades científicas demuestran hoy las investigadoras?»</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 11: MODELO 2 - PARTE B -->
+        <article class="slide" data-mod="3">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 11 · Módulo 3 · Modelo 2 (B)</span>
+            <span class="slide-mod-badge">🧬 Ciencias Naturales · Desarrollo y Cierre</span>
+          </div>
+          <h3>Ejemplo Modelo 2: Ciencias Naturales (Desarrollo 13–78' y Cierre 78–90')</h3>
+
+          <div class="grid-3">
+            <div class="sub-card info">
+              <h4>Bloque 1 · Análisis y Diseño <span class="badge blue">13–43'</span></h4>
+              <p>Analizan ficha técnica adaptada (código de color y palabras clave) sobre núcleo, mitocondria, ribosomas, retículo endoplasmático y membrana; comparan funciones y crean boceto etiquetado.</p>
+              <div class="cita">«¿Qué tipo de organismo estamos modelando y cómo obtiene energía esa célula?»</div>
+            </div>
+
+            <div class="sub-card warn">
+              <h4>Bloque 2 · Construcción <span class="badge amber">43–78'</span></h4>
+              <p>Tras alarma intermedia del Gestor/a de Tiempo, disponen de 35 min para ensamblar, rotular y explicar su modelo celular 3D.</p>
+              <ul>
+                <li><strong>Transferencia Laboral (rápidos):</strong> caso sobre intoxicación alimentaria o fatiga muscular en trabajadores agrícolas de <strong>Parral</strong>.</li>
+                <li><strong>Apoyo PIE:</strong> andamiaje focalizado para NEE / ingreso tardío.</li>
+              </ul>
+            </div>
+
+            <div class="sub-card ok">
+              <h4>Cierre Blindado <span class="badge green">78–90 min</span></h4>
+              <p>Alarma 10 min antes. Limpieza bajo supervisión del Inspector/a de Seguridad + <strong>Ticket de Salida</strong> (relacionar 3 organelos con su función vital + metacognición):</p>
+              <div class="cita">«¿Qué recurso o estrategia de equipo te ayudó más a comprender el funcionamiento celular hoy y qué aspecto aún necesitas reforzar?»</div>
+              <p style="margin-top:6px">Dos grupos exponen brevemente su conclusión.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 12: SÍNTESIS COMPARATIVA DE LOS 2 MODELOS -->
+        <article class="slide" data-mod="3">
+          <div class="slide-top">
+            <span class="slide-num">Diapositiva 12 · Módulo 3 · Cierre</span>
+            <span class="slide-mod-badge">Síntesis de los 2 Modelos y Lista de Verificación</span>
+          </div>
+          <h3>Cómo ambos modelos aseguran el Nivel Destacado</h3>
+
+          <div class="tbl-wrap">
+            <table class="rubrica">
+              <thead>
+                <tr>
+                  <th>Criterio / Nudo Crítico</th>
+                  <th>⚡ Modelo 1 · TP Electricidad (3° NM)</th>
+                  <th>🧬 Modelo 2 · Ciencias Naturales (1° NM TP)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Previsión y Seguridad (1.1.2 / 1.1.4)</td>
+                  <td>Kits SEC + macrotipo listos; check-list 3' (evacuación, aislación, orden) + Inspector/a.</td>
+                  <td>Pauta Cero (kits reciclados + pictogramas); check-list 3' (corta cartón, silicona) + Inspector/a.</td>
+                </tr>
+                <tr>
+                  <td>Equidad de Género (Módulo 2)</td>
+                  <td>Roles rotativos + caso maestra instaladora eléctrica autorizada SEC + pregunta literal.</td>
+                  <td>Roles rotativos + biografía bióloga chilena Adriana Hoffmann + pregunta literal.</td>
+                </tr>
+                <tr>
+                  <td>Asincronía de Ritmos (1.1.3)</td>
+                  <td>Transferencia: lista de materiales y presupuesto real + apoyo focalizado PIE.</td>
+                  <td>Transferencia: caso agrícola de Parral (fatiga/intoxicación) + andamiaje PIE.</td>
+                </tr>
+                <tr>
+                  <td>Cierre Blindado (1.1.1 / 1.1.3)</td>
+                  <td>Alarma a los 80' + Ticket (3 errores normativos + pregunta metacognitiva) + plenario.</td>
+                  <td>Alarma 10' antes + limpieza + Ticket (3 organelos + pregunta metacognitiva) + plenario.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="idea-fuerza">
+            <strong>Siguiente paso:</strong> Revisa abajo el <strong>texto íntegro anotado</strong> de los 2 modelos y arma tu experiencia en la <strong>Plantilla Interactiva de 90 minutos</strong> (con checklist automático de nivel Destacado).
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECCIÓN 2: LECTURA ANOTADA DE LOS 2 EJEMPLOS MODELO              -->
+    <!-- ================================================================ -->
+    <section id="modelos" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Módulo 3 · Referentes de Redacción Objetiva</div>
+          <h2>Lectura íntegra anotada: Los 2 Ejemplos Modelo</h2>
+          <p>Alterna entre ambos modelos para revisar el texto completo del documento con sus marcas de <strong>Seguridad</strong>, <strong>Equidad de género</strong>, <strong>Co-docencia PIE</strong>, <strong>Transferencia laboral</strong> y <strong>Cierre blindado</strong>.</p>
+        </div>
+      </div>
+
+      <div class="model-tabs" role="tablist">
+        <button type="button" class="model-tab active" data-model="m1">
+          <div class="mt-k">Ejemplo Modelo 1 · Módulo TP</div>
+          <div class="mt-t">⚡ Electricidad · 3° Nivel Medio TP</div>
+          <div class="mt-s">Decreto 257/2009 · Diagrama unifilar RIC N° 02 y simbología SEC · Co-docencia PIE</div>
+        </button>
+        <button type="button" class="model-tab" data-model="m2">
+          <div class="mt-k">Ejemplo Modelo 2 · Ciencias</div>
+          <div class="mt-t">🧬 Ciencias Naturales · 1° Nivel Medio TP</div>
+          <div class="mt-s">Decreto 10/2022 · Modelo tridimensional de célula eucarionte · Apoyo PIE</div>
+        </button>
+      </div>
+
+      <div class="model-legend">
+        <span class="hl-seg">Seguridad / Pauta Cero</span>
+        <span class="hl-gen">Equidad de género</span>
+        <span class="hl-pie">Mediación y Co-docencia PIE</span>
+        <span class="hl-tra">Transferencia laboral</span>
+        <span class="hl-cie">Cierre blindado y metacognición</span>
+      </div>
+
+      <div id="modelContent" class="model-body"></div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- SECCIÓN 3: PLANTILLA INTERACTIVA DE ENTREGA ASINCRÓNICA          -->
+    <!-- ================================================================ -->
+    <section id="plantilla" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">Módulo 3 · Producto Final (90 minutos)</div>
+          <h2>Plantilla Interactiva: Construye tu Experiencia de Aprendizaje</h2>
+          <p>Redacta tu experiencia siguiendo las 5 reglas de oro. El verificador lateral te muestra en tiempo real qué criterios de <strong>Nivel Destacado</strong> ya están cubiertos.</p>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <div>
+          <div class="form-row">
+            <div class="field">
+              <label for="pDocente">Docente / Equipo Co-docencia (PIE)</label>
+              <input id="pDocente" type="text" placeholder="Ej. Prof. Ana Pérez + Ed. Diferencial PIE">
+            </div>
+            <div class="field">
+              <label for="pNivel">Nivel y Modalidad (Decreto 10/2022 o 257/2009)</label>
+              <select id="pNivel">
+                <option value="">Selecciona nivel y modalidad…</option>
+                <option value="7° y 8° Básico EPJA (Decreto 10/2022)">7° y 8° Básico EPJA (Decreto 10/2022)</option>
+                <option value="1° y 2° Nivel Medio HC (Decreto 10/2022)">1° y 2° Nivel Medio HC (Decreto 10/2022)</option>
+                <option value="3° y 4° Nivel Medio HC (Decreto 257/2009)">3° y 4° Nivel Medio HC (Decreto 257/2009)</option>
+                <option value="1° y 2° Nivel Medio TP · Electricidad (Decreto 10/2022)">1° y 2° Nivel Medio TP · Electricidad (Decreto 10/2022)</option>
+                <option value="3° Nivel Medio TP · Electricidad (Decreto 257/2009)">3° Nivel Medio TP · Electricidad (Decreto 257/2009)</option>
+                <option value="4° Nivel Medio TP · Electricidad (Decreto 257/2009)">4° Nivel Medio TP · Electricidad (Decreto 257/2009)</option>
+                <option value="1° y 2° Nivel Medio TP · Atención de Párvulos (Decreto 10/2022)">1° y 2° Nivel Medio TP · Atención de Párvulos (Decreto 10/2022)</option>
+                <option value="3° Nivel Medio TP · Atención de Párvulos (Decreto 257/2009)">3° Nivel Medio TP · Atención de Párvulos (Decreto 257/2009)</option>
+                <option value="4° Nivel Medio TP · Atención de Párvulos (Decreto 257/2009)">4° Nivel Medio TP · Atención de Párvulos (Decreto 257/2009)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pAsig">Asignatura o Módulo TP</label>
+            <input id="pAsig" type="text" placeholder="Ej. Instalaciones Eléctricas / Lengua y Literatura / Salud en Párvulos">
+          </div>
+
+          <div class="field">
+            <label for="pOA">1. Objetivo de Aprendizaje de la Experiencia (Habilidad + Conocimiento + Actitud)</label>
+            <small>Fórmula: [Verbo observable de habilidad] + [contenido conceptual/procedimental] + [actitud transversal de seguridad, colaboración o respeto a la diversidad].</small>
+            <textarea id="pOA" placeholder="Ej. Elaborar... aplicando... demostrando rigor, autocuidado y colaboración entre pares..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pInicio">2. Inicio y Habilitación (minutos 0 a 15)</label>
+            <small>Incluye: materiales pre-dispuestos (Pauta Cero / macrotipo), roles rotativos, check-list preventivo de 3 min, activación y pregunta literal «entre comillas» (incluyendo equidad de género).</small>
+            <textarea id="pInicio" placeholder="Al inicio de la clase (minutos 0 a 15), las y los estudiantes..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pBloque1">3. Desarrollo · Bloque 1 (aprox. minutos 15 a 45)</label>
+            <small>Describe con sujeto = estudiantes qué analizan, comparan o diseñan, con qué material concreto y qué pregunta orientadora formulan docente/PIE sin dar la respuesta directa.</small>
+            <textarea id="pBloque1" placeholder="Durante el primer bloque de desarrollo (30 minutos), las y los estudiantes..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pBloque2">4. Desarrollo · Bloque 2 + Desafío de Transferencia Laboral (aprox. minutos 45 a 78/80)</label>
+            <small>Describe el producto principal, el Desafío de Transferencia Laboral (entorno Parral / trabajo) para quienes terminan antes y el andamiaje focalizado PIE para NEE o ingreso tardío.</small>
+            <textarea id="pBloque2" placeholder="Tras la señal del Gestor/a de Tiempo, en el segundo bloque las y los estudiantes..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="pCierre">5. Cierre Metacognitivo Blindado (últimos 10 a 12 minutos)</label>
+            <small>Incluye: alarma 10 min antes del timbre, Ticket de Salida, pregunta metacognitiva literal «entre comillas» y verificación de orden/entrega del Inspector de Seguridad.</small>
+            <textarea id="pCierre" placeholder="Al sonar la alarma 10 minutos antes del término (minutos 80 a 90), las y los estudiantes..."></textarea>
+          </div>
+
+          <div class="builder-actions no-print">
+            <button id="btnCopiar" type="button" class="btn pri">📋 Copiar experiencia completa</button>
+            <button id="btnDescargarPlantillaPdf" type="button" class="btn verde">⬇ Descargar mi plantilla (.pdf)</button>
+            <button id="btnCargarEjemplo" type="button" class="btn">⚡ Cargar ejemplo guía</button>
+            <button id="btnLimpiar" type="button" class="btn">🗑 Limpiar borrador</button>
+          </div>
+        </div>
+
+        <aside class="checklist-box" aria-label="Verificador de criterios Nivel Destacado">
+          <h3>Verificador Nivel Destacado</h3>
+          <div class="ck-score">
+            <span>Criterios verificados</span>
+            <span id="ckScoreText" style="color:var(--azul)">0 / 7</span>
+          </div>
+          <div id="ckList"></div>
+          <p style="margin:12px 0 0;font-size:12px;color:var(--tinta3)">Tu borrador se guarda automáticamente en este navegador. Al copiarlo, puedes pegarlo directamente en tu respuesta de la jornada del 17 de diciembre.</p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <span>CEIA Juanita Zúñiga Fuentes · Parral · SLEP Los Álamos · Unidad Técnico-Pedagógica</span>
+    <span>Jornada jueves 17 de diciembre · Experiencias de Aprendizaje EPJA 2026</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- PptxGenJS + jsPDF CDNs for real 16:9 .pptx and multi-page .pdf downloads -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="experiencias.js"></script>
+</body>
+</html>
