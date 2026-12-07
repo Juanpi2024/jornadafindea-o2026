@@ -458,9 +458,45 @@ function tarjetaEstadistica() {
   </a>`;
 }
 
+const CURSO_EVAL_PISTA = {
+  soporte: {
+    objetivo: 'Vas a proponer acuerdos concretos de logística para días de evaluación —fotocopias con anticipación, estado de salas y talleres, equipos y resguardo— para terminar con los pedidos de último minuto.',
+    criterio: 'No necesitas citar artículos de calificaciones. Una buena respuesta señala un canal único de solicitud, cuánta anticipación mínima se requiere y quién coordina en cada turno (mañana, tarde y vespertina).',
+    lleva: ['Qué condiciones materiales o de turno suelen fallar en días de prueba',
+            'Un canal formal y un plazo mínimo de anticipación para pedidos',
+            'Qué acuerdo concreto depende de tu función para 2027'],
+    releer: ''
+  },
+  convivencia: {
+    objetivo: 'Vas a dejar clara la ruta de actuación de Convivencia y Dupla en los tres puntos clave del Reglamento de Evaluación: desregulación (Art. 6.5), evaluación especial o cierre anticipado (Art. 4.5 y Anexo 1) e informe por asistencia menor al 80 % (Art. 7).',
+    criterio: 'Una buena respuesta precisa el artículo aplicable, qué datos mínimos debe entregar quien deriva, en qué plazo se responde y cómo se devuelve el seguimiento a UTP y Dirección.',
+    lleva: ['Cómo activar contención y nueva fecha ante rechazo a evaluarse (Art. 6.5)',
+            'Qué informe aporta el equipo en cierre anticipado y asistencia < 80 % (Anexo 1 y Art. 7)',
+            'Una ficha o ruta única de derivación con docentes y UTP para 2027'],
+    releer: 'Reglamento de Evaluación: Art. 4.5, Art. 6.5, Art. 7 y Anexo 1 (láminas 4, 8 y 12).'
+  },
+  linea: {
+    objetivo: 'Vas a ordenar el flujo real de justificaciones médicas o laborales (Arts. 6.4 y 6.6), avisos rápidos ante desregulación en pruebas (Art. 6.5) y traspaso de asistencia entre mañana, tarde y vespertina.',
+    criterio: 'No se pide evaluar teoría pedagógica. Una buena respuesta precisa dónde se registra el respaldo, a quién se avisa en cada turno y dentro de qué plazo.',
+    lleva: ['Plazo de 5 días hábiles para respaldos de inasistencia justificada (Arts. 6.4 y 6.6)',
+            'A quién avisar de inmediato si un estudiante abandona una prueba frustrado (Art. 6.5)',
+            'Cómo asegurar que justificaciones y datos de asistencia no se pierdan entre turnos'],
+    releer: 'Reglamento de Evaluación: Arts. 6.4, 6.5, 6.6 y Anexo 1 (láminas 3, 4, 8 y 12).'
+  }
+};
+
+function cursoDe(j) {
+  if (!j) return null;
+  if (j.id === 'evaluacion-dia-1' && app.datos) {
+    const pista = pistaEvaluacion(app.datos.nombre, app.datos.perfil && app.datos.perfil.id);
+    if (CURSO_EVAL_PISTA[pista]) return CURSO_EVAL_PISTA[pista];
+  }
+  return CURSO[j.id] || null;
+}
+
 /** El objetivo, arriba del todo: un mini curso parte diciendo a qué se va. */
 function bloqueObjetivo(j) {
-  const c = CURSO[j.id];
+  const c = cursoDe(j);
   if (!c || !c.objetivo) return '';
   return `<div class="mcObj">
     <p class="eyebrow">Al terminar este día</p>
@@ -469,7 +505,7 @@ function bloqueObjetivo(j) {
 
 /** El criterio, encima de las preguntas: qué se espera de lo que escribas. */
 function bloqueCriterio(j) {
-  const c = CURSO[j.id];
+  const c = cursoDe(j);
   if (!c || !c.criterio) return '';
   if (!(j.preguntas || []).some(p => p.tipo === 'texto')) return '';
   return `<div class="mcCrit">
@@ -479,7 +515,7 @@ function bloqueCriterio(j) {
 
 /** El cierre, antes de enviar: qué te llevas y qué conviene releer. */
 function bloqueCierre(j) {
-  const c = CURSO[j.id];
+  const c = cursoDe(j);
   if (!c || !(c.lleva || []).length) return '';
   return `<div class="mcFin">
     <p class="eyebrow">Antes de enviar · qué te llevas de hoy</p>
@@ -2310,6 +2346,33 @@ const GUION = {
     cierreTx: `<p>El diagnóstico solo cobra sentido cuando orienta la <b>toma de decisiones en aula</b> (Unidad Cero si el logro es &lt; 60 %) y en la <b>gestión institucional</b> (Planes de Acompañamiento y PME).</p>`,
     pie: `Tu recorrido se guarda junto con tus respuestas como respaldo del trabajo técnico de la jornada.`
   }
+  },
+  evalSoporte: {
+    eyebrow: (eje) => `soporte logístico · ${eje}`,
+    apertura: (eje) => `<b>Vas a recorrer un día de evaluaciones ${eje} desde auxiliares y soporte.</b>
+      En cada momento verás una dificultad logística habitual entre turnos y decidirás qué harías desde tu puesto.
+      No hay respuestas correctas ni artículos de notas: buscamos ordenar el canal de pedidos y la anticipación para 2027.`,
+    irBtn: 'Empezar por el primer momento →',
+    aviso: `<b>Caso ficticio de logística en días de prueba.</b> No evalúa el trabajo de nadie: busca detectar
+      dónde un canal único y mayor anticipación evitan carreras de último minuto entre mañana, tarde y vespertina.`,
+    pq: 'Con lo que ocurre hasta <b>aquí</b>, y desde tu función: ¿qué haces?',
+    pqn: `No hay una respuesta única. Interesa visibilizar dónde hoy falta aviso previo, un canal formal o coordinación entre turnos.`,
+    verBtn: 'Ver qué faltó en este punto',
+    revelaK: 'Por qué este punto afecta la evaluación',
+    revelaVacio: 'Sin registro adicional en este punto.',
+    oportK: 'Acuerdo posible para marzo 2027',
+    oportN: 'Guárdate la idea: te la pediremos en la matriz de abajo.',
+    sigBtn: () => 'Avanzar al siguiente momento →',
+    finBtn: 'Ver el resumen completo →',
+    cierreEyebrow: 'tu recorrido logístico',
+    sinMover: `<p class="vt">Recorriste el día de pruebas sin margen para intervenir desde tu puesto.</p>
+       <p class="vs">Cuando no llega un aviso previo ni existe un canal formal, es normal no poder adelantarse. Déjalo escrito abajo para acordar la solución.</p>`,
+    conMover: (n) => `<p class="vt">El primer momento en que intervendrías desde tu función fue <b>${n}</b>.</p>
+       <p class="vs">Anota abajo qué canal, plazo de anticipación o coordinación entre turnos haría mucho más fluido tu trabajo.</p>`,
+    resultadoK: 'Clave para 2027:',
+    cierreK: 'Lo que sigue',
+    cierreTx: `<p>Acabas de recorrer <b>4 momentos críticos</b> donde un canal formal único y la anticipación ahorran urgencias y retrasos en las tres jornadas.</p>`,
+    pie: `Tu recorrido se guarda junto con tus respuestas y sirve para ordenar los protocolos de apoyo logístico del CEIA para 2027.`
   }
 };
 const g = (caso, k) => (GUION[(caso||{}).tema] || {})[k] ?? GUION._[k];
@@ -2433,12 +2496,12 @@ function pintarCaso() {
  *  explicar nada. El clip no se carga hasta que se toca. */
 /** El caso que le toca a esta persona en esa jornada. */
 function casoDe(jornadaId) { return (app.datos.casos || {})[jornadaId] || app.datos.caso || null; }
-const casoDeLaJornada = (jornadaId) => (casoDe(jornadaId) || {}).id || '';
+const casoDeLaJornada = (jornadaId) => (app.jornada && app.jornada.id === jornadaId && sim && sim.caso && sim.caso.id) || (casoDe(jornadaId) || {}).id || '';
 
 /** Cuántos casos tiene el juego al que pertenece este: el PEI y el RICE
  *  tienen tres; Evaluación cuatro, y AULA cuatro porque la primera línea y
  *  soporte tienen el suyo, el de la cadena que sostiene la clase. */
-const CUANTOS_CASOS = {evaluacion: 4, aula: 4, saat: 5, diagnostico: 2};
+const CUANTOS_CASOS = {evaluacion: 4, evalSoporte: 1, aula: 4, saat: 5, diagnostico: 2};
 function totalCasos(caso) { return CUANTOS_CASOS[caso.tema] || 3; }
 
 function pintarApertura() {
@@ -3061,17 +3124,18 @@ function adaptarPreguntasAula(ps) {
 
 function pistaEvaluacion(nombre, perfilId) {
   const n = nrm(nombre);
-  const esAux = n.includes('vallejos') || n.includes('monjes')
+  const esAuxOSop = n.includes('vallejos') || n.includes('monjes')
     || (n.includes('contreras') && n.includes('samuel'))
-    || n.includes('hernandez guerrero');
-  if (perfilId === 'soporte' || esAux) return 'soporte';
+    || n.includes('hernandez guerrero')
+    || n.includes('urrutia') || n.includes('scarlazzetta');
+  if (perfilId === 'soporte' || esAuxOSop) return 'soporte';
   if (perfilId === 'convivencia') return 'convivencia';
   if (perfilId === 'linea') return 'linea';
   return 'estandar';
 }
 
 const CASO_EVAL_SOPORTE = {
-  id: 'eval-soporte-logistica', numero: 4, eje: 'momento a momento', tema: 'aula',
+  id: 'eval-soporte-logistica', numero: 1, eje: 'momento a momento', tema: 'evalSoporte',
   imagen: 'aula/img/caso-4.svg', imagenAlt: 'Condiciones logísticas que protegen el bloque de evaluaciones',
   titulo: 'Día de pruebas y taller: fotocopias de último minuto, salas y recursos',
   ficha: 'Caso ficticio pensado para auxiliares de servicio y soporte técnico/administrativo. Recorre un día normal de evaluaciones en las tres jornadas del CEIA para ordenar el apoyo logístico sin depender de avisos de pasillo.',
