@@ -1181,7 +1181,9 @@ function verJornada(j) {
     || (j.id === 'evaluacion-dia-1' && pistaEval === 'soporte' ? CASO_EVAL_SOPORTE : null)
     || casoDe(j.id);
   const usaCaso = !!caso;   // el caso se muestra si la persona lo tiene asignado, no por las preguntas de opinión
-  if (j.id === 'evaluacion-dia-1') sim = null;
+  // El simulador se reinicia en cada jornada: si quedaba el de la jornada
+  // anterior, casoDeLaJornada guardaba el caso equivocado al enviar.
+  sim = null;
 
   $('#jCab').innerHTML = `
     <button class="linkbtn" onclick="location.hash='#dia-${esc(j.id)}'">← Volver a la nómina del día</button>
@@ -1258,7 +1260,7 @@ function verJornada(j) {
     if (!caso) {
       $('#jCaso').innerHTML = `<div class="aviso">Todavía no tienes un caso asignado. Avisa al equipo directivo.</div>`;
     } else {
-      sim = {caso, paso: -1, decidido: [], abierto: false};
+      sim = {caso, jornadaId: j.id, paso: -1, decidido: [], abierto: false};
       pintarCaso();
     }
   }
@@ -2522,8 +2524,16 @@ function pintarCaso() {
 /** Apertura: el lugar donde el estudiante ya no está. Seis segundos, sin
  *  explicar nada. El clip no se carga hasta que se toca. */
 /** El caso que le toca a esta persona en esa jornada. */
-function casoDe(jornadaId) { return (app.datos.casos || {})[jornadaId] || app.datos.caso || null; }
-const casoDeLaJornada = (jornadaId) => (app.jornada && app.jornada.id === jornadaId && sim && sim.caso && sim.caso.id) || (casoDe(jornadaId) || {}).id || '';
+function casoDe(jornadaId) {
+  const porJornada = app.datos.casos || {};
+  if (porJornada[jornadaId]) return porJornada[jornadaId];
+  // Sin caso asignado a esta jornada no se muestra ninguno. Antes caía a
+  // app.datos.caso, el caso del PEI, y el 9 de diciembre la jornada del
+  // reglamento terminó mostrando un caso que ya habían trabajado.
+  // app.datos.caso solo vale para el PEI, que es de donde viene.
+  return jornadaId === 'pei-dia-2' ? (app.datos.caso || null) : null;
+}
+const casoDeLaJornada = (jornadaId) => (sim && sim.jornadaId === jornadaId && sim.caso && sim.caso.id) || (casoDe(jornadaId) || {}).id || '';
 
 /** Cuántos casos tiene el juego al que pertenece este: el PEI y el RICE
  *  tienen tres; Evaluación cuatro, y AULA cuatro porque la primera línea y
