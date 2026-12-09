@@ -528,7 +528,7 @@ function bloqueCierre(j) {
  *  "preguntas", sin guardar nada nuevo. */
 function pintarConocimiento(d) {
   const viejo = document.getElementById('panelCon'); if (viejo) viejo.remove();
-  const rs = (d.respuestas || []).filter(r => r.jornadaId);
+  const rs = (d.respuestas || []).filter(r => r.jornadaId && (!panelFiltro || r.jornadaId === panelFiltro));
   const ps = (d.preguntas || []).filter(p => p.tipo === 'vf');
   if (!ps.length || !rs.length) return;
 
@@ -1756,6 +1756,8 @@ function pistaLocal(modo, p, borrador, motivo) {
 
 /* ---------------------------------------------------------- panel director */
 let panelDatos = null;
+// Día que mira el panel. Vacío = todas las jornadas juntas, como antes.
+let panelFiltro = '';
 
 async function abrirPanel(e) {
   e.preventDefault();
@@ -1909,7 +1911,14 @@ function pintarPanel() {
   const js = d.jornadas;
   const fs = d.funcionarios;
   // Se ignoran filas sueltas sin jornada: no son respuestas de nadie.
-  const rs = (d.respuestas || []).filter(r => r.jornadaId);
+  const rsTodas = (d.respuestas || []).filter(r => r.jornadaId);
+  // Solo tienen chip los días que ya tienen alguna respuesta.
+  const jsConR = js.filter(j => rsTodas.some(r => r.jornadaId === j.id));
+  if (panelFiltro && !jsConR.some(j => j.id === panelFiltro)) panelFiltro = '';
+  // Todo el panel mira el día elegido; sin filtro, mira el consolidado.
+  const rs = panelFiltro ? rsTodas.filter(r => r.jornadaId === panelFiltro) : rsTodas;
+  const jsAct = panelFiltro ? js.filter(j => j.id === panelFiltro) : js;
+  const jSel = panelFiltro ? js.find(j => j.id === panelFiltro) : null;
   const perfiles = d.perfiles || [];
   const key = (n) => String(n).toLowerCase();
 
@@ -1918,15 +1927,18 @@ function pintarPanel() {
   const dato = (r, id) => { const it = (r.items||[]).find(x => x.id === id); return it ? it.respuesta : null; };
   const segs = rs.map(r => Number(dato(r, '_tiempo'))).filter(n => n > 0);
 
-  const total = fs.length * js.length;
+  const total = fs.length * jsAct.length;
   const pct = total ? Math.round(rs.length / total * 100) : 0;
   const tarde = rs.filter(r => r.fueraDePlazo).length;
   const nomP = (id) => (perfiles.find(p => p.id === id) || {}).nombre || 'Sin perfil';
 
   // ---- avance por jornada y por perfil ----
+  // Este cuadro es el mapa general: siempre muestra todos los días, haya filtro o no.
   const porJornada = js.map(j => {
-    const n = rs.filter(r => r.jornadaId === j.id).length;
-    return {k: j.titulo.replace(/^PEI /,''), v: n, etq: `${n} de ${fs.length}`};
+    const n = rsTodas.filter(r => r.jornadaId === j.id).length;
+    const sel = j.id === panelFiltro;
+    return {k: (sel ? '▸ ' : '') + j.titulo.replace(/^PEI /,''), v: n,
+            etq: `${n} de ${fs.length}`, c: sel ? 'var(--azul)' : undefined};
   });
   const porPerfil = perfiles.map((p, i) => {
     const gente = fs.filter(f => f.perfil === p.id);
@@ -1972,10 +1984,20 @@ function pintarPanel() {
   cargarSugerencias();
   $('#panelBody').innerHTML = `
     <div class="card">
+      <h2 style="margin:0 0 4px">Qué día estás mirando</h2>
+      <p class="muted" style="margin:0 0 10px">Todo el panel de abajo cambia con lo que elijas aquí.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn sm ${panelFiltro ? '' : 'pri'}" data-dia="">Todas las jornadas</button>
+        ${jsConR.map(j => `<button class="btn sm ${panelFiltro === j.id ? 'pri' : ''}" data-dia="${esc(j.id)}"
+            title="${esc(j.titulo)}">${esc(fdate(j.fecha))} · ${esc(j.sigla || j.titulo.split(' ')[0])}</button>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
       <div class="tabCab">
         ${anillo(pct, 'avance', pct >= 80 ? 'var(--verde)' : pct >= 40 ? 'var(--azul)' : 'var(--ambar)')}
         <div class="kpis" style="flex:1">
-          <div><b>${rs.length}</b><span class="muted">respuestas de ${total} posibles</span></div>
+          <div><b>${rs.length}</b><span class="muted">respuestas de ${total} posibles${jSel ? ' · ' + esc(fdate(jSel.fecha)) : ''}</span></div>
           <div><b>${fs.length - sinResponder.length}</b><span class="muted">de ${fs.length} ya participaron</span></div>
           <div><b${tarde?' style="color:var(--ambar)"':''}>${tarde}</b><span class="muted">fuera de plazo</span></div>
           <div><b>${segs.length ? reloj(mediana(segs)) : '—'}</b><span class="muted">tiempo típico por jornada</span></div>
@@ -2031,20 +2053,20 @@ function pintarPanel() {
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:6px">
         <h2 style="margin:0;flex:1">Quién contestó y cuándo</h2>
         <button class="btn sm" id="bCsv">Descargar CSV</button>
-        ${js.map(j=>`<button class="btn sm pri" data-ficha="${esc(j.id)}">Ficha ADP · ${esc(j.titulo.replace(/^PEI /,''))}</button>`).join('')}
+        ${jsAct.map(j=>`<button class="btn sm pri" data-ficha="${esc(j.id)}">Ficha ADP · ${esc(j.titulo.replace(/^PEI /,''))}</button>`).join('')}
       </div>
       <div class="tw"><table><thead><tr><th>Funcionario</th><th>Perfil</th>
-        ${js.map(j=>`<th title="${esc(j.titulo)}">${esc(fdate(j.fecha))}</th>`).join('')}<th>Tiempo</th></tr></thead>
+        ${jsAct.map(j=>`<th title="${esc(j.titulo)}">${esc(fdate(j.fecha))}</th>`).join('')}<th>Tiempo</th></tr></thead>
         <tbody>${perfiles.flatMap(p => {
           const gente = fs.filter(f => f.perfil === p.id);
           if (!gente.length) return [];
-          return [`<tr class="grp"><td colspan="${js.length+3}">${esc(p.nombre)} · ${gente.length}</td></tr>`]
+          return [`<tr class="grp"><td colspan="${jsAct.length+3}">${esc(p.nombre)} · ${gente.length}</td></tr>`]
             .concat(gente.map(f => {
               const h = hecho[key(f.nombre)] || {};
               const mis = Object.values(h).map(r => Number(dato(r, '_tiempo'))).filter(n => n > 0);
               return `<tr><td>${esc(f.nombre)}${f.licencia?' <small class="muted">(licencia)</small>':''}</td>
                 <td class="muted">${esc(f.situacion||'')}</td>
-                ${js.map(j=>{const r=h[j.id];
+                ${jsAct.map(j=>{const r=h[j.id];
                   return r ? `<td class="c ${r.fueraDePlazo?'tarde':'si'}" title="${esc(new Date(r.fecha).toLocaleString('es-CL'))}${r.fueraDePlazo?' · fuera de plazo':''}">✓${r.reenvios?`<small> ${r.reenvios}×</small>`:''}</td>`
                             : `<td class="c no">–</td>`;}).join('')}
                 <td class="c muted">${mis.length ? reloj(mis.reduce((a,b)=>a+b,0)) : '–'}</td></tr>`;
@@ -2065,6 +2087,11 @@ function pintarPanel() {
 
     <div id="ficha"></div>`;
 
+  document.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => {
+    panelFiltro = b.dataset.dia;
+    pintarPanel();
+    $('#panelBody').scrollIntoView({block: 'start', behavior: 'smooth'});
+  });
   $('#bCsv').onclick = csv;
   const ba = $('#bAcc'); if (ba) ba.onclick = () => bajar('banco-acciones-pme.csv',
     [['Perfil','Acción propuesta'], ...acciones.map(a => [a.perfil, a.txt])]);
@@ -2175,7 +2202,7 @@ function csv() {
   };
   const filas = [['fecha','funcionario','funcion','perfil','jornada','pregunta','respuesta',
                   'palabras','fuera de plazo','reenvios']];
-  (d.respuestas||[]).filter(r => r.jornadaId).forEach(r => {
+  (d.respuestas||[]).filter(r => r.jornadaId && (!panelFiltro || r.jornadaId === panelFiltro)).forEach(r => {
     const f = d.funcionarios.find(x => x.nombre === r.nombre) || {};
     const j = d.jornadas.find(x => x.id === r.jornadaId) || {};
     (r.items||[]).forEach(it => {
@@ -2184,7 +2211,7 @@ function csv() {
         it.enunciado, it.respuesta, palabras(it.respuesta), r.fueraDePlazo?'sí':'no', r.reenvios||0]);
     });
   });
-  bajar('jornadas_respuestas.csv', filas);
+  bajar(panelFiltro ? `respuestas_${panelFiltro}.csv` : 'jornadas_respuestas.csv', filas);
 }
 
 
