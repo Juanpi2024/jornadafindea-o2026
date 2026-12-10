@@ -731,14 +731,27 @@ function hechas(jornadaId) {
   return (app.datos.respondidas || []).find(r => r.jornadaId === jornadaId) || null;
 }
 
-/** La actividad se abre SOLO el día que corresponde. Antes está cerrada
- *  porque todavía no toca; después, porque ya pasó. */
-const abiertaHoy = (j) => !!app.cfg && app.cfg.hoy === j.fecha;
+/* Prórrogas acordadas por Dirección: la jornada sigue abierta para todos
+   hasta esa fecha inclusive. Las dos del RICE quedaron abiertas hasta el
+   viernes 11 de diciembre. Para quitar una prórroga, borra su línea. */
+const PRORROGA = {
+  'rice-dia-1': '2026-12-11',
+  'rice-dia-2': '2026-12-11'
+};
+
+/** ¿Esta jornada está dentro de su prórroga? */
+const enProrroga = (j) => !!app.cfg && !!PRORROGA[j.id]
+  && app.cfg.hoy > j.fecha && app.cfg.hoy <= PRORROGA[j.id];
+
+/** La actividad se abre SOLO el día que corresponde, salvo prórroga. Antes
+ *  está cerrada porque todavía no toca; después, porque ya pasó. */
+const abiertaHoy = (j) => !!app.cfg && (app.cfg.hoy === j.fecha || enProrroga(j));
 
 /** El estado que se DIBUJA en el calendario: el candado como va a quedar. */
 function estadoJornada(j) {
-  if (abiertaHoy(j)) return hechas(j.id) ? 'lista' : 'abierta';
   if (hechas(j.id)) return 'lista';
+  if (enProrroga(j)) return 'prorroga';
+  if (abiertaHoy(j)) return 'abierta';
   return app.cfg.hoy < j.fecha ? 'porvenir' : 'cerrada';
 }
 
@@ -747,11 +760,12 @@ function puedeEntrar(j) {
   if (MODO_REVISION) return true;
   if (accesoLibre(j)) return true;
   const st = estadoJornada(j);
-  return st === 'abierta' || st === 'lista';
+  return st === 'abierta' || st === 'prorroga' || st === 'lista';
 }
 const ETIQ = {
   lista:    {t:'✓ Respondida',       c:'lista'},
   abierta:  {t:'🔓 Abierta hoy',     c:'abierta'},
+  prorroga: {t:'🔓 Plazo ampliado',  c:'abierta'},
   porvenir: {t:'🔒 Se abre el día',  c:''},
   cerrada:  {t:'🔒 Cerrada',         c:''}
 };
@@ -1085,7 +1099,11 @@ if (j.id === 'experiencia-dia-1' || j.sigla === 'EXPERIENCIA') {
   const st = estadoJornada(j);
   const puede = puedeEntrar(j);
 
-  const muestra = MODO_REVISION && st !== 'abierta' && st !== 'lista'
+  const muestra = st === 'prorroga'
+    ? `<div class="info" style="margin-bottom:12px"><b>Plazo ampliado.</b> Esta jornada era del
+        ${esc(fdateLarga(j.fecha))}, y por acuerdo de Dirección queda abierta hasta el
+        ${esc(fdateLarga(PRORROGA[j.id]))} para quienes no alcanzaron a completarla.</div>`
+    : MODO_REVISION && st !== 'abierta' && st !== 'lista'
     ? `<div class="aviso" style="margin-bottom:12px"><b>Modo revisión.</b> El ${esc(fdateLarga(j.fecha))}
         esta jornada estará ${st === 'porvenir' ? 'todavía cerrada' : 'ya cerrada'} con candado.
         Ahora la puedes abrir igual para revisarla.</div>`
