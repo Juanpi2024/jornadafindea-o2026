@@ -1203,7 +1203,9 @@ function verJornada(j) {
       ? Object.assign({}, completa, { preguntas: adaptarPreguntasEvaluacion(completa.preguntas) })
       : completa.id === 'aula-dia-1'
         ? Object.assign({}, completa, { preguntas: adaptarPreguntasAula(completa.preguntas) })
-        : completa;
+        : completa.id === 'horaria-dia-1' && !esDocenteDeAula()
+          ? Object.assign({}, completa, { preguntas: [] })
+          : completa;
   app.jornada = j;
   vista('vJornada');
   const reg = hechas(j.id);
@@ -1291,7 +1293,7 @@ function verJornada(j) {
   // Carga horaria 2027: cada docente ve y descarga SOLO la suya. El PDF lo
   // entrega el servidor después de validar nombre y RUT; no está en el sitio.
   if (j.id === 'horaria-dia-1') {
-    const esDocente = pf && pf.id === 'aula';
+    const esDocente = esDocenteDeAula();
     $('#jDosier').insertAdjacentHTML('beforeend', `
       <div class="info" id="miCarga" style="margin-top:14px">
         <b>📁 Tu carga horaria 2027</b>
@@ -3153,6 +3155,14 @@ function vistaPreviaExperiencia() {
       <a href="experiencias/index.html?descargar=pdf" target="_blank" rel="noopener">⬇ Descargar Documento PDF</a>
     </div>`;
 }   
+/* Quienes hacen clases aunque su perfil sea otro (doble función). */
+const DOCENTES_DOBLE_FUNCION = ['González Bustos Betsabé Macarena'];
+function esDocenteDeAula() {
+  const pf = app.datos && app.datos.perfil;
+  if (pf && pf.id === 'aula') return true;
+  const yo = nrm(app.yo && app.yo.nombre);
+  return DOCENTES_DOBLE_FUNCION.some(n => nrm(n) === yo);
+}
 function adaptarPreguntasAula(ps) {
   const pfId = (app.datos && app.datos.perfil && app.datos.perfil.id) || '';
   // Primera línea y soporte mantienen su ronda de condiciones e interrupciones en terreno.
