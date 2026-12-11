@@ -3157,10 +3157,13 @@ function vistaPreviaExperiencia() {
 }   
 /* Quienes hacen clases aunque su perfil sea otro (doble función). */
 const DOCENTES_DOBLE_FUNCION = ['González Bustos Betsabé Macarena'];
+/* Perfil Aula pero sin horas de aula en 2027: el día 14 no le corresponde. */
+const SIN_CARGA_AULA = ['Moya Arroyo María Angélica'];
 function esDocenteDeAula() {
   const pf = app.datos && app.datos.perfil;
-  if (pf && pf.id === 'aula') return true;
   const yo = nrm(app.yo && app.yo.nombre);
+  if (SIN_CARGA_AULA.some(n => nrm(n) === yo)) return false;
+  if (pf && pf.id === 'aula') return true;
   return DOCENTES_DOBLE_FUNCION.some(n => nrm(n) === yo);
 }
 function adaptarPreguntasAula(ps) {
