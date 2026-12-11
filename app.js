@@ -837,6 +837,7 @@ function verCalendario() {
       resto = j.titulo.split('·').slice(1).join('·').trim() || j.subtitulo || '';
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
      if (j.id === 'saat-dia-1') resto = '';
+    if (j.id === 'horaria-dia-1') resto = 'Solo docentes';
    return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} fase-${fase} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
