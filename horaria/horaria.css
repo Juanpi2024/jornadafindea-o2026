@@ -46,3 +46,6 @@ td b{color:var(--azul)}
   main{max-width:none;margin:0;padding:0}
   .lam{break-after:page;box-shadow:none;border-radius:0}
 }
+
+.lamImg{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--borde);box-shadow:0 6px 24px rgba(1,94,169,.08);background:#fff}
+a.btn{text-decoration:none}

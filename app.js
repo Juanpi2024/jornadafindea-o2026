@@ -391,7 +391,7 @@ const CURSO = {
   'horaria-dia-1': {
     objetivo: 'Vas a conocer cómo se distribuye la jornada docente (horas de aula, recreos y tiempo no lectivo) y vas a poder buscar en las tablas qué corresponde a tu jornada contractual.',
     criterio: 'Este es un material de consulta: no se evalúa. Lo que más ayuda es dejar escrita la duda que te quede, para resolverla antes de armar el horario 2027.',
-    lleva: ['Las reglas 65/35 y 60/40, y los 4 minutos de recreo por hora de aula',
+    lleva: ['La regla 65/35 y los 4 minutos de recreo por hora de aula',
             'Que al menos el 50% del tiempo no lectivo es para preparar clases y evaluar',
             'Qué actividades reconoce el reglamento como no lectivas'],
     releer: 'Las tablas de distribución de tu jornada, en la presentación del día.'
@@ -1093,12 +1093,12 @@ if (j.id === 'horaria-dia-1' || j.sigla === 'HORARIA') {
       <div class="materiales destacada">
         <a class="mini" href="horaria/index.html" target="_blank" rel="noopener">
           <span class="lienzo"><span class="lam" style="background:linear-gradient(135deg,#014A86 0%,#015EA9 100%);color:#FFF">
-            <span class="lamTag">Solo docentes · UATP · 13 láminas</span>
+            <span class="lamTag">Solo docentes · UATP · 14 láminas</span>
             <span class="lamTit">Distribución de la<br>jornada docente</span>
             <span class="lamSub">Horas lectivas y no lectivas, recreos y colación</span>
           </span><span class="play" aria-hidden="true">↗</span><span class="dur">Consulta</span></span>
           <span class="miniPie"><b>Presentación de consulta para docentes</b>
-            <small>Reglas 65/35 y 60/40, tablas por jornada contractual, uso del tiempo no lectivo y marco legal</small></span>
+            <small>Regla 65/35, tabla por jornada contractual, uso del tiempo no lectivo y marco legal · descargable en PDF</small></span>
         </a>
       </div>
       <div class="aviso" style="margin-top:12px">
@@ -1859,7 +1859,7 @@ const MATERIAL = {
         nota:'Escúchala antes de responder. Puedes pausarla y seguir donde quedaste.'},
   SAAT: {url:'saat/index.html', titulo:'Guía visual docente de SAAT · 8 módulos interactivos',
         nota:'Recorre la guía visual antes de responder el taller. Incluye simulaciones y una práctica rápida.'},
-  HORARIA: {url:'horaria/index.html', titulo:'Solo docentes · Distribución de la jornada docente · 13 láminas',
+  HORARIA: {url:'horaria/index.html', titulo:'Solo docentes · Distribución de la jornada docente · 14 láminas',
         nota:'Material solo para docentes. Informativo de la UATP. Revísalo con calma y busca tu jornada contractual en las tablas; puedes volver a él cuando armes tu horario.'},
      'DIAGNÓSTICO': {url:'diagnostico/index.html', titulo:'Evaluación Diagnóstica en EPJA · 9 láminas UTP + constructor',
         nota:'Revisa las 9 láminas técnicas, el quiz de apropiación y el constructor de Tabla de Especificaciones.'},
