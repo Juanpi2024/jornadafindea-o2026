@@ -838,10 +838,10 @@ function verCalendario() {
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
      if (j.id === 'saat-dia-1') resto = '';
     if (j.id === 'horaria-dia-1') resto = 'Solo docentes';
-   return `<a class="dia jor tema-${esc(tema)}${sigla.length>6?' siglaLarga':''}${esPresencial(j)?' presen':''} fase-${fase} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
+   return `<a class="dia jor tema-${esc(tema)}${(sigla.length>6||j.id==='horaria-dia-1')?' siglaLarga':''}${esPresencial(j)?' presen':''} fase-${fase} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
-      ${num}<span class="sigla">${esc(sigla)}</span>${resto ? `<span class="eti">${esc(recorta(resto, 18))}</span>` : ''}</a>`;
+      ${num}<span class="sigla">${esc(j.id === 'horaria-dia-1' ? 'CARGA HORARIA' : sigla)}</span>${resto ? `<span class="eti">${esc(recorta(resto, 18))}</span>` : ''}</a>`;
   };
 
   /* Los sábados y domingos no se usan nunca, así que no se dibujan: la grilla
