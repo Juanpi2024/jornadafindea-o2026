@@ -9,8 +9,8 @@
 // tabla "claves" y se comprueba con la función verificar_clave.
 //
 // Públicas:        config · nomina
-// Con RUT:         entrar · agenda · guardar · extractos · tutor
-// Equipo directivo: panel · sintesis
+// Con RUT:         entrar · agenda · guardar · extractos · tutor · carga
+// Equipo directivo: panel · sintesis · subirCarga
 //
 // Solo "tutor" y "sintesis" gastan modelo. "extractos" busca en la base y
 // devuelve las láminas tal cual: cuesta cero y nadie puede inventar un
@@ -454,10 +454,39 @@ async function sintesis(d: Record<string, unknown>) {
   return { sintesis: await openai([{ role: "system", content: prompt }, { role: "user", content: entrada }], 900) };
 }
 
+// ---------------------------------------------------------------- carga horaria
+
+/** La carga horaria de cada docente es personal: solo la ve quien entra
+ *  con su nombre y los 4 dígitos de su RUT. El PDF vive en la base, nunca
+ *  en el sitio público. */
+async function carga(d: Record<string, unknown>) {
+  const yo = await validar(d);
+  if (!yo.id) return { archivo: null };
+  const { data, error } = await db.from("cargas_horarias")
+    .select("archivo, pdf_b64, subido_en").eq("funcionario_id", yo.id).maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) return { archivo: null };
+  return { archivo: data.archivo, pdf: data.pdf_b64, fecha: data.subido_en };
+}
+
+/** Solo el equipo directivo sube o reemplaza una carga horaria. */
+async function subirCarga(d: Record<string, unknown>) {
+  await validarDirector(d.clave);
+  const id = txt(d.funcionarioId, 40);
+  const pdf = txt(d.pdf, 3_000_000);
+  if (!pdf.startsWith("JVBER")) throw new Error("El archivo no es un PDF.");
+  const { error } = await db.from("cargas_horarias").upsert({
+    funcionario_id: id, archivo: txt(d.archivo, 120) || "carga-horaria.pdf",
+    pdf_b64: pdf, subido_en: new Date().toISOString(),
+  });
+  if (error) throw new Error(error.message);
+  return { ok: true };
+}
+
 // ---------------------------------------------------------------- ruteo
 
 const ACCIONES: Record<string, (d: Record<string, unknown>) => Promise<unknown>> = {
-  config, nomina, entrar, agenda, guardar, extractos, panel, tutor, sintesis,
+  config, nomina, entrar, agenda, guardar, extractos, panel, tutor, sintesis, carga, subirCarga,
 };
 
 Deno.serve(async (req) => {

@@ -1287,6 +1287,37 @@ function verJornada(j) {
   }
 
   
+
+  // Carga horaria 2027: cada docente ve y descarga SOLO la suya. El PDF lo
+  // entrega el servidor después de validar nombre y RUT; no está en el sitio.
+  if (j.id === 'horaria-dia-1') {
+    const esDocente = pf && pf.id === 'aula';
+    $('#jDosier').insertAdjacentHTML('beforeend', `
+      <div class="info" id="miCarga" style="margin-top:14px">
+        <b>📁 Tu carga horaria 2027</b>
+        <p class="muted" style="margin:6px 0 0">Buscando tu documento…</p>
+      </div>`);
+    api({action:'carga', ...yoApi()}).then(r => {
+      const caja = $('#miCarga'); if (!caja) return;
+      if (!r.archivo) {
+        caja.innerHTML = esDocente
+          ? `<b>📁 Tu carga horaria 2027</b><p class="muted" style="margin:6px 0 0">Todavía no está cargada. Se publica aquí antes del lunes 14; si no aparece, avisa a UTP.</p>`
+          : `<b>Esta jornada es solo para docentes.</b><p class="muted" style="margin:6px 0 0">No tienes que responder nada este día.</p>`;
+        return;
+      }
+      const bin = atob(r.pdf), u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      const url = URL.createObjectURL(new Blob([u8], {type: 'application/pdf'}));
+      caja.innerHTML = `<b>📁 Tu carga horaria 2027</b>
+        <p class="muted" style="margin:6px 0 10px">Documento personal: solo lo ves tú. Revísalo y, si hay algo que no calza, escríbelo en la pregunta del día.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <a class="btn" href="${url}" target="_blank" rel="noopener">👁 Ver en línea</a>
+          <a class="btn" href="${url}" download="${esc(r.archivo)}">⬇ Descargar PDF</a>
+        </div>
+        <iframe src="${url}" title="Carga horaria 2027" style="width:100%;height:560px;border:1px solid var(--borde);border-radius:10px;background:#fff"></iframe>`;
+    }).catch(e => { const c = $('#miCarga'); if (c) c.innerHTML = `<b>📁 Tu carga horaria 2027</b><p class="muted" style="margin:6px 0 0">No se pudo abrir: ${esc(e.message)}</p>`; });
+  }
+
   $('#jDosier').insertAdjacentHTML('afterbegin', tarjetaEstadistica());
 
   // El caso, mes a mes
