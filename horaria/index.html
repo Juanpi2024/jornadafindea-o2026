@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distribución de la jornada docente · Material de consulta · CEIA Parral</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="horaria.css">
+</head>
+<body>
+<header class="barra">
+  <a class="volver" href="../index.html#dia-horaria-dia-1">← Volver a la jornada (14 dic)</a>
+  <span class="cuenta" id="cuenta" aria-live="polite">1 / 13</span>
+  <button type="button" id="imprimir" class="btn">🖨 Imprimir</button>
+</header>
+
+<main id="lamina" tabindex="-1" aria-live="polite"></main>
+
+<nav class="nav" aria-label="Navegar láminas">
+  <button type="button" id="ant" class="btn">← Anterior</button>
+  <div class="puntos" id="puntos"></div>
+  <button type="button" id="sig" class="btn pri">Siguiente →</button>
+</nav>
+
+<noscript><p style="padding:20px">Esta presentación necesita JavaScript.</p></noscript>
+<script src="horaria.js"></script>
+</body>
+</html>
