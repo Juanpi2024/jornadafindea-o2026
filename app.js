@@ -1084,6 +1084,28 @@ function verDia(j) {
   }
 
      
+if (j.id === 'horaria-dia-1' || j.sigla === 'HORARIA') {
+    $('#diaMaterial').innerHTML = `<h2>Material de la jornada · Distribución horaria</h2>
+      <div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Material solo para docentes.</b>
+        Asistentes de la educación y demás funcionarios no necesitan revisarlo.</div>
+      <p class="muted">Material informativo de la UATP del SLEP Los Álamos. Puedes verlo ahora mismo, sin identificarte.</p>
+      <div class="materiales destacada">
+        <a class="mini" href="horaria/index.html" target="_blank" rel="noopener">
+          <span class="lienzo"><span class="lam" style="background:linear-gradient(135deg,#014A86 0%,#015EA9 100%);color:#FFF">
+            <span class="lamTag">Solo docentes · UATP · 13 láminas</span>
+            <span class="lamTit">Distribución de la<br>jornada docente</span>
+            <span class="lamSub">Horas lectivas y no lectivas, recreos y colación</span>
+          </span><span class="play" aria-hidden="true">↗</span><span class="dur">Consulta</span></span>
+          <span class="miniPie"><b>Presentación de consulta para docentes</b>
+            <small>Reglas 65/35 y 60/40, tablas por jornada contractual, uso del tiempo no lectivo y marco legal</small></span>
+        </a>
+      </div>
+      <div class="aviso" style="margin-top:12px">
+        <b>Horario de esta jornada:</b> abre a las 08:00 y cierra a la medianoche del
+        ${esc(fdateLarga(j.fecha))}. Respóndela dentro de tu turno de trabajo.
+      </div>`;
+  }
+
 if (j.id === 'experiencia-dia-1' || j.sigla === 'EXPERIENCIA') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Experiencias de Aprendizaje EPJA</h2>' + vistaPreviaExperiencia();
   }
@@ -1803,8 +1825,8 @@ const MATERIAL = {
         nota:'Escúchala antes de responder. Puedes pausarla y seguir donde quedaste.'},
   SAAT: {url:'saat/index.html', titulo:'Guía visual docente de SAAT · 8 módulos interactivos',
         nota:'Recorre la guía visual antes de responder el taller. Incluye simulaciones y una práctica rápida.'},
-  HORARIA: {url:'horaria/index.html', titulo:'Distribución de la jornada docente · 13 láminas de consulta',
-        nota:'Material informativo de la UATP. Revísalo con calma y busca tu jornada contractual en las tablas; puedes volver a él cuando armes tu horario.'},
+  HORARIA: {url:'horaria/index.html', titulo:'Solo docentes · Distribución de la jornada docente · 13 láminas',
+        nota:'Material solo para docentes. Informativo de la UATP. Revísalo con calma y busca tu jornada contractual en las tablas; puedes volver a él cuando armes tu horario.'},
      'DIAGNÓSTICO': {url:'diagnostico/index.html', titulo:'Evaluación Diagnóstica en EPJA · 9 láminas UTP + constructor',
         nota:'Revisa las 9 láminas técnicas, el quiz de apropiación y el constructor de Tabla de Especificaciones.'},
 

@@ -10,7 +10,7 @@
   var cards = function (cls, items) { return '<div class="grid ' + cls + '">' + items.map(function (c) { return '<div class="card ' + (c[0] || '') + '">' + c[1] + '</div>'; }).join('') + '</div>'; };
 
   var L = [
-    '<section class="lam osc"><p class="eyebrow">SLEP Los Álamos · UATP · Consejo de Profesores 2026</p><h1>Distribución de la jornada docente</h1><p>Horas lectivas y no lectivas, recreos, colación y desarrollo profesional docente.</p><span class="fecha">Lunes 14 de diciembre · Material informativo para docentes</span></section>',
+    '<section class="lam osc"><p class="eyebrow">SLEP Los Álamos · UATP · Consejo de Profesores 2026</p><h1>Distribución de la jornada docente</h1><p>Horas lectivas y no lectivas, recreos, colación y desarrollo profesional docente.</p><span class="fecha">Lunes 14 de diciembre · Material solo para docentes</span></section>',
 
     '<section class="lam"><p class="eyebrow">Lo esencial en 4 cifras</p><h2>Las cuatro reglas que ordenan el horario</h2>' + cards('g4', [
       ['tint', '<p class="num">65/35</p><h3>Regla general</h3><p>Máximo de horas de aula frente al tiempo no lectivo.</p>'],
