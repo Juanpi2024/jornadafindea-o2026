@@ -390,7 +390,7 @@ const CURSO = {
   },
   'horaria-dia-1': {
     objetivo: 'Vas a conocer cómo se distribuye la jornada docente (horas de aula, recreos y tiempo no lectivo) y vas a poder buscar en las tablas qué corresponde a tu jornada contractual.',
-    criterio: 'Este es un material de consulta: no se evalúa. Lo que más ayuda es dejar escrita la duda que te quede, para resolverla antes de armar el horario 2027.',
+    criterio: 'Primero revisa la presentación (14 láminas). Luego responde el quiz de verdadero o falso (se corrige al marcar y no se puede cambiar), las 4 preguntas de desarrollo con lo que dice la presentación, y revisa tu carga horaria 2027.',
     lleva: ['La regla 65/35 y los 4 minutos de recreo por hora de aula',
             'Que al menos el 50% del tiempo no lectivo es para preparar clases y evaluar',
             'Qué actividades reconoce el reglamento como no lectivas'],
