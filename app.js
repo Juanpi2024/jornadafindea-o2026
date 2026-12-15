@@ -428,14 +428,6 @@ const CURSO = {
             'Lo que depende de ti y lo que hay que pedir'],
     releer: 'El calendario escolar 2027.'
   },
-  'adp-dia-1': {
-    objetivo: 'Vas a saber qué metas tiene el convenio de desempeño del director y cómo tu trabajo de este mes aparece en ellas.',
-    criterio: 'Una buena respuesta conecta algo que tú hiciste con una meta del convenio. No basta con nombrar la meta.',
-    lleva: ['Cuáles son las metas del convenio',
-            'Qué evidencia aporta cada jornada de diciembre',
-            'Qué falta documentar antes de cerrar el año'],
-    releer: 'El convenio de desempeño y sus metas.'
-  },
 };
 
 /** Tarjeta compacta de la estadística 2026, para el dosier de cada jornada. */
