@@ -342,7 +342,7 @@ const CURSO = {
   },
   'diagnostico-dia-1': {
     objetivo: 'Vas a aplicar los criterios técnicos y normativos de la Evaluación Diagnóstica en EPJA (HC y TP) para definir habilidades observables y entregar a UTP tu instrumento con Tabla de Especificaciones.',
-    criterio: 'Una buena respuesta formula habilidades observables (verbo Bloom + objeto + contexto) centradas en prerrequisitos o 4 Pilares TP, evitando contenidos nuevos o materiales infantilizados.',
+    criterio: 'Revisa las 9 láminas, responde el quiz de verdadero o falso y los 3 casos de habilidad observable (se corrigen al marcar), y luego diseña tu instrumento. Una buena respuesta formula habilidades observables (verbo Bloom + objeto + contexto) centradas en prerrequisitos o 4 Pilares TP, sin contenidos nuevos ni materiales infantilizados.',
     lleva: ['Estructura 70–80 % nucleares (HC) y Los 4 Pilares TP (Párvulos y Electricidad)',
             'Cómo redactar habilidades trazables para el Libro de Clases y DUA/NEE',
             'Tabla de Especificaciones Diagnóstica y plan de nivelación (< 60 % Unidad Cero)'],
@@ -395,14 +395,6 @@ const CURSO = {
             'Que al menos el 50% del tiempo no lectivo es para preparar clases y evaluar',
             'Qué actividades reconoce el reglamento como no lectivas'],
     releer: 'Las tablas de distribución de tu jornada, en la presentación del día.'
-  },
-  'diagnostico-dia-1': {
-    objetivo: 'Vas a dejar armado el diagnóstico de tu asignatura o de tu área, siguiendo las orientaciones técnico pedagógicas.',
-    criterio: 'Una buena respuesta dice qué vas a medir, con qué instrumento y en qué momento. Un diagnóstico sin instrumento no se puede aplicar.',
-    lleva: ['Qué mide tu diagnóstico y por qué eso',
-            'Con qué instrumento lo vas a aplicar',
-            'Cuándo lo aplicas en marzo'],
-    releer: 'Las orientaciones técnico pedagógicas entregadas el 14.'
   },
   'experiencia-dia-1': {
     objetivo: 'Vas a elaborar una experiencia de aprendizaje apoyada en el MBE y en lo que mostraron los resultados del acompañamiento.',
@@ -646,6 +638,8 @@ async function enviarSugerencia(e) {
 
 /* Feriados y media jornada. Van aquí y no en la base porque son pocos, fijos
    y conviene verlos de un vistazo al revisar el calendario. */
+/* Jornadas que responden solo los docentes de aula. */
+const SOLO_DOCENTES = new Set(['horaria-dia-1', 'diagnostico-dia-1']);
 const FERIADOS = {
   '2026-12-08': 'Inmaculada Concepción',
   '2026-12-25': 'Navidad'
@@ -837,7 +831,7 @@ function verCalendario() {
       resto = j.titulo.split('·').slice(1).join('·').trim() || j.subtitulo || '';
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
      if (j.id === 'saat-dia-1') resto = '';
-    if (j.id === 'horaria-dia-1') resto = 'Solo docentes';
+    if (SOLO_DOCENTES.has(j.id)) resto = 'Solo docentes';
    return `<a class="dia jor tema-${esc(tema)}${(sigla.length>6||j.id==='horaria-dia-1')?' siglaLarga':''}${esPresencial(j)?' presen':''} fase-${fase} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
@@ -1080,7 +1074,9 @@ function verDia(j) {
 
      
   if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
-    $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación Diagnóstica EPJA</h2>' + vistaPreviaDiagnostico();
+    $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación Diagnóstica EPJA</h2>'
+      + '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Jornada solo para docentes.</b> Asistentes de la educación y demás funcionarios no necesitan responderla.</div>'
+      + vistaPreviaDiagnostico();
      
   }
 
@@ -1203,7 +1199,7 @@ function verJornada(j) {
       ? Object.assign({}, completa, { preguntas: adaptarPreguntasEvaluacion(completa.preguntas) })
       : completa.id === 'aula-dia-1'
         ? Object.assign({}, completa, { preguntas: adaptarPreguntasAula(completa.preguntas) })
-        : completa.id === 'horaria-dia-1' && !esDocenteDeAula()
+        : SOLO_DOCENTES.has(completa.id) && !esDocenteDeAula()
           ? Object.assign({}, completa, { preguntas: [] })
           : completa;
   app.jornada = j;
@@ -2595,6 +2591,7 @@ function pintarCaso() {
  *  explicar nada. El clip no se carga hasta que se toca. */
 /** El caso que le toca a esta persona en esa jornada. */
 function casoDe(jornadaId) {
+  if (SOLO_DOCENTES.has(jornadaId) && !esDocenteDeAula()) return null;
   const porJornada = app.datos.casos || {};
   if (porJornada[jornadaId]) return porJornada[jornadaId];
   // Sin caso asignado a esta jornada no se muestra ninguno. Antes caía a
