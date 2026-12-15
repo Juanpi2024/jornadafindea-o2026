@@ -638,8 +638,13 @@ async function enviarSugerencia(e) {
 
 /* Feriados y media jornada. Van aquí y no en la base porque son pocos, fijos
    y conviene verlos de un vistazo al revisar el calendario. */
-/* Jornadas que responden solo los docentes de aula. */
-const SOLO_DOCENTES = new Set(['horaria-dia-1', 'diagnostico-dia-1']);
+/* Jornadas restringidas: qué perfiles responden y qué dice su casilla.
+   Diagnóstico incluye a PIE y Dirección/UTP porque acompañan y supervisan el aula. */
+const SOLO_PERFILES = {
+  'horaria-dia-1':     {perfiles: ['aula'], etiqueta: 'Solo docentes'},
+  'diagnostico-dia-1': {perfiles: ['aula', 'pie', 'direccion'], etiqueta: 'Docentes, PIE y Dirección'},
+};
+const SOLO_DOCENTES = new Set(Object.keys(SOLO_PERFILES));
 const FERIADOS = {
   '2026-12-08': 'Inmaculada Concepción',
   '2026-12-25': 'Navidad'
@@ -831,7 +836,7 @@ function verCalendario() {
       resto = j.titulo.split('·').slice(1).join('·').trim() || j.subtitulo || '';
     const tema = sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
      if (j.id === 'saat-dia-1') resto = '';
-    if (SOLO_DOCENTES.has(j.id)) resto = 'Solo docentes';
+    if (SOLO_PERFILES[j.id]) resto = SOLO_PERFILES[j.id].etiqueta;
    return `<a class="dia jor tema-${esc(tema)}${(sigla.length>6||j.id==='horaria-dia-1')?' siglaLarga':''}${esPresencial(j)?' presen':''} fase-${fase} ${tono}${hoyCl}" href="#dia-${esc(j.id)}"
       title="${esc(j.titulo)} · ${esc(tit)}">
       <span class="cand" aria-hidden="true">${candado}</span>
@@ -1075,7 +1080,7 @@ function verDia(j) {
      
   if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación Diagnóstica EPJA</h2>'
-      + '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Jornada solo para docentes.</b> Asistentes de la educación y demás funcionarios no necesitan responderla.</div>'
+      + '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Jornada para docentes, PIE y Dirección/UTP.</b> Asistentes de la educación y demás funcionarios no necesitan responderla.</div>'
       + vistaPreviaDiagnostico();
      
   }
@@ -1199,7 +1204,7 @@ function verJornada(j) {
       ? Object.assign({}, completa, { preguntas: adaptarPreguntasEvaluacion(completa.preguntas) })
       : completa.id === 'aula-dia-1'
         ? Object.assign({}, completa, { preguntas: adaptarPreguntasAula(completa.preguntas) })
-        : SOLO_DOCENTES.has(completa.id) && !esDocenteDeAula()
+        : SOLO_DOCENTES.has(completa.id) && !puedeResponder(completa.id)
           ? Object.assign({}, completa, { preguntas: [] })
           : completa;
   app.jornada = j;
@@ -2591,7 +2596,7 @@ function pintarCaso() {
  *  explicar nada. El clip no se carga hasta que se toca. */
 /** El caso que le toca a esta persona en esa jornada. */
 function casoDe(jornadaId) {
-  if (SOLO_DOCENTES.has(jornadaId) && !esDocenteDeAula()) return null;
+  if (SOLO_DOCENTES.has(jornadaId) && !puedeResponder(jornadaId)) return null;
   const porJornada = app.datos.casos || {};
   if (porJornada[jornadaId]) return porJornada[jornadaId];
   // Sin caso asignado a esta jornada no se muestra ninguno. Antes caía a
@@ -3156,6 +3161,15 @@ function vistaPreviaExperiencia() {
 const DOCENTES_DOBLE_FUNCION = ['González Bustos Betsabé Macarena'];
 /* Perfil Aula pero sin horas de aula en 2027: el día 14 no le corresponde. */
 const SIN_CARGA_AULA = ['Moya Arroyo María Angélica'];
+function puedeResponder(jid) {
+  const regla = SOLO_PERFILES[jid];
+  if (!regla) return true;
+  if (jid === 'horaria-dia-1') return esDocenteDeAula();
+  const yo = nrm(app.yo && app.yo.nombre);
+  if (SIN_CARGA_AULA.some(n => nrm(n) === yo)) return false;
+  const pf = app.datos && app.datos.perfil;
+  return !!(pf && regla.perfiles.includes(pf.id)) || esDocenteDeAula();
+}
 function esDocenteDeAula() {
   const pf = app.datos && app.datos.perfil;
   const yo = nrm(app.yo && app.yo.nombre);
