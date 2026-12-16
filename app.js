@@ -634,7 +634,7 @@ async function enviarSugerencia(e) {
    Diagnóstico incluye a PIE y Dirección/UTP porque acompañan y supervisan el aula. */
 const SOLO_PERFILES = {
   'horaria-dia-1':     {perfiles: ['aula'], etiqueta: 'Solo docentes'},
-  'aula-dia-1':        {perfiles: ['aula'], etiqueta: 'Solo docentes'},
+  'aula-dia-1':        {perfiles: ['aula'], etiqueta: 'Solo docentes de aula'},
   'diagnostico-dia-1': {perfiles: ['aula', 'pie', 'direccion'], etiqueta: 'Docentes, PIE y Dirección'},
 };
 const SOLO_DOCENTES = new Set(Object.keys(SOLO_PERFILES));
@@ -1072,7 +1072,7 @@ function verDia(j) {
 
      
   if (j.id === 'aula-dia-1') {
-    $('#diaMaterial').insertAdjacentHTML('afterbegin', '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Jornada solo para docentes.</b> Los demás funcionarios no tienen que responderla.</div>');
+    $('#diaMaterial').insertAdjacentHTML('afterbegin', '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Solo docentes de aula.</b> Los demás funcionarios no tienen que responderla.</div>');
   }
 
   if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
