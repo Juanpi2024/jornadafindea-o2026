@@ -634,6 +634,7 @@ async function enviarSugerencia(e) {
    Diagnóstico incluye a PIE y Dirección/UTP porque acompañan y supervisan el aula. */
 const SOLO_PERFILES = {
   'horaria-dia-1':     {perfiles: ['aula'], etiqueta: 'Solo docentes'},
+  'aula-dia-1':        {perfiles: ['aula'], etiqueta: 'Solo docentes'},
   'diagnostico-dia-1': {perfiles: ['aula', 'pie', 'direccion'], etiqueta: 'Docentes, PIE y Dirección'},
 };
 const SOLO_DOCENTES = new Set(Object.keys(SOLO_PERFILES));
@@ -1070,6 +1071,10 @@ function verDia(j) {
 
 
      
+  if (j.id === 'aula-dia-1') {
+    $('#diaMaterial').insertAdjacentHTML('afterbegin', '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Jornada solo para docentes.</b> Los demás funcionarios no tienen que responderla.</div>');
+  }
+
   if (j.id === 'diagnostico-dia-1' || j.sigla === 'DIAGNÓSTICO') {
     $('#diaMaterial').innerHTML = '<h2>Material de la jornada · Evaluación Diagnóstica EPJA</h2>'
       + '<div class="aviso" style="margin:0 0 12px;font-size:17px"><b>📌 Jornada para docentes, PIE y Dirección/UTP.</b> Asistentes de la educación y demás funcionarios no necesitan responderla.</div>'
@@ -1190,7 +1195,9 @@ function verJornada(j) {
   abrioDosier = Date.now();
   const completa = ((app.datos && app.datos.jornadas) || []).find(x => x.id === j.id);
   if (!completa || !completa.preguntas) { volverNomina(); return; }
-  j = completa.id === 'saat-dia-1'
+  j = SOLO_DOCENTES.has(completa.id) && !puedeResponder(completa.id)
+    ? Object.assign({}, completa, { preguntas: [] })
+    : completa.id === 'saat-dia-1'
     ? Object.assign({}, completa, { preguntas: filtrarPreguntasSaat(completa.preguntas) })
     : completa.id === 'evaluacion-dia-1'
       ? Object.assign({}, completa, { preguntas: adaptarPreguntasEvaluacion(completa.preguntas) })
@@ -3157,6 +3164,12 @@ function puedeResponder(jid) {
   const regla = SOLO_PERFILES[jid];
   if (!regla) return true;
   if (jid === 'horaria-dia-1') return esDocenteDeAula();
+  if (jid === 'aula-dia-1') {
+    // Acompañamiento 2026: responde quien hizo clases este año, tenga o no horas en 2027.
+    const pfa = app.datos && app.datos.perfil;
+    const yoa = nrm(app.yo && app.yo.nombre);
+    return !!(pfa && pfa.id === 'aula') || DOCENTES_DOBLE_FUNCION.some(n => nrm(n) === yoa);
+  }
   const yo = nrm(app.yo && app.yo.nombre);
   if (SIN_CARGA_AULA.some(n => nrm(n) === yo)) return false;
   const pf = app.datos && app.datos.perfil;
