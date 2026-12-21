@@ -671,10 +671,11 @@ const MODO_REVISION = false;
 const CURRICULAR = ['evaluacion-dia-1', 'aula-dia-1', 'diagnostico-dia-1',
                     'horaria-dia-1', 'experiencia-dia-1', 'planificacion-dia-1'];
 const ACCESO = [
-  {nombre: 'Araya Chandía Juan José',         jornadas: '*'},
-  {nombre: 'Ramírez Yáñez Juan Pablo',        jornadas: '*'},
-  {nombre: 'Palma Contreras Pablo Rodrigo',   jornadas: '*'},
-  {nombre: 'Sepúlveda Fuentes Ingrid Johanna', jornadas: ['rice-dia-1', 'rice-dia-2']}
+  {nombre: 'Araya Chandía Juan José',             jornadas: '*'},
+  {nombre: 'Ramírez Yáñez Juan Pablo',            jornadas: '*'},
+  {nombre: 'Palma Contreras Pablo Rodrigo',       jornadas: '*'},
+  {nombre: 'Sepúlveda Fuentes Ingrid Johanna',    jornadas: ['rice-dia-1', 'rice-dia-2']},
+  {nombre: 'Canales Amigo María de los Ángeles',  jornadas: ['horaria-dia-1']}
 ];
 
 /* Acceso semanal: funcionarios que no trabajan todos los días o cumplen turnos
@@ -701,6 +702,14 @@ function accesoSemanal(j) {
   if (!yo || !j || !app.cfg || !app.cfg.hoy) return false;
   if (!ACCESO_SEMANAL.some(nombre => nrm(nombre) === yo)) return false;
   return lunesDeSemana(j.fecha) === lunesDeSemana(app.cfg.hoy) && j.fecha <= app.cfg.hoy;
+}
+
+/** ¿Esta persona tiene habilitada explícitamente esta jornada puntual en ACCESO? */
+function accesoExplicito(jid) {
+  const yo = nrm(app.yo && app.yo.nombre);
+  if (!yo || !jid) return false;
+  const e = ACCESO.find(x => nrm(x.nombre) === yo);
+  return !!(e && Array.isArray(e.jornadas) && e.jornadas.includes(jid));
 }
 
 /** ¿Esta persona tiene abierta esta jornada aunque no sea su día? */
@@ -1293,7 +1302,7 @@ function verJornada(j) {
   // Carga horaria 2027: cada docente ve y descarga SOLO la suya. El PDF lo
   // entrega el servidor después de validar nombre y RUT; no está en el sitio.
   if (j.id === 'horaria-dia-1') {
-    const esDocente = esDocenteDeAula();
+    const esDocente = puedeResponder('horaria-dia-1');
     $('#jDosier').insertAdjacentHTML('beforeend', `
       <div class="info" id="miCarga" style="margin-top:14px">
         <b>📁 Tu carga horaria 2027</b>
@@ -3163,6 +3172,7 @@ const SIN_CARGA_AULA = ['Moya Arroyo María Angélica'];
 function puedeResponder(jid) {
   const regla = SOLO_PERFILES[jid];
   if (!regla) return true;
+  if (accesoExplicito(jid)) return true;
   if (jid === 'horaria-dia-1') return esDocenteDeAula();
   if (jid === 'aula-dia-1') {
     // Acompañamiento 2026: responde quien hizo clases este año, tenga o no horas en 2027.
