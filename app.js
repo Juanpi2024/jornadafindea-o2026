@@ -675,7 +675,7 @@ const ACCESO = [
   {nombre: 'Ramírez Yáñez Juan Pablo',            jornadas: '*'},
   {nombre: 'Palma Contreras Pablo Rodrigo',       jornadas: '*'},
   {nombre: 'Sepúlveda Fuentes Ingrid Johanna',    jornadas: ['rice-dia-1', 'rice-dia-2']},
-  {nombre: 'Canales Amigo María de los Ángeles',  jornadas: ['rice-dia-2', 'horaria-dia-1']}
+  {nombre: 'Canales Amigo María de los Ángeles',  jornadas: ['rice-dia-2', 'horaria-dia-1', 'aula-dia-1', 'experiencia-dia-1']}
 ];
 
 /* Acceso semanal: funcionarios que no trabajan todos los días o cumplen turnos
